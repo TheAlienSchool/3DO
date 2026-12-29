@@ -34,6 +34,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 text-sm">
+            <Link href="/lantern" className="nav-link">The Lantern</Link>
             <Link href="/press" className="nav-link">Press</Link>
             <Link href="/volunteer" className="nav-link">Volunteer</Link>
             <Link href="/privacy" className="nav-link">Privacy</Link>

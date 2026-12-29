@@ -1,7 +1,9 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { breathLevel } from '@/lib/breath'
+import { useBreathingRoom, useBreathPhase, useThreeBreaths } from '@/lib/useBreathing'
 
 // Wave Particle - Each person breathing creates a wave particle
 interface WaveParticle {
@@ -10,104 +12,33 @@ interface WaveParticle {
   x: number // 0-100 (percentage across wave)
   amplitude: number // Height of wave influence
   timestamp: Date
-  location?: string
   isNew: boolean
 }
 
 // Main Breathing Network Component - Wave Visualization
 const BreathingNetwork: React.FC = () => {
-  const [participants, setParticipants] = useState<WaveParticle[]>([])
-  const [breathingPhase, setBreathingPhase] = useState<'inhale' | 'exhale'>('exhale')
-  const [hoveredParticle, setHoveredParticle] = useState<string | null>(null)
+  const room = useBreathingRoom({ present: true })
+  const breathingPhase = useBreathPhase()
+  const [testParticles, setTestParticles] = useState<WaveParticle[]>([]) // Development buttons only
+  const participants = useMemo<WaveParticle[]>(
+    () => [
+      ...room.people.map((person) => ({
+        id: person.id,
+        type: person.type,
+        x: person.x,
+        amplitude: person.amplitude,
+        timestamp: person.joinedAt,
+        isNew: false,
+      })),
+      ...testParticles,
+    ],
+    [room.people, testParticles]
+  )
   const [mounted, setMounted] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const animationRef = useRef<number>()
 
-  // Initialize
-  useEffect(() => {
-    setMounted(true)
-    startBreathingRhythm()
-
-    // Supabase Realtime Presence Integration
-    let presenceChannel: any = null
-    const sessionId = crypto.randomUUID()
-
-    const connectToSupabase = async () => {
-      const { supabase, isSupabaseConfigured } = await import('@/lib/supabase')
-
-      if (!isSupabaseConfigured()) {
-        console.log('🌊 Running in development mode - using local state only')
-        return
-      }
-
-      presenceChannel = supabase.channel('breathing-room', {
-        config: {
-          presence: {
-            key: sessionId
-          }
-        }
-      })
-
-      // Listen for presence changes
-      presenceChannel.on('presence', { event: 'sync' }, () => {
-        const state = presenceChannel.presenceState()
-        const onlineUsers = Object.values(state).flat()
-
-        // Convert presence data to WaveParticle format
-        const waveParticles: WaveParticle[] = onlineUsers.map((user: any) => ({
-          id: user.id,
-          type: user.type || 'individual',
-          x: user.x,
-          amplitude: user.amplitude,
-          timestamp: new Date(user.joined_at),
-          location: user.location,
-          isNew: false
-        }))
-
-        setParticipants(waveParticles)
-      })
-
-      // Subscribe and track presence
-      presenceChannel.subscribe(async (status: string) => {
-        if (status === 'SUBSCRIBED') {
-          console.log('🌊 Connected to breathing room')
-
-          // Join the wave with random position
-          await presenceChannel.track({
-            id: sessionId,
-            type: 'individual',
-            x: Math.random() * 100,
-            amplitude: 0.5 + Math.random() * 0.5,
-            joined_at: new Date().toISOString(),
-            location: undefined // Optional: could add geolocation
-          })
-        }
-      })
-    }
-
-    connectToSupabase()
-
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current)
-      }
-      if (presenceChannel) {
-        presenceChannel.unsubscribe()
-      }
-    }
-  }, [])
-
-  // Breathing Rhythm: 4s inhale, 6s exhale
-  const startBreathingRhythm = () => {
-    const breatheCycle = () => {
-      setBreathingPhase('exhale')
-      setTimeout(() => {
-        setBreathingPhase('inhale')
-        setTimeout(breatheCycle, 4000)
-      }, 6000)
-    }
-    breatheCycle()
-  }
+  useEffect(() => setMounted(true), [])
 
   // Wave Drawing - Canvas-based for smooth performance
   useEffect(() => {
@@ -127,11 +58,12 @@ const BreathingNetwork: React.FC = () => {
     updateSize()
     window.addEventListener('resize', updateSize)
 
-    let time = 0
-    const breathingSpeed = breathingPhase === 'inhale' ? 0.4 : 0.6
-    const waveAmplitude = breathingPhase === 'inhale' ? 30 : 20
-
     const drawWave = () => {
+      // Shape and motion come from the shared clock, so every screen shows the same breath
+      const now = Date.now()
+      const wavePhase = ((now % 600000) / 1000) * 1.5
+      const waveAmplitude = 16 + 18 * breathLevel(now)
+
       const width = canvas.width / window.devicePixelRatio
       const height = canvas.height / window.devicePixelRatio
 
@@ -146,7 +78,7 @@ const BreathingNetwork: React.FC = () => {
 
       for (let x = 0; x < width; x++) {
         const frequency = 0.02 + (participants.length * 0.001) // More people = faster wave
-        const y = baseY + Math.sin(x * frequency + time * breathingSpeed) * waveAmplitude
+        const y = baseY + Math.sin(x * frequency + wavePhase) * waveAmplitude
 
         if (x === 0) {
           ctx.moveTo(x, y)
@@ -173,7 +105,7 @@ const BreathingNetwork: React.FC = () => {
           const frequency = 0.02
           const phaseShift = index * 0.5
           const y = baseY +
-            Math.sin(x * frequency + time * breathingSpeed + phaseShift) *
+            Math.sin(x * frequency + wavePhase + phaseShift) *
             waveAmplitude *
             influence *
             particleAmplitude
@@ -189,7 +121,7 @@ const BreathingNetwork: React.FC = () => {
         // Draw particle dot on the wave
         const particleFrequency = 0.02
         const particleY = baseY +
-          Math.sin(particleX * particleFrequency + time * breathingSpeed) *
+          Math.sin(particleX * particleFrequency + wavePhase) *
           waveAmplitude
 
         ctx.beginPath()
@@ -204,12 +136,11 @@ const BreathingNetwork: React.FC = () => {
           ctx.beginPath()
           ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)'
           ctx.lineWidth = 2
-          ctx.arc(particleX, particleY, 12 + Math.sin(time * 2) * 4, 0, Math.PI * 2)
+          ctx.arc(particleX, particleY, 12 + Math.sin(now / 300) * 4, 0, Math.PI * 2)
           ctx.stroke()
         }
       })
 
-      time += 0.05
       animationRef.current = requestAnimationFrame(drawWave)
     }
 
@@ -221,9 +152,9 @@ const BreathingNetwork: React.FC = () => {
         cancelAnimationFrame(animationRef.current)
       }
     }
-  }, [participants, breathingPhase, mounted])
+  }, [participants, mounted])
 
-  // Add new participant (for testing - will be replaced with Supabase)
+  // Add new participant (development only)
   const addParticipant = (type: 'individual' | 'venue' = 'individual') => {
     const newParticle: WaveParticle = {
       id: `particle-${Date.now()}-${Math.random()}`,
@@ -231,15 +162,14 @@ const BreathingNetwork: React.FC = () => {
       x: Math.random() * 100, // Random position across wave
       amplitude: 0.5 + Math.random() * 0.5, // Random amplitude
       timestamp: new Date(),
-      location: undefined, // TODO: Get from Supabase user data
       isNew: true
     }
 
-    setParticipants(prev => [...prev, newParticle])
+    setTestParticles(prev => [...prev, newParticle])
 
     // Remove "new" status after 4 seconds
     setTimeout(() => {
-      setParticipants(prev =>
+      setTestParticles(prev =>
         prev.map(p => p.id === newParticle.id ? { ...p, isNew: false } : p)
       )
     }, 4000)
@@ -292,15 +222,25 @@ const BreathingNetwork: React.FC = () => {
               }}
               className="text-center"
             >
-              <div className="text-6xl md:text-7xl font-light text-deep-brown/30 mb-4">
-                0
-              </div>
-              <p className="text-deep-brown/60 mb-6 text-lg">
-                No one is preparing right now
-              </p>
-              <p className="text-sage-green font-medium">
-                Be the first to breathe
-              </p>
+              {room.status === 'connected' ? (
+                <>
+                  <div className="text-6xl md:text-7xl font-light text-deep-brown/30 mb-4">
+                    0
+                  </div>
+                  <p className="text-deep-brown/60 mb-6 text-lg">
+                    No one is preparing right now
+                  </p>
+                  <p className="text-sage-green font-medium">
+                    Be the first to breathe
+                  </p>
+                </>
+              ) : (
+                <p className="text-deep-brown/70 text-lg px-6">
+                  {room.status === 'connecting'
+                    ? 'Finding the room'
+                    : 'The live room is resting. The breath is still shared.'}
+                </p>
+              )}
             </motion.div>
           </motion.div>
         )}
@@ -365,8 +305,8 @@ const BreathingNetwork: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Live Indicator */}
-      <div className="absolute top-4 right-4 pointer-events-none">
+      {/* Live Indicator - only when it is */}
+      {room.status === 'connected' && <div className="absolute top-4 right-4 pointer-events-none">
         <div className="flex items-center gap-2 text-xs text-deep-brown/50">
           <motion.span
             animate={{
@@ -382,7 +322,7 @@ const BreathingNetwork: React.FC = () => {
           </motion.span>
           Live
         </div>
-      </div>
+      </div>}
 
       {/* Development Testing Buttons */}
       {process.env.NODE_ENV === 'development' && (
@@ -401,7 +341,7 @@ const BreathingNetwork: React.FC = () => {
           </button>
           {participants.length > 0 && (
             <button
-              onClick={() => setParticipants([])}
+              onClick={() => setTestParticles([])}
               className="px-3 py-1.5 text-xs bg-warm-cream text-deep-brown rounded-full hover:bg-warm-cream/80 transition-colors"
             >
               Reset
@@ -440,30 +380,11 @@ const JoinBreathingButton: React.FC<JoinButtonProps> = ({
   children,
   className = ''
 }) => {
-  const [breathing, setBreathing] = useState(false)
-  const [breathCount, setBreathCount] = useState(0)
+  // Announced to the room while they last, so these breaths light Lanterns
+  const { breath, start } = useThreeBreaths(onJoin)
+  const phase = useBreathPhase()
 
-  const handleClick = () => {
-    if (!breathing) {
-      setBreathing(true)
-
-      // Three breath cycles (30 seconds)
-      const breathingTimer = setInterval(() => {
-        setBreathCount(prev => {
-          if (prev >= 2) {
-            clearInterval(breathingTimer)
-            setBreathing(false)
-            setBreathCount(0)
-            onJoin()
-            return 0
-          }
-          return prev + 1
-        })
-      }, 10000) // 10s per cycle
-    }
-  }
-
-  if (breathing) {
+  if (breath !== null) {
     return (
       <motion.div
         className={`p-6 bg-warm-cream/90 rounded-lg border border-sage-green/20 ${className}`}
@@ -475,31 +396,15 @@ const JoinBreathingButton: React.FC<JoinButtonProps> = ({
             Take three breaths before joining
           </p>
           <div className="text-deep-brown/70 mb-6">
-            Breath {breathCount + 1} of 3
+            {breath === 0 ? 'Settle in. The next breath is coming.' : `Breath ${breath} of 3`}
           </div>
 
           <motion.div
             className="w-16 h-16 mx-auto mb-4 rounded-full bg-sage-green/20 flex items-center justify-center"
-            animate={{
-              scale: [1, 1.3, 1],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
+            animate={{ scale: phase === 'inhale' ? 1.3 : 1 }}
+            transition={{ duration: phase === 'inhale' ? 4 : 6, ease: 'easeInOut' }}
           >
-            <motion.div
-              className="w-8 h-8 rounded-full bg-sage-green/40"
-              animate={{
-                scale: [1, 0.6, 1],
-              }}
-              transition={{
-                duration: 10,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
+            <div className="w-8 h-8 rounded-full bg-sage-green/40" />
           </motion.div>
 
           <p className="text-xs text-deep-brown/50">
@@ -512,7 +417,7 @@ const JoinBreathingButton: React.FC<JoinButtonProps> = ({
 
   return (
     <motion.button
-      onClick={handleClick}
+      onClick={start}
       className={`btn-primary ${className}`}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}

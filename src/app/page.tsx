@@ -85,6 +85,12 @@ export default function HomePage() {
                 className="mb-16"
               >
                 <BreathingNetwork />
+                <p className="mt-4 text-center text-deep-brown/80">
+                  Your three breaths can light a stranger&apos;s room.{' '}
+                  <Link href="/lantern" className="underline underline-offset-4 hover:text-sage-green">
+                    Meet the Lantern
+                  </Link>
+                </p>
 
                 {/* Live Community Stats */}
                 <div className="mt-6 text-center">

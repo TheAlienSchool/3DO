@@ -1,5 +1,14 @@
 # Supabase Integration Guide for BreathingNetwork
 
+> **How it works now.** Option A is built, in `src/lib/breathingRoom.ts`. It needs no tables, only the two
+> environment variables below, set at build time.
+>
+> - `/lantern` listens to the `breathing-room` channel. It glows only while someone is taking three breaths,
+>   and falls back to an ember when the room is empty or the connection is lost.
+> - A Lantern or an open homepage never counts as someone breathing.
+> - Every breath follows the shared clock in `src/lib/breath.ts`.
+> - Free Supabase projects pause when idle. While paused, every Lantern stays an ember.
+
 ## Step 1: Get Your Credentials
 
 From your Supabase Dashboard:
