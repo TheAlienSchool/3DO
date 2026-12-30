@@ -5,6 +5,7 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Sources from '@/components/Sources'
 import Footer from '@/components/Footer'
 import { EVENT } from '@/lib/event'
 import LanternWindow from '@/components/LanternWindow'
@@ -118,7 +119,7 @@ export default function MediaCenterPage() {
                       <strong>Positioning:</strong> Maximum internal restoration and genius development
                     </div>
                     <div>
-                      <strong>Research Basis:</strong> HeartMath Institute, JAMA studies, WHO workplace stress research
+                      <strong>Research Basis:</strong> Published studies of meditation, breath, rest and synchrony. Three Days Off itself has yet to be studied
                     </div>
                     <div>
                       <strong>Inspiration:</strong> Stefan Sagmeister's 7:1 sabbatical model
@@ -140,16 +141,16 @@ export default function MediaCenterPage() {
                 <h3 className="text-heading mb-4">Key Statistics</h3>
                 <div className="grid md:grid-cols-3 gap-6 text-sm">
                   <div>
-                    <div className="text-3xl font-bold text-contemplative-gold mb-2">46%</div>
-                    <p>Reduction in anxiety symptoms through intentional pause practices (JAMA)</p>
+                    <div className="text-3xl font-bold text-contemplative-gold mb-2">47</div>
+                    <p>Randomised trials of meditation in one review, where mindfulness programmes brought a small to moderate improvement in anxiety (JAMA Internal Medicine, 2014)</p>
                   </div>
                   <div>
-                    <div className="text-3xl font-bold text-contemplative-gold mb-2">31%</div>
-                    <p>Increase in Heart Rate Variability coherence (HeartMath Institute)</p>
+                    <div className="text-3xl font-bold text-contemplative-gold mb-2">223</div>
+                    <p>Studies in one review, which found that slow breathing raises heart rate variability (Laborde, 2022)</p>
                   </div>
                   <div>
-                    <div className="text-3xl font-bold text-contemplative-gold mb-2">264M</div>
-                    <p>Workers globally affected by workplace stress (WHO, 2023)</p>
+                    <div className="text-3xl font-bold text-contemplative-gold mb-2">12 billion</div>
+                    <p>Working days lost each year to depression and anxiety (World Health Organization)</p>
                   </div>
                 </div>
               </motion.div>
@@ -275,8 +276,7 @@ export default function MediaCenterPage() {
               >
                 <h3 className="text-heading mb-3 text-sage-green">Wellness & Mental Health</h3>
                 <p className="text-sm text-deep-brown/80 mb-4">
-                  How structured pause addresses burnout epidemic :: 46% anxiety reduction,
-                  HeartMath coherence data, WHO workplace stress solutions
+                  How a structured pause meets a tired world :: what studies of meditation, slow breathing and time off have found, and what is still open
                 </p>
                 <p className="text-xs text-deep-brown/80">
                   <strong>Best for:</strong> Health sections, wellness blogs, mental health coverage
@@ -330,7 +330,7 @@ export default function MediaCenterPage() {
                 <h3 className="text-heading mb-3 text-sage-green">Collective Action</h3>
                 <p className="text-sm text-deep-brown/80 mb-4">
                   People practicing stillness simultaneously — social demonstration,
-                  collective coherence research, consciousness as community building
+                  rest as activism, stillness as community building
                 </p>
                 <p className="text-xs text-deep-brown/80">
                   <strong>Best for:</strong> Culture sections, social trends, community organizing
@@ -491,7 +491,7 @@ export default function MediaCenterPage() {
                   <div className="bg-deep-brown/30 p-4 rounded-lg">
                     <div className="text-contemplative-gold font-bold mb-2">Research Data</div>
                     <p className="text-warm-cream/90">
-                      Anxiety reduction, HRV coherence, workplace stress statistics visualized
+                      Findings on meditation, breath and rest, with their limits, visualized
                     </p>
                   </div>
                 </div>
@@ -521,82 +521,19 @@ export default function MediaCenterPage() {
               <h2 className="text-display mb-12 text-center">Research Summary for Media</h2>
 
               <div className="space-y-8">
-                {/* Study 1 */}
-                <div className="bg-warm-white p-8 rounded-lg">
-                  <h3 className="text-heading mb-3 text-sage-green">Anxiety Reduction Through Pause Practices</h3>
-                  <p className="text-deep-brown/80 mb-4">
-                    <strong>Source:</strong> JAMA Internal Medicine meta-analysis of mindfulness-based interventions
-                  </p>
-                  <p className="text-deep-brown/80 mb-4">
-                    <strong>Finding:</strong> Structured pause practices showed 46% reduction in anxiety symptoms
-                    compared to control groups over 8-week periods. Effects maintained at 6-month follow-up.
-                  </p>
-                  <p className="text-sm text-deep-brown/80">
-                    <strong>Relevance:</strong> Three Days Off provides accessible structure for this type of
-                    anxiety-reducing pause practice.
-                  </p>
-                </div>
-
-                {/* Study 2 */}
-                <div className="bg-warm-white p-8 rounded-lg">
-                  <h3 className="text-heading mb-3 text-sage-green">Heart Rate Variability Coherence</h3>
-                  <p className="text-deep-brown/80 mb-4">
-                    <strong>Source:</strong> HeartMath Institute research on physiological coherence
-                  </p>
-                  <p className="text-deep-brown/80 mb-4">
-                    <strong>Finding:</strong> Intentional breathing practices increased Heart Rate Variability
-                    coherence by 31%, indicating improved autonomic nervous system regulation and emotional resilience.
-                  </p>
-                  <p className="text-sm text-deep-brown/80">
-                    <strong>Relevance:</strong> The BREATHE component of Three Days Off directly engages
-                    these coherence-building mechanisms.
-                  </p>
-                </div>
-
-                {/* Study 3 */}
-                <div className="bg-warm-white p-8 rounded-lg">
-                  <h3 className="text-heading mb-3 text-sage-green">Workplace Stress Global Impact</h3>
-                  <p className="text-deep-brown/80 mb-4">
-                    <strong>Source:</strong> World Health Organization (WHO) workplace mental health report, 2023
-                  </p>
-                  <p className="text-deep-brown/80 mb-4">
-                    <strong>Finding:</strong> 264 million workers globally affected by work-related stress,
-                    anxiety, and burnout. Economic impact exceeds $1 trillion annually in lost productivity.
-                  </p>
-                  <p className="text-sm text-deep-brown/80">
-                    <strong>Relevance:</strong> Three Days Off addresses this global challenge through structured,
-                    accessible pause practice.
-                  </p>
-                </div>
-
-                {/* Study 4 */}
-                <div className="bg-warm-white p-8 rounded-lg">
-                  <h3 className="text-heading mb-3 text-sage-green">Sabbatical Impact on Creativity</h3>
-                  <p className="text-deep-brown/80 mb-4">
-                    <strong>Source:</strong> Stefan Sagmeister's documented 7-year sabbatical cycle
-                  </p>
-                  <p className="text-deep-brown/80 mb-4">
-                    <strong>Finding:</strong> Regular extended breaks (one year every seven years) produced
-                    measurably higher creative output, innovative thinking, and sustained professional satisfaction.
-                  </p>
-                  <p className="text-sm text-deep-brown/80">
-                    <strong>Relevance:</strong> Three Days Off adapts sabbatical principles to accessible
-                    72-hour format practiced annually.
-                  </p>
-                </div>
+                <Sources />
               </div>
 
               <div className="mt-12 bg-deep-brown text-warm-cream p-8 rounded-lg text-center">
                 <h3 className="text-heading mb-4">Need More Research Context?</h3>
                 <p className="text-warm-cream/90 mb-6">
-                  Our research team can provide additional studies, expert sources, and
-                  data visualizations tailored to your editorial needs.
+                  Write to us and we will share our sources, and say plainly what is still unknown.
                 </p>
                 <a
                   href="mailto:Research@ThreeDaysOff.com"
                   className="inline-block bg-warm-cream text-deep-brown px-8 py-3 rounded-full font-medium hover:bg-sage-green hover:text-warm-cream transition-all"
                 >
-                  Contact Research Team
+                  Ask about our sources
                 </a>
               </div>
             </motion.div>
@@ -635,7 +572,7 @@ export default function MediaCenterPage() {
                 <div className="bg-sage-green/10 p-6 rounded-lg text-left">
                   <h3 className="font-semibold text-sage-green mb-2">Research & Data</h3>
                   <p className="text-deep-brown/80 mb-2">Research@ThreeDaysOff.com</p>
-                  <p className="text-sm text-deep-brown/80">Studies, statistics, expert sources</p>
+                  <p className="text-sm text-deep-brown/80">Studies and sources</p>
                 </div>
 
                 <div className="bg-sage-green/10 p-6 rounded-lg text-left">

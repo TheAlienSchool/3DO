@@ -206,7 +206,7 @@ export default function VolunteerPage() {
                   <ul className="list-disc list-inside space-y-2 ml-4">
                     <li>Research paper summaries (neuroscience, psychology, workplace wellness)</li>
                     <li>Practice guides for different contexts (parents, workers, caregivers, students)</li>
-                    <li>Video content (practice demonstrations, testimonials, explainer animations)</li>
+                    <li>Video content (practice demonstrations, stories shared with consent, explainer animations)</li>
                     <li>Audio resources (guided breathwork, practice reminders, reflection prompts)</li>
                     <li>FAQ database addressing common questions and concerns</li>
                   </ul>

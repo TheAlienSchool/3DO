@@ -31,7 +31,7 @@ export default function ThreeDaysOnIntensityPost() {
               When Intensity Builds Capacity
             </h1>
             <p className="text-xl text-deep-brown/80 mb-4">
-              Understanding the Research-Backed Path of Three Days On
+              Understanding the Path of Three Days On
             </p>
             <div className="text-sm text-deep-brown/80">
               Three Days Off Community • August 2025 • Practice Insights
@@ -82,11 +82,6 @@ export default function ThreeDaysOnIntensityPost() {
             <p className="mb-6">
               Sacred intensity feels energizing even when demanding. It connects you more deeply to purpose rather than disconnecting you from values. Time expands rather than contracts. Challenge becomes opportunity for growth rather than threat to well-being.
             </p>
-
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "When my daughter was born premature, those three days in the NICU became the most intense practice of my life. Every breath was intentional attention. Every moment was both urgency and presence. I had never been so exhausted or so alive."
-              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
-            </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Distinguishing from Burnout Culture</h3>
             <p className="mb-6">
@@ -162,16 +157,11 @@ export default function ThreeDaysOnIntensityPost() {
               <li>• <strong>Restoration commitment:</strong> Honoring the need for deep recovery</li>
             </ul>
 
-            <h2 className="text-heading mt-12 mb-6">The Science of Beneficial Stress</h2>
+            <h2 className="text-heading mt-12 mb-6">When Stress Serves Us</h2>
 
             <p className="mb-6">
               Sacred intensity engages what researchers call "hormetic response"::stress that strengthens rather than weakens systems. Like exercise that builds muscle or fasting that enhances cellular renewal, conscious intensity can expand capacity when approached with wisdom.
             </p>
-
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "The three days I spent finishing my thesis felt like climbing a mountain made of words. Each day required everything I had, but each day also revealed capabilities I never knew I possessed. By the third day, I was writing beyond my normal mind."
-              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
-            </blockquote>
 
             <h2 className="text-heading mt-12 mb-6">Honor All Paths</h2>
 

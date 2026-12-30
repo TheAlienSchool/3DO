@@ -284,9 +284,9 @@ export default function PledgePage() {
                     <div className="w-12 h-12 bg-success-harmony rounded-full mx-auto mb-4 flex items-center justify-center">
                       <span className="text-warm-cream font-bold"><Sprout className="glyph" aria-hidden="true" /></span>
                     </div>
-                    <h3 className="font-semibold mb-2">Research-Backed</h3>
+                    <h3 className="font-semibold mb-2">Open sources</h3>
                     <p className="text-sm text-deep-brown/80">
-                      HeartMath, neuroscience, and workplace studies validate this approach
+                      We show the studies we draw from, and what is still unknown
                     </p>
                   </div>
                 </div>

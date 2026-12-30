@@ -33,7 +33,7 @@ const STONES = [
     name: 'Isolation',
     weight: 'Loneliness, and a community in pieces.',
     becomes: 'Becomes solidarity and good company',
-    note: 'Studies of shared ritual describe people who move and breathe together feeling closer.',
+    note: 'In experiments, people who move in time with each other feel closer.',
   },
 ]
 
@@ -54,8 +54,8 @@ const QUESTIONS = [
   },
   {
     ask: '“This sounds a little mystical.”',
-    say: 'The framework draws on neuroscience, workplace psychology and global health research. The mysticism is optional, and the research page shows its sources.',
-    more: { href: '/how-it-works', label: 'See the research foundation' },
+    say: 'The framework draws on studies of meditation, breath, rest and shared rhythm. The mysticism is optional, and every source is listed for us to read.',
+    more: { href: '/how-it-works#sources', label: 'See our sources' },
   },
   {
     ask: '“What if I am lazy and calling it self-care?”',

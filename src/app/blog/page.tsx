@@ -1,6 +1,6 @@
 'use client'
 
-import { CalendarRange, Flower2, Globe, Mail, Microscope, PenLine } from 'lucide-react'
+import { Flower2, Globe, Microscope, PenLine } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -67,11 +67,11 @@ export default function BlogPage() {
                 </div>
                 <h3 className="text-heading mb-3">
                   <Link href="/blog/first-time-practitioner" className="hover:text-sage-green transition-colors">
-                    "I Never Thought I Could Sit Still"
+                    “I never thought I could sit still”
                   </Link>
                 </h3>
                 <p className="text-deep-brown/80 mb-4">
-                  A first-time participant discovers that stillness is about showing up with whatever capacity you have and letting the process unfold naturally.
+                  For anyone who suspects stillness belongs to other people. Restlessness is a fine place to start.
                 </p>
                 <Link 
                   href="/blog/first-time-practitioner" 
@@ -95,12 +95,11 @@ export default function BlogPage() {
                 </div>
                 <h3 className="text-heading mb-3">
                   <Link href="/blog/collective-pause-research" className="hover:text-sage-green transition-colors">
-                    The Wisdom of Collective Pause
+                    What we know about pausing together
                   </Link>
                 </h3>
                 <p className="text-deep-brown/80 mb-4">
-                  Ancient practices and modern understanding of synchronized contemplative states 
-                  reveal how group practice creates wisdom beyond individual benefits.
+                  Old practices, early research on shared breath and rhythm, and the questions still open.
                 </p>
                                   <Link 
                     href="/blog/collective-pause-research" 
@@ -172,7 +171,7 @@ export default function BlogPage() {
                 </div>
                 <h3 className="text-heading mb-3">Field Notes</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
-                  Personal stories and experiences from Three Days Off practitioners around the world.
+                  Notes for beginning, and room for our own stories as they arrive.
                 </p>
                 <span className="text-sage-green font-medium">
                   Browse Stories (Coming Soon)
@@ -212,7 +211,7 @@ export default function BlogPage() {
                 </div>
                 <h3 className="text-heading mb-3">Research Updates</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
-                  Latest scientific findings on consciousness, stillness, and the neuroscience of pause.
+                  What studies of breath, rest and stillness have found, and what is still open.
                 </p>
                 <Link href="/resources/library" className="text-sage-green hover:underline font-medium">
                   See Research Library →
@@ -232,7 +231,7 @@ export default function BlogPage() {
                 </div>
                 <h3 className="text-heading mb-3">Community Stories</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
-                  How Three Days Off is creating ripples of change in communities worldwide.
+                  How a shared pause could take root where we live.
                 </p>
                 <span className="text-sage-green font-medium">
                   Read Impact (Coming Soon)
@@ -338,13 +337,11 @@ export default function BlogPage() {
                   </div>
                   <h3 className="text-heading mb-3">
                     <Link href="/blog/library-sanctuary-space" className="hover:text-sage-green transition-colors">
-                      How One Library Became a Sanctuary Space for 200+ Practitioners
+                      How a library could hold three days of quiet
                     </Link>
                   </h3>
                   <p className="text-deep-brown/80 mb-4">
-                    The Portland Public Library shares their journey of creating Three Days Off programming 
-                    that serves their diverse community while honoring the contemplative nature of 
-                    libraries as natural sanctuary spaces...
+                    A guide for librarians, neighbors and anyone with a public room. Small additions, open to everyone.
                   </p>
                   <Link 
                     href="/blog/library-sanctuary-space" 
@@ -356,22 +353,10 @@ export default function BlogPage() {
               </motion.article>
             </div>
 
-            {/* Load More */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}
-              className="text-center mt-12"
-            >
-              <button className="bg-sage-green text-warm-cream px-8 py-4 rounded-full font-medium tracking-wide hover:bg-deep-brown transition-all duration-300">
-                Load More Posts
-              </button>
-            </motion.div>
           </div>
         </section>
 
-        {/* Newsletter Signup */}
+        {/* Write to us */}
         <section className="night-window">
           <LanternWindow />
           <div className="container-contemplative breathing-space">
@@ -386,43 +371,14 @@ export default function BlogPage() {
                   Stay Connected to the Practice
                 </h2>
                 <p className="text-xl leading-relaxed mb-8 text-warm-cream/90">
-                  Receive weekly field notes, practice guidance, and community stories delivered 
-                  with the same contemplative care as our website content. No noise, just wisdom.
+                  Ask to hear when a new note is ready, or tell us about your own three days. We read what you send, and print a story only when you say yes.
                 </p>
-                <div className="bg-warm-cream/10 p-8 rounded-lg mb-8">
-                  <h3 className="text-heading mb-4">What You'll Receive</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-                    <div className="flex items-center space-x-3">
-                      <span className="text-sage-green"><Mail className="glyph" aria-hidden="true" /></span>
-                      <span className="text-warm-cream/80">Weekly field notes from practitioners</span>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="text-sage-green"><Microscope className="glyph" aria-hidden="true" /></span>
-                      <span className="text-warm-cream/80">Contemplative wisdom insights</span>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="text-sage-green"><CalendarRange className="glyph" aria-hidden="true" /></span>
-                      <span className="text-warm-cream/80">Seasonal practice opportunities</span>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="text-sage-green"><Globe className="glyph" aria-hidden="true" /></span>
-                      <span className="text-warm-cream/80">Global community updates</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-                  <input 
-                    type="email" 
-                    placeholder="Your email address" 
-                    className="flex-1 px-4 py-3 rounded-full text-deep-brown placeholder-deep-brown/50 focus:outline-none focus:ring-2 focus:ring-sage-green"
-                  />
-                  <button className="bg-sage-green text-warm-cream px-6 py-3 rounded-full font-medium hover:bg-warm-cream hover:text-deep-brown transition-all duration-300">
-                    Subscribe
-                  </button>
-                </div>
-                <p className="text-sm text-warm-cream/90 mt-4">
-                  Unsubscribe anytime. We honor your attention as sacred.
-                </p>
+                <a
+                  href="mailto:Community@ThreeDaysOff.com?subject=Field%20Notes"
+                  className="btn-light"
+                >
+                  Write to us
+                </a>
               </motion.div>
             </div>
           </div>

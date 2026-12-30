@@ -33,7 +33,7 @@ export default function GlobalCalendarPage() {
                   with global three-day weekend traditions.
                 </p>
                 <p className="text-lg text-sage-green font-medium mb-12">
-                  Join us in building the world's first global contemplative calendar platform.
+                  This calendar is an idea in its first season. We are building it with the people whose days it honors.
                 </p>
               </motion.div>
             </div>
@@ -88,7 +88,7 @@ export default function GlobalCalendarPage() {
               >
                 <h2 className="text-display mb-8">Preview: Global Contemplative Opportunities</h2>
                 <p className="text-xl text-deep-brown/80 mb-12">
-                  Here's a glimpse of what global contemplative calendar intelligence could offer:
+                  Three examples of days the calendar could hold:
                 </p>
               </motion.div>
 
@@ -103,15 +103,12 @@ export default function GlobalCalendarPage() {
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
                     <div>
-                      <h3 className="text-heading mb-2 text-contemplative-gold">May 2026: International Workers' Day Weekend</h3>
-                      <p className="text-deep-brown/80 mb-2">Germany, France, Italy, Belgium, and 120+ countries</p>
-                      <p className="text-sm bg-success-harmony/20 text-success-harmony px-3 py-1 rounded-full inline-block">
-                        High Cultural Appropriateness - Secular memorial with universal themes
-                      </p>
+                      <h3 className="text-heading mb-2 text-contemplative-gold">Each May: International Workers' Day</h3>
+                      <p className="text-deep-brown/80 mb-2">A public holiday in many countries, including Germany, France, Italy and Belgium</p>
                     </div>
                   </div>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Theme:</strong> Labor, Rest, and Human Dignity
+                    <strong>Theme:</strong> Labor, rest, and human dignity. Rest is activism, and this day remembers why.
                   </p>
                   <p className="text-deep-brown/80">
                     <strong>Contemplative Practice:</strong> Reflect on work-life balance, rest as resistance, 
@@ -130,11 +127,8 @@ export default function GlobalCalendarPage() {
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
                     <div>
-                      <h3 className="text-heading mb-2 text-intention-purple">May 2026: Vesak Day (Buddhist)</h3>
+                      <h3 className="text-heading mb-2 text-intention-purple">Each May: Vesak (Buddhist)</h3>
                       <p className="text-deep-brown/80 mb-2">Thailand, Sri Lanka, Myanmar, Cambodia, and Buddhist communities globally</p>
-                      <p className="text-sm bg-success-harmony/20 text-success-harmony px-3 py-1 rounded-full inline-block">
-                        High Cultural Appropriateness - Explicitly contemplative holiday
-                      </p>
                     </div>
                   </div>
                   <p className="text-deep-brown/80 mb-4">
@@ -142,8 +136,7 @@ export default function GlobalCalendarPage() {
                   </p>
                   <p className="text-deep-brown/80">
                     <strong>Contemplative Practice:</strong> Buddha's birth, enlightenment, and death commemorated 
-                    through meditation and compassionate action. This holiday explicitly welcomes respectful 
-                    participation in contemplative practice.
+                    through meditation and compassionate action. We learn about it from Buddhist communities, and join only where we are invited.
                   </p>
                 </motion.div>
 
@@ -157,11 +150,8 @@ export default function GlobalCalendarPage() {
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
                     <div>
-                      <h3 className="text-heading mb-2 text-breath-blue">October 2026: Canadian Thanksgiving</h3>
-                      <p className="text-deep-brown/80 mb-2">Canada and indigenous gratitude traditions</p>
-                      <p className="text-sm bg-gentle-warning/20 text-gentle-warning px-3 py-1 rounded-full inline-block">
-                        Moderate Appropriateness - Cultural consultation required
-                      </p>
+                      <h3 className="text-heading mb-2 text-breath-blue">Each October: Canadian Thanksgiving</h3>
+                      <p className="text-deep-brown/80 mb-2">Canada, a long weekend for many</p>
                     </div>
                   </div>
                   <p className="text-deep-brown/80 mb-4">
@@ -169,7 +159,7 @@ export default function GlobalCalendarPage() {
                   </p>
                   <p className="text-deep-brown/80">
                     <strong>Contemplative Practice:</strong> Gratitude practice, community service, and reflection 
-                    on abundance and scarcity. Requires respectful acknowledgment of indigenous harvest traditions.
+                    on abundance and scarcity. Indigenous nations have their own histories with this day, and we listen to them first.
                   </p>
                 </motion.div>
               </div>
@@ -204,7 +194,7 @@ export default function GlobalCalendarPage() {
                   </div>
                   <h3 className="text-heading mb-4">For Individuals</h3>
                   <p className="text-deep-brown/80">
-                    50+ annual opportunities for conscious pause across diverse cultural traditions. 
+                    More moments in the year for a conscious pause. 
                     Personal contemplative calendar curation. Cultural education integrated with 
                     spiritual practice. Year-round community connection with global practitioners.
                   </p>
@@ -222,7 +212,7 @@ export default function GlobalCalendarPage() {
                   </div>
                   <h3 className="text-heading mb-4">For Cultural Understanding</h3>
                   <p className="text-deep-brown/80">
-                    Respectful engagement with world traditions. Academic-level cultural education. 
+                    Respectful engagement with world traditions. Learning from people who keep these days. 
                     Interfaith cooperation through shared contemplative practice. Cultural preservation 
                     through appreciation rather than appropriation.
                   </p>
@@ -241,7 +231,7 @@ export default function GlobalCalendarPage() {
                   <h3 className="text-heading mb-4">For Global Community</h3>
                   <p className="text-deep-brown/80">
                     Bridge-building between contemplative traditions. Cultural diplomacy through 
-                    conscious pause. Academic partnerships advancing interfaith understanding. 
+                    conscious pause. Partnerships that grow interfaith understanding. 
                     Community formation across geographic and cultural boundaries.
                   </p>
                 </motion.div>
@@ -261,10 +251,9 @@ export default function GlobalCalendarPage() {
                 viewport={{ once: true }}
                 className="text-center mb-16"
               >
-                <h2 className="text-display mb-8">Evidence-Based Cultural Intelligence</h2>
+                <h2 className="text-display mb-8">Listening before we choose</h2>
                 <p className="text-xl text-deep-brown/80 mb-12">
-                  Our research reveals 1,200+ annual three-day weekend opportunities across 200+ countries, 
-                  with 60% showing high cultural appropriateness for external contemplative programming.
+                  Every culture already has its own days of rest. We are listening for where an invitation would be welcome.
                 </p>
               </motion.div>
 
@@ -276,11 +265,9 @@ export default function GlobalCalendarPage() {
                   viewport={{ once: true }}
                   className="bg-warm-white p-6 rounded-lg"
                 >
-                  <h3 className="text-heading mb-3 text-contemplative-gold">European Bridge Day Excellence</h3>
+                  <h3 className="text-heading mb-3 text-contemplative-gold">Bridge days in Europe</h3>
                   <p className="text-deep-brown/80">
-                    Germany's 'Brückentag' culture offers 8-10 annual opportunities. Nordic countries provide 
-                    6-7 contemplative windows with established traditions. May emerges as the universal 
-                    optimal month across all European countries.
+                    In Germany a 'Brückentag', or bridge day, joins a public holiday to the weekend with a single day off. Three days can already be there, waiting.
                   </p>
                 </motion.div>
 
@@ -291,11 +278,9 @@ export default function GlobalCalendarPage() {
                   viewport={{ once: true }}
                   className="bg-warm-white p-6 rounded-lg"
                 >
-                  <h3 className="text-heading mb-3 text-intention-purple">Buddhist Contemplative Alignment</h3>
+                  <h3 className="text-heading mb-3 text-intention-purple">The Day of Vesak</h3>
                   <p className="text-deep-brown/80">
-                    Buddhist-majority countries offer exceptional contemplative appropriateness through holidays 
-                    explicitly focused on meditation and spiritual reflection. Vesak Day celebrations welcome 
-                    respectful outside participation.
+                    Vesak, on the full moon of May, is the most sacred day for many Buddhists. The United Nations has recognized it since 1999. We learn from it as guests, and ask before joining.
                   </p>
                 </motion.div>
 
@@ -306,10 +291,9 @@ export default function GlobalCalendarPage() {
                   viewport={{ once: true }}
                   className="bg-warm-white p-6 rounded-lg"
                 >
-                  <h3 className="text-heading mb-3 text-success-harmony">Secular Memorial Opportunities</h3>
+                  <h3 className="text-heading mb-3 text-success-harmony">Days of memory and labor</h3>
                   <p className="text-deep-brown/80">
-                    Labor Day celebrations, memorial holidays, and national reflection days provide 280+ annual 
-                    opportunities with high cultural appropriateness across 45 countries.
+                    Labor days, memorials and national days of reflection already ask us to stop together. Each belongs to a place and its history.
                   </p>
                 </motion.div>
               </div>
@@ -338,7 +322,7 @@ export default function GlobalCalendarPage() {
                   place for you in this community.
                 </p>
                 <p className="text-lg leading-relaxed mb-12">
-                  Together, we can create the world's first platform that serves both individual 
+                  Together, we can create a place that serves both individual 
                   contemplative practice and global cultural understanding — a living bridge between 
                   traditions that honors diversity while revealing our shared human capacity for 
                   wisdom, compassion, and conscious pause.

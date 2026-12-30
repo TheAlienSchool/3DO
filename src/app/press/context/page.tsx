@@ -94,8 +94,7 @@ export default function PressContextPage() {
                     awareness integrates all aspects of self.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
-                    Contemporary neuroscience now measures what ancient practices always understood—that breathing patterns affect emotional regulation, that physical stillness creates
-                    mental clarity, that spiritual practice has physiological effects. The research stands beside the legacy, and the legacy came first.
+                    Researchers now study some of what ancient practices have long explored—slow breath, stillness, prayer—and find effects in the body. The research stands beside the legacy, and the legacy came first.
                   </p>
                 </motion.div>
 
@@ -114,8 +113,7 @@ export default function PressContextPage() {
                     that transcends individual experience.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed mt-4">
-                    Three Days Off explores this ancient understanding through contemporary coordination—people practicing simultaneously across time zones, creating what research suggests
-                    might be measurable coherence. The technology is old. The scale is new.
+                    Three Days Off explores this ancient understanding through contemporary coordination—people practicing simultaneously across time zones, and learning what a shared pause can become. The technology is old. The scale is new.
                   </p>
                 </motion.div>
               </div>
@@ -152,7 +150,7 @@ export default function PressContextPage() {
               >
                 <h3 className="text-heading mb-3">Buddhist Mindfulness</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
-                  2,500 years of pause practice—Vipassana (insight meditation), shamatha
+                  About 2,500 years of pause practice—Vipassana (insight meditation), shamatha
                   (calm abiding), and mindfulness of breathing as core technologies for awareness
                   development and suffering reduction.
                 </p>
@@ -173,7 +171,7 @@ export default function PressContextPage() {
                 <h3 className="text-heading mb-3">Contemplative Christianity</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
                   Desert Fathers and Mothers, Centering Prayer, Christian meditation, Sabbath
-                  observance—2,000+ years of sacred rest as spiritual practice and divine
+                  observance—centuries of sacred rest as spiritual practice and divine
                   communion through stillness.
                 </p>
                 <p className="text-xs text-warm-cream/90">
@@ -213,7 +211,7 @@ export default function PressContextPage() {
               >
                 <h3 className="text-heading mb-3">Sufi Practice</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
-                  1,400+ years of remembrance (dhikr), whirling meditation, and retreat (khalwa)—stillness as divine remembrance, movement as prayer, withdrawal for intensification
+                  More than a thousand years of remembrance (dhikr), whirling meditation, and retreat (khalwa)—stillness as divine remembrance, movement as prayer, withdrawal for intensification
                   of presence.
                 </p>
                 <p className="text-xs text-warm-cream/90">
@@ -232,7 +230,7 @@ export default function PressContextPage() {
               >
                 <h3 className="text-heading mb-3">Yogic Tradition</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
-                  5,000+ years of practice—Pratyahara (sense withdrawal), pranayama (breath
+                  An ancient practice—Pratyahara (sense withdrawal), pranayama (breath
                   control), dhyana (meditation)—systematic technologies for integrating body,
                   breath, and awareness.
                 </p>
@@ -254,7 +252,7 @@ export default function PressContextPage() {
                 <h3 className="text-heading mb-3">Contemporary Sabbatical</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
                   Stefan Sagmeister's 7:1 sabbatical model—documented evidence that extended
-                  breaks produce breakthrough work. Modern validation of ancient wisdom adapted to
+                  breaks produce breakthrough work. A modern echo of ancient wisdom, adapted to
                   creative professional life.
                 </p>
                 <p className="text-xs text-warm-cream/90">
@@ -331,11 +329,10 @@ export default function PressContextPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Ancient Wisdom AND Contemporary Research</h3>
                   <p className="text-deep-brown/80 leading-relaxed mb-4">
                     Contemplative traditions understood integration millennia before neuroscience could
-                    measure HRV coherence. The research keeps company with the lineage, measuring what masters always knew.
+                    measure HRV coherence. The research keeps company with the lineage, and studies a small part of it.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
-                    Three Days Off holds both—we cite JAMA studies AND honor Buddhist mindfulness.
-                    We reference HeartMath data AND respect Sufi dhikr. Science and spirit are complementary lenses on the same human capacity for transformation.
+                    Three Days Off holds both—we cite trials of meditation AND honor Buddhist mindfulness. We read studies of slow breathing AND respect Sufi dhikr. Science and spirit are complementary lenses on the same human capacity for transformation.
                   </p>
                 </motion.div>
 
@@ -350,8 +347,7 @@ export default function PressContextPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Individual Practice AND Collective Coherence</h3>
                   <p className="text-deep-brown/80 leading-relaxed mb-4">
                     Your practice is deeply personal—what you discover in stillness belongs to you alone.
-                    AND your practice contributes to collective capacity—when thousands practice together,
-                    research suggests measurable coherence emerges.
+                    AND your practice contributes to collective capacity—when many of us practice together, we become company for one another.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
                     The Lantern (personal clarity) AND the Lighthouse (collective orientation) AND the Network
@@ -371,7 +367,7 @@ export default function PressContextPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Pragmatic Structure AND Sacred Practice</h3>
                   <p className="text-deep-brown/80 leading-relaxed mb-4">
                     Three Days Off provides practical framework—PAUSE • BREATHE • OBSERVE, 72-hour
-                    container, research validation, workplace applicability. AND it honors sacred dimensions—lineage wisdom, spiritual integration, collective ritual, mystery.
+                    container, open sources, workplace applicability. AND it honors sacred dimensions—lineage wisdom, spiritual integration, collective ritual, mystery.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
                     You can engage with the practice as nervous system regulation OR as spiritual ceremony
@@ -408,7 +404,7 @@ export default function PressContextPage() {
                   <li>• Religious/Spiritual Coverage :: Cross-cultural contemplative traditions, interfaith wisdom</li>
                   <li>• Cultural Anthropology :: Ancient practices adapted to modern life, cultural preservation</li>
                   <li>• Philosophy Sections :: Integration philosophy, paradox-holding, lenticular thinking</li>
-                  <li>• Consciousness Studies :: Scientific validation of ancient wisdom, integration research</li>
+                  <li>• Consciousness Studies :: What studies of contemplative practice can and cannot tell us</li>
                   <li>• Social Innovation :: How traditional practices address contemporary crises</li>
                 </ul>
               </div>

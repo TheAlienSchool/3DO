@@ -85,11 +85,6 @@ export default function CreatingPracticeSpacesPost() {
               When sharing space with others, practice becomes portable and temporal rather than permanent and physical. A special blanket that transforms any floor space, a meditation cushion that creates instant boundaries, or even a particular chair reserved for preparation moments.
             </p>
 
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "I live in a tiny studio, but every morning I roll out my yoga mat facing the window and suddenly I have a temple that spans from floor to sky."
-              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
-            </blockquote>
-
             <h3 className="text-lg font-semibold mt-8 mb-4">The Temporary Temple</h3>
             <p className="mb-6">
               Some of the most powerful practice spaces exist only during practice time. A kitchen table cleared for morning pages, a bathroom counter that becomes an altar with a single flower, a fire escape that transforms into a breathing garden.
@@ -155,11 +150,6 @@ export default function CreatingPracticeSpacesPost() {
             <p className="mb-6">
               Practice requires intention and creativity rather than financial investment. Some of the most powerful preparation spaces cost nothing to create and everything to maintain through consistent practice.
             </p>
-
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "My practice is a library carrel where I go every Tuesday. I bring the same pen, sit in the same chair, and for two hours that corner of the library becomes my temple. The librarians know me now::they smile when I walk to 'my' spot."
-              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
-            </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Free Practice Resources</h3>
             <ul className="mb-6 space-y-2">

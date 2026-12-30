@@ -30,7 +30,7 @@ export default function PressPage() {
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   Everything you need to tell the story of a global preparation practice—
-                  research-backed, practically applicable, building capacity for what matters.
+                  open about its sources, practical, building capacity for what matters.
                 </p>
                 <p className="text-lg ocean-teal font-medium bg-warm-glow/30 py-3 px-8 rounded-full inline-block">
                   Press inquiries: <a href="mailto:Press@ThreeDaysOff.com" className="hover:underline">Press@ThreeDaysOff.com</a>
@@ -54,12 +54,11 @@ export default function PressPage() {
                 <h2 className="text-display mb-6 three-dots">The Story</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed mb-6">
                   Three Days Off is maximum internal restoration and the development of genius—
-                  a research-backed framework that trains Mind, Body, and Spirit to work together
+                  a framework that invites Mind, Body, and Spirit to work together
                   for breakthrough capacity.
                 </p>
                 <p className="text-lg text-deep-brown/80 leading-relaxed">
-                  When thousands practice together in a shared time window, network effects emerge.
-                  This goes beyond individual self-care—it's a global demonstration of collective coherence.
+                  Rest is activism. We are building toward a shared window of time when people everywhere can practice together, in solidarity.
                 </p>
               </motion.div>
 
@@ -87,8 +86,7 @@ export default function PressPage() {
                       <p className="text-deep-brown/80">
                         The practice addresses what people are actually carrying :: digital fatigue, fragmented
                         attention, burnout, isolation. Through intentional pause, these transform into psychological
-                        renewal, integrated awareness, genius activation, and collective coherence. Research shows
-                        measurable improvements in anxiety (46% reduction), Heart Rate Variability, and creative capacity.
+                        renewal, integrated awareness, genius activation, and collective coherence. Studies of meditation, slow breathing and time off show mostly small to moderate benefits. Three Days Off itself is new, and has yet to be studied.
                       </p>
                     </div>
                     <div>
@@ -96,8 +94,7 @@ export default function PressPage() {
                       <p className="text-deep-brown/80">
                         Individual practice creates collective capacity. When you bring undivided attention to your
                         own integration (the Lantern), you become clear. Your clarity creates orientation for others
-                        (the Lighthouse). When thousands practice together (the Network), research suggests measurable
-                        coherence emerges—a sales funnel with nothing to sell, accessible to anyone who needs it.
+                        (the Lighthouse). When many of us practice together (the Network), light meets light—a sales funnel with nothing to sell, accessible to anyone who needs it.
                       </p>
                     </div>
                   </div>
@@ -172,7 +169,7 @@ export default function PressPage() {
                           <p className="text-sm text-deep-brown/80">
                             Ancient wisdom understood that pause creates capacity, that Mind/Body/Spirit
                             integration is the work, that collective practice amplifies individual clarity.
-                            Contemporary neuroscience now measures what contemplative masters always knew.
+                            Researchers have begun to study a part of what these traditions practice.
                           </p>
                         </div>
 
@@ -182,11 +179,11 @@ export default function PressPage() {
                             This practice stands on:
                           </p>
                           <ul className="text-xs text-deep-brown/80 space-y-1">
-                            <li>• Buddhist mindfulness (2,500 years)</li>
-                            <li>• Contemplative Christianity (2,000+ years)</li>
+                            <li>• Buddhist mindfulness (about 2,500 years)</li>
+                            <li>• Contemplative Christianity (since the early centuries of the church)</li>
                             <li>• Indigenous ceremony (millennia)</li>
-                            <li>• Sufi practice (1,400+ years)</li>
-                            <li>• Yogic tradition (5,000+ years)</li>
+                            <li>• Sufi practice (more than 1,000 years)</li>
+                            <li>• Yogic tradition (ancient)</li>
                             <li>• Sabbatical research (contemporary)</li>
                           </ul>
                         </div>
@@ -200,7 +197,7 @@ export default function PressPage() {
                         </p>
                         <div className="text-xs text-deep-brown/80 space-y-1">
                           <p>• <strong>Off AND On:</strong> Stillness and intensity are both valid paths</p>
-                          <p>• <strong>Ancient AND Modern:</strong> Lineage wisdom validated by contemporary research</p>
+                          <p>• <strong>Ancient AND Modern:</strong> Lineage wisdom in conversation with contemporary research</p>
                           <p>• <strong>Individual AND Collective:</strong> Personal practice creates communal capacity</p>
                           <p>• <strong>Pragmatic AND Sacred:</strong> Framework and mystery coexist</p>
                         </div>
@@ -239,7 +236,7 @@ export default function PressPage() {
                 <h2 className="text-display mb-6">About the Creator</h2>
                 <p className="text-xl text-deep-brown/80">
                   Kamau Zuberi Akabueze bridges preparation practices, creative work,
-                  and research-backed tools to build human capacity.
+                  and thoughtful tools to build human capacity.
                 </p>
               </motion.div>
 
@@ -423,14 +420,14 @@ export default function PressPage() {
                       <span className="text-sage-green"><MessageCircle className="glyph" aria-hidden="true" /></span>
                       <div>
                         <div className="font-semibold">Quote Library</div>
-                        <div className="text-sm text-warm-cream/90">Pullable quotes from founder and participants</div>
+                        <div className="text-sm text-warm-cream/90">Pullable quotes from the founder</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-sage-green"><Microscope className="glyph" aria-hidden="true" /></span>
                       <div>
                         <div className="font-semibold">Research Summary</div>
-                        <div className="text-sm text-warm-cream/90">Scientific backing, study citations, expert opinions</div>
+                        <div className="text-sm text-warm-cream/90">Study citations, and how far each one reaches</div>
                       </div>
                     </div>
                   </div>
@@ -495,7 +492,7 @@ export default function PressPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Wellness & Mental Health</h3>
                   <p className="text-deep-brown/80 mb-4">
                     How structured retreat practices address burnout, anxiety, and digital overwhelm. 
-                    Features scientific research on the neurological benefits of conscious pause.
+                    Explores what studies of meditation, breath and rest have found, and what is still open.
                   </p>
                   <div className="text-sm text-deep-brown/80">
                     <strong>Angles:</strong> Post-pandemic wellness, mental health solutions, 
@@ -514,7 +511,7 @@ export default function PressPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Work Culture & Labor</h3>
                   <p className="text-deep-brown/80 mb-4">
                     Three Days Off is preparing a global pause in 2028, questioning our relationship 
-                    with productivity, rest, and what constitutes meaningful work in 2025.
+                    with productivity, rest, and what constitutes meaningful work today.
                   </p>
                   <div className="text-sm text-deep-brown/80">
                     <strong>Angles:</strong> Future of work, sabbatical culture, productivity paradox, 
@@ -551,7 +548,7 @@ export default function PressPage() {
                 >
                   <h3 className="text-heading mb-4 text-sage-green">Collective Action & Community</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    What happens when thousands practice stillness simultaneously? Exploring 
+                    What could happen if thousands practiced stillness at the same time? Exploring 
                     contemplative practice as form of social action and community building.
                   </p>
                   <div className="text-sm text-deep-brown/80">
@@ -665,7 +662,7 @@ export default function PressPage() {
                     <div>
                       <h4 className="font-semibold text-sage-green mb-2">Research & Data</h4>
                       <p className="text-deep-brown/80 mb-2">Research@ThreeDaysOff.com</p>
-                      <p className="text-sm text-deep-brown/80">Scientific studies, statistics, expert sources</p>
+                      <p className="text-sm text-deep-brown/80">Studies and sources</p>
                     </div>
                     <div>
                       <h4 className="font-semibold text-sage-green mb-2">Custom Assets</h4>

@@ -164,7 +164,7 @@ export default function PreparingPage() {
               <h2 className="text-display mb-6">Choose Your Approach</h2>
               <p className="text-xl text-deep-brown/80 max-w-3xl mx-auto">
                 There's no single "right" way to practice Three Days Off. Here are three approaches
-                that participants have found meaningful—choose what resonates or create your own.
+                that may feel meaningful—choose what resonates or create your own.
               </p>
             </motion.div>
 
@@ -447,7 +447,7 @@ export default function PreparingPage() {
                   Pause as creative problem-solving technique.
                 </p>
                 <p className="text-sm text-sage-green font-medium">
-                  Science validates what mystics have always known.
+                  Science and mystics can sit at the same table.
                 </p>
               </motion.div>
             </div>

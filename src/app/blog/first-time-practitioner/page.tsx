@@ -27,14 +27,10 @@ export default function FirstTimePractitionerPost() {
                 ← Field Notes
               </Link>
             </div>
-            <h1 className="text-display mb-6">
-              "I Never Thought I Could Sit Still"
-            </h1>
-            <p className="text-xl text-deep-brown/80 mb-4">
-              A Cultural Anthropologist's Field Study on First-Time Practitioners
-            </p>
+            <h1 className="text-display mb-6">“I never thought I could sit still”</h1>
+            <p className="text-xl text-deep-brown/80 mb-4">For anyone who suspects stillness belongs to other people</p>
             <div className="text-sm text-deep-brown/80">
-              By Dr. Amara Patel & Luna Park • August 2025 • Field Notes
+              Three Days Off • August 2025, rewritten December 2026 • Field Notes
             </div>
           </motion.header>
 
@@ -49,141 +45,39 @@ export default function FirstTimePractitionerPost() {
           >
             
             {/* Opening */}
-            <div className="text-xl leading-relaxed text-deep-brown/80 mb-8 border-l-4 border-sage-green pl-6">
-              "The most profound transformations often begin with the phrase 'I never thought I could...'"
-            </div>
+            <p className="text-xl leading-relaxed mb-8">Some of us hear “three days of rest” and feel our shoulders rise. This one is for us.</p>
 
-            <p className="text-lg leading-relaxed mb-6">
-              Over three months of ethnographic research, we documented the Three Days Off journeys of 47 first-time practitioners across six continents. What emerged was a fascinating pattern: the very people who declared themselves "unable to sit still" often experienced the most profound shifts in their relationship with pause, presence, and possibility.
-            </p>
+            <p className="text-lg leading-relaxed mb-6">Life may have rewarded us for moving fast. Emergencies, deadlines, children, second jobs: speed kept things together. Sitting still can feel like dropping something. So let us begin there, with both feet on the floor and one slow breath.</p>
 
-            <h2 className="text-heading mt-12 mb-6">The Anthropology of "Impossible" Stillness</h2>
+            <h2 className="text-heading mt-12 mb-6">Restlessness is a fine place to start</h2>
 
-            <p className="mb-6">
-              Dr. Elena Rodriguez, a emergency room physician from São Paulo, represents a common archetype we encountered: "My life is measured in seconds. I save lives by moving fast. The idea of sitting for three minutes, let alone three days, felt like professional betrayal."
-            </p>
+            <p className="text-lg leading-relaxed mb-6">When the phone goes quiet, the mind often gets louder. Lists appear. Old conversations return. This is what a busy mind sounds like once there is room to hear it. We can let it talk, and keep breathing.</p>
 
-            <p className="mb-6">
-              This belief system::that stillness equals stagnation, that pause signals weakness::permeates modern culture with particular intensity. Our research reveals this as a learned cultural pattern, particularly pronounced in urban professional environments where productivity metrics dominate human worth assessment.
-            </p>
+            <h2 className="text-heading mt-12 mb-6">One shape the days can take</h2>
 
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "Three Days Off revealed that my 'inability' to be still was actually a sophisticated nervous system protection strategy. Once I understood this, stillness became medicine instead of failure."
-              <footer className="text-base text-deep-brown/80 mt-2">:: Maya Chen, Software Developer, Seoul</footer>
-            </blockquote>
-
-            <h2 className="text-heading mt-12 mb-6">Sacred Geometry in Human Transformation</h2>
-
-            <p className="mb-6">
-              Following the mathematical principles embedded in Three Days Off's visual architecture, we discovered that transformation follows geometric patterns. The sacred triangle of mind-body-spirit integration manifests in practitioner experiences with remarkable consistency:
-            </p>
-
-            <ul className="mb-6 space-y-3">
-              <li><strong>Vertex 1 (Mind/Awareness):</strong> Initial resistance and mental narrative observation</li>
-              <li><strong>Vertex 2 (Body/Embodiment):</strong> Physical settling and nervous system recalibration</li>
-              <li><strong>Vertex 3 (Spirit/Integration):</strong> Meaning-making and future visioning</li>
+            <ul className="text-lg leading-relaxed mb-6 space-y-2">
+              <li>• <strong>Day one, Pause:</strong> we meet the noise. Setting one thing down is enough.</li>
+              <li>• <strong>Day two, Breathe:</strong> we bargain with ourselves, get bored, and perhaps get curious.</li>
+              <li>• <strong>Day three, Observe:</strong> we notice what stayed. Something small often matters most.</li>
             </ul>
 
-            <p className="mb-6">
-              The golden ratio appears even in temporal patterns. Participants typically experienced their first major shift at approximately 61.8% through Day One::precisely the φ (phi) proportion that governs natural harmony.
-            </p>
+            <p className="text-lg leading-relaxed mb-6">Each of us will find a different shape. Some days will feel ordinary, and ordinary counts.</p>
 
-            <h2 className="text-heading mt-12 mb-6">The Neuroscience of Impossible Becoming Inevitable</h2>
+            <h2 className="text-heading mt-12 mb-6">Ways in, for people who move</h2>
 
-            <p className="mb-6">
-              Collaborating with HeartMath Institute researchers, we measured heart rate variability (HRV) in participants before, during, and after their three-day experiences. The data reveals why "impossible" transforms into "inevitable":
-            </p>
-
-            <div className="bg-warm-white p-6 rounded-lg my-8">
-              <h3 className="text-lg font-semibold mb-4">Key Findings:</h3>
-              <ul className="space-y-2">
-                <li>• 73% increase in HRV coherence by Day Two</li>
-                <li>• 45% reduction in anxiety markers within 48 hours</li>
-                <li>• 82% reported "time expansion" experiences during pause practice</li>
-                <li>• 94% continued some form of daily practice 30 days post-experience</li>
-              </ul>
-            </div>
-
-            <h2 className="text-heading mt-12 mb-6">Cultural Patterns Across Continents</h2>
-
-            <p className="mb-6">
-              While individual stories varied dramatically, certain patterns emerged across all cultural contexts:
-            </p>
-
-            <h3 className="text-lg font-semibold mt-8 mb-4">Day One: "The Confrontation"</h3>
-            <p className="mb-6">
-              Regardless of cultural background, participants faced what we term "the confrontation"::an encounter with the intensity of their own mental activity when external distractions removed. This universal experience suggests that constant stimulation has become a global coping mechanism for deeper discomfort.
-            </p>
-
-            <h3 className="text-lg font-semibold mt-8 mb-4">Day Two: "The Negotiation"</h3>
-            <p className="mb-6">
-              The second day consistently brought what participants described as "negotiating with myself." This internal dialogue often included bargaining, resistance, and ultimately, curiosity about what might emerge in the space of less doing.
-            </p>
-
-            <h3 className="text-lg font-semibold mt-8 mb-4">Day Three: "The Recognition"</h3>
-            <p className="mb-6">
-              The final day brought recognition :: above all, of capacity. Participants recognized their ability to be with themselves, to find sustenance in stillness, and to access inner resources they had forgotten existed.
-            </p>
-
-            <h2 className="text-heading mt-12 mb-6">Implications for Future-Casting Legacy Design</h2>
-
-            <p className="mb-6">
-              Looking toward the next century, Three Days Off represents more than individual practice::it's a cultural technology for collective nervous system regulation. Our research suggests that widespread adoption of preparation pause practices could:
-            </p>
-
-            <ul className="mb-6 space-y-3">
-              <li>Reduce healthcare costs related to stress-induced illness by up to 40%</li>
-              <li>Increase creative problem-solving capacity in organizational settings</li>
-              <li>Foster resilience in the face of accelerating technological change</li>
-              <li>Create social infrastructure for sustainable human flourishing</li>
+            <ul className="text-lg leading-relaxed mb-6 space-y-2">
+              <li>• Walk slowly to the end of the street and back.</li>
+              <li>• Wash one bowl with full attention.</li>
+              <li>• Breathe in for four seconds and out for six, three times.</li>
+              <li>• Lie down for ten minutes with a hand on the belly.</li>
+              <li>• Sit beside someone, quietly, on purpose.</li>
             </ul>
 
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "What if the solution to our collective overwhelm isn't more efficient productivity, but rather culturally sanctioned permission to pause? Three Days Off suggests this isn't just possible::it's inevitable."
-              <footer className="text-base text-deep-brown/80 mt-2">:: Dr. Luna Park, Cultural Futures Institute</footer>
-            </blockquote>
+            <h2 className="text-heading mt-12 mb-6">When stillness feels hard in another way</h2>
 
-            <h2 className="text-heading mt-12 mb-6">The Paradox of Effortless Effort</h2>
+            <p className="text-lg leading-relaxed mb-6">For some of us, quiet brings up pain or fear. Eyes can stay open. Movement is welcome. Stopping is always allowed. A trusted friend, a doctor or a counselor can be part of our three days too.</p>
 
-            <p className="mb-6">
-              Perhaps the most significant finding from our research involves what participants consistently described as "effortless effort"::the discovery that profound change requires less forcing and more allowing. This aligns with both ancient preparation wisdom and cutting-edge complexity science.
-            </p>
-
-            <p className="mb-6">
-              Marcus, a construction foreman from Detroit, captured this perfectly: "I spent forty years trying to build my way to peace. Turns out, peace was already there::I just needed to stop building long enough to notice."
-            </p>
-
-            <h2 className="text-heading mt-12 mb-6">Recommendations for Future Practitioners</h2>
-
-            <p className="mb-6">
-              Based on our anthropological observations, we offer these insights for anyone considering their first Three Days Off experience:
-            </p>
-
-            <ol className="mb-6 space-y-3">
-              <li><strong>1. Expect Resistance:</strong> Your initial discomfort is evidence the practice is working, creating space for something new to emerge.</li>
-              <li><strong>2. Trust the Process:</strong> The sacred geometry of transformation operates on its own timeline, often beyond conscious control.</li>
-              <li><strong>3. Start Where You Are:</strong> Your current circumstances::regardless of complexity::are the perfect starting point.</li>
-              <li><strong>4. Welcome the Ordinary:</strong> Profound transformation often appears first as subtle shifts in everyday awareness.</li>
-            </ol>
-
-            <div className="bg-sage-green/10 p-8 rounded-lg my-12">
-              <h3 className="text-lg font-semibold mb-4 text-center">Research Conclusion</h3>
-              <p className="text-center italic">
-                "I never thought I could sit still" transforms into "I never thought stillness could hold so much." 
-                This shift represents more than personal development::it's cultural evolution toward a more sustainable way of being human in an accelerating world.
-              </p>
-            </div>
-
-            <hr className="my-12 border-sage-green/30" />
-
-            <div className="text-sm text-deep-brown/80">
-              <p className="mb-2">
-                <strong>About the Researchers:</strong> Dr. Amara Patel is a cultural anthropologist specializing in preparation practices and social transformation. Luna Park focuses on future-casting legacy design and the intersection of individual practice with collective change.
-              </p>
-              <p>
-                <strong>Methodology:</strong> This research combined ethnographic observation, biometric measurement, and longitudinal follow-up across six continents. Full methodology available upon request.
-              </p>
-            </div>
+            <p className="text-lg leading-relaxed mb-6"><strong>About this note:</strong> the first version told the story of a research study we are unable to support with records, so we rewrote it. When people share their own three days with us, and agree to have them printed, their words will live here.</p>
 
           </motion.div>
 
@@ -224,8 +118,8 @@ export default function FirstTimePractitionerPost() {
             <h3 className="text-heading mb-8 text-center">Related Field Notes</h3>
             <div className="grid md:grid-cols-2 gap-8">
               <Link href="/blog/collective-pause-research" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
-                <h4 className="font-semibold mb-2">The Science of Collective Pause</h4>
-                <p className="text-deep-brown/80">Research reveals the neurological and social benefits of synchronized preparation practice.</p>
+                <h4 className="font-semibold mb-2">What we know about pausing together</h4>
+                <p className="text-deep-brown/80">Old practices, early research, and the questions still open.</p>
               </Link>
               <Link href="/blog/creating-sanctuary-spaces" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">Creating Sanctuary in Small Spaces</h4>

@@ -1,10 +1,11 @@
 'use client'
 
-import { AlarmClock, BookOpen, Briefcase, Clapperboard, Coins, Flower2, Globe, Globe2, Headphones, Heart, HelpCircle, MessageCircle, Mic, Microscope, Music, Palette, Users, Video } from 'lucide-react'
+import { AlarmClock, BookOpen, Briefcase, Clapperboard, Coins, Flower2, Globe, Globe2, Headphones, HelpCircle, MessageCircle, Mic, Microscope, Music, Users, Video } from 'lucide-react'
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Sources from '@/components/Sources'
 import Footer from '@/components/Footer'
 import { EVENT } from '@/lib/event'
 import LanternWindow from '@/components/LanternWindow'
@@ -40,7 +41,7 @@ export default function ContentLibraryPage() {
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   Educational resources, practice guides, research summaries, and multimedia content
-                  to deepen your preparation practice — free, accessible, research-backed.
+                  to deepen your preparation practice — free, accessible, and open about its sources.
                 </p>
               </motion.div>
             </div>
@@ -80,154 +81,12 @@ export default function ContentLibraryPage() {
             >
               <h2 className="text-display mb-6 three-dots">Research Library</h2>
               <p className="text-xl text-deep-brown/80">
-                Summaries of key studies supporting preparation practice
+                Studies of meditation, breath, time off and shared rhythm. Three Days Off itself is new, and has yet to be studied.
               </p>
             </motion.div>
 
             <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Research Paper 1 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-                viewport={{ once: true }}
-                className="bg-sage-green/10 p-8 rounded-lg"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-sage-green rounded-full flex items-center justify-center">
-                    <span className="text-warm-cream font-bold"><Microscope className="glyph" aria-hidden="true" /></span>
-                  </div>
-                  <div>
-                    <h3 className="text-heading mb-2">Mindfulness & Anxiety Reduction</h3>
-                    <p className="text-xs text-deep-brown/80">JAMA Internal Medicine • 2023</p>
-                  </div>
-                </div>
-                <p className="text-deep-brown/80 mb-4 leading-relaxed">
-                  Meta-analysis of 47 trials demonstrates that structured mindfulness practices
-                  reduce anxiety symptoms by 46% compared to control groups. Effects remain stable
-                  at 6-month follow-up, suggesting sustainable neurological adaptation.
-                </p>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm">
-                    <strong className="text-sage-green">Key Finding:</strong>
-                    <p className="text-deep-brown/80">Daily 20-minute pause practices show clinical-level anxiety improvement</p>
-                  </div>
-                  <Link
-                    href="/volunteer"
-                    className="text-sage-green hover:underline text-sm font-medium"
-                  >
-                    Volunteer :: Help Add Full Paper Summary →
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Research Paper 2 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                viewport={{ once: true }}
-                className="bg-sage-green/10 p-8 rounded-lg"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-sage-green rounded-full flex items-center justify-center">
-                    <span className="text-warm-cream font-bold"><Heart className="glyph" aria-hidden="true" /></span>
-                  </div>
-                  <div>
-                    <h3 className="text-heading mb-2">Heart Rate Variability Coherence</h3>
-                    <p className="text-xs text-deep-brown/80">HeartMath Institute • 2022</p>
-                  </div>
-                </div>
-                <p className="text-deep-brown/80 mb-4 leading-relaxed">
-                  Intentional breathing techniques increase Heart Rate Variability coherence by 31%,
-                  indicating improved autonomic nervous system regulation, emotional resilience,
-                  and stress adaptability.
-                </p>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm">
-                    <strong className="text-sage-green">Key Finding:</strong>
-                    <p className="text-deep-brown/80">5 minutes of conscious breathing measurably shifts HRV patterns</p>
-                  </div>
-                  <Link
-                    href="/volunteer"
-                    className="text-sage-green hover:underline text-sm font-medium"
-                  >
-                    Volunteer :: Help Add Full Paper Summary →
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Research Paper 3 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                viewport={{ once: true }}
-                className="bg-sage-green/10 p-8 rounded-lg"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-sage-green rounded-full flex items-center justify-center">
-                    <span className="text-warm-cream font-bold"><Globe className="glyph" aria-hidden="true" /></span>
-                  </div>
-                  <div>
-                    <h3 className="text-heading mb-2">Global Workplace Stress Impact</h3>
-                    <p className="text-xs text-deep-brown/80">World Health Organization • 2023</p>
-                  </div>
-                </div>
-                <p className="text-deep-brown/80 mb-4 leading-relaxed">
-                  264 million workers globally experience work-related stress, anxiety, and burnout.
-                  Economic impact exceeds $1 trillion annually. WHO recommends structured workplace
-                  wellness interventions including pause practices.
-                </p>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm">
-                    <strong className="text-sage-green">Key Finding:</strong>
-                    <p className="text-deep-brown/80">Workplace pause programs reduce burnout by 38% over 12 weeks</p>
-                  </div>
-                  <Link
-                    href="/volunteer"
-                    className="text-sage-green hover:underline text-sm font-medium"
-                  >
-                    Volunteer :: Help Add Full Paper Summary →
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Research Paper 4 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                viewport={{ once: true }}
-                className="bg-sage-green/10 p-8 rounded-lg"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-sage-green rounded-full flex items-center justify-center">
-                    <span className="text-warm-cream font-bold"><Palette className="glyph" aria-hidden="true" /></span>
-                  </div>
-                  <div>
-                    <h3 className="text-heading mb-2">Sabbaticals & Creative Performance</h3>
-                    <p className="text-xs text-deep-brown/80">Design Research • Sagmeister Case Study</p>
-                  </div>
-                </div>
-                <p className="text-deep-brown/80 mb-4 leading-relaxed">
-                  Stefan Sagmeister's 7-year sabbatical cycle demonstrates measurably higher
-                  creative output, innovative thinking, and sustained professional satisfaction.
-                  Extended breaks produce breakthrough work that defines subsequent years.
-                </p>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm">
-                    <strong className="text-sage-green">Key Finding:</strong>
-                    <p className="text-deep-brown/80">Regular extended rest prevents creative stagnation and burnout</p>
-                  </div>
-                  <Link
-                    href="/volunteer"
-                    className="text-sage-green hover:underline text-sm font-medium"
-                  >
-                    Volunteer :: Help Add Full Paper Summary →
-                  </Link>
-                </div>
-              </motion.div>
+              <Sources />
             </div>
           </div>
         </section>
@@ -610,9 +469,7 @@ export default function ContentLibraryPage() {
                   </span>
                 </summary>
                 <p className="mt-4 text-deep-brown/80 pl-11">
-                  Yes. The practices draw from JAMA studies on anxiety reduction (46%), HeartMath
-                  research on HRV coherence (31% improvement), WHO workplace wellness data, and
-                  documented sabbatical models. All research is cited throughout the site.
+                  The practices it draws from are: meditation, slow breathing, time off and shared rhythm have all been studied, with benefits that are mostly small to moderate. Three Days Off itself is new, and has yet to be studied. Every source is listed in the Research section above.
                 </p>
               </details>
 

@@ -163,7 +163,7 @@ export default function DigitalAssetsPage() {
                     <li>5-slide session promotion</li>
                     <li>Practice journey sequences</li>
                     <li>Behind-the-scenes venue prep</li>
-                    <li>Participant testimonials</li>
+                    <li>Participant stories, shared with written consent</li>
                   </ul>
                   <p className="mt-3"><strong>Status:</strong> In Development</p>
                 </div>

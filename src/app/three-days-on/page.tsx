@@ -108,7 +108,7 @@ export default function ThreeDaysOnPage() {
             >
               <h2 className="text-display mb-6">ENGAGE • AMPLIFY • TRANSCEND</h2>
               <p className="text-xl text-warm-cream/90 max-w-3xl mx-auto">
-                Three Days On follows its own research-backed framework—intentional acceleration
+                Three Days On follows its own framework—intentional acceleration
                 that transforms intensity into insight, pressure into presence, and action into
                 breakthrough performance.
               </p>
@@ -213,7 +213,7 @@ export default function ThreeDaysOnPage() {
                 viewport={{ once: true }}
                 className="text-center mb-16"
               >
-                <h2 className="text-display mb-6">The Neuroscience of Beneficial Stress</h2>
+                <h2 className="text-display mb-6">When challenge helps</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed">
                   Three Days On includes our well-being. It begins with understanding that
                   some nervous systems thrive on conscious challenge and purpose-driven intensity.
@@ -228,16 +228,13 @@ export default function ThreeDaysOnPage() {
                   viewport={{ once: true }}
                   className="bg-sage-green/10 p-8 rounded-lg"
                 >
-                  <h3 className="text-heading mb-4 text-sage-green">Hormetic Stress Response</h3>
+                  <h3 className="text-heading mb-4 text-sage-green">Growing through challenge</h3>
                   <p className="text-deep-brown/80 mb-4">
                     <strong>Beneficial Adaptation:</strong> Like exercise, controlled challenge stimulates 
-                    growth. Research shows that purpose-driven intensity activates neuroplasticity, 
-                    increases BDNF (brain-derived neurotrophic factor), and enhances cognitive flexibility.
+                    growth. Recovery is part of it: the strength arrives in the rest that follows.
                   </p>
                   <p className="text-deep-brown/80">
-                    <strong>Flow State Access:</strong> Mihaly Csikszentmihalyi's research reveals that 
-                    optimal challenge levels create flow states where action and awareness merge, 
-                    time distorts, and peak performance becomes effortless.
+                    <strong>Flow State Access:</strong> Psychologist Mihaly Csikszentmihalyi described flow: a challenge matched to our skill, where action and awareness merge and time feels different.
                   </p>
                 </motion.div>
 
@@ -248,16 +245,12 @@ export default function ThreeDaysOnPage() {
                   viewport={{ once: true }}
                   className="bg-sage-green/10 p-8 rounded-lg"
                 >
-                  <h3 className="text-heading mb-4 text-sage-green">Purpose-Driven Physiology</h3>
+                  <h3 className="text-heading mb-4 text-sage-green">How we see stress</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Meaning-Making Systems:</strong> When aligned with genuine purpose, the body's 
-                    stress response becomes energizing rather than depleting. Stanford research shows 
-                    that meaningful challenge activates different neural pathways than meaningless pressure.
+                    <strong>Mindset:</strong> In a set of{' '}<a href="https://pubmed.ncbi.nlm.nih.gov/23437923/" target="_blank" rel="noopener noreferrer" className="underline">studies from 2013</a>, people who saw stress as something that can strengthen us responded to it differently, and were more open to feedback.
                   </p>
                   <p className="text-deep-brown/80">
-                    <strong>Collective Impact:</strong> Studies on social purpose reveal that working toward 
-                    something larger than oneself can increase stress resilience and create sustainable 
-                    high performance without typical burnout patterns.
+                    <strong>Limits:</strong> Long, unrelieved stress wears us down. Three days has an ending on purpose.
                   </p>
                 </motion.div>
 
@@ -270,14 +263,11 @@ export default function ThreeDaysOnPage() {
                 >
                   <h3 className="text-heading mb-4 text-sage-green">Creative Breakthrough Dynamics</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Constraint and Innovation:</strong> Research shows that creative breakthroughs 
-                    often emerge under conscious constraints and time pressure. The brain's divergent 
-                    thinking networks activate more powerfully when given focused challenges.
+                    <strong>Constraint and Innovation:</strong> Many makers find that a clear limit, a short brief or a finish line, sharpens the work.
                   </p>
                   <p className="text-deep-brown/80">
                     <strong>Integration After Intensity:</strong> Following periods of conscious intensity, 
-                    the brain naturally enters consolidation phases where insights integrate and new 
-                    capabilities stabilize.
+                    rest gives new skills and ideas time to settle.
                   </p>
                 </motion.div>
 

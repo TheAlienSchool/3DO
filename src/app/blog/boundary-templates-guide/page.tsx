@@ -146,11 +146,6 @@ export default function BoundaryTemplatesGuidePost() {
               When caring for children, elderly parents, or others who depend on you, boundaries become collaborative rather than individual. The goal is modified practice rather than abandoned practice.
             </p>
 
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "I told my kids we were having 'quiet weekend' where we'd do gentle activities but skip the usual scheduled chaos. They ended up loving the slower pace, and I got preparation time while still being present for them."
-              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
-            </blockquote>
-
             <h3 className="text-lg font-semibold mt-8 mb-4">For Financial or Job Insecurity</h3>
             <p className="mb-6">
               When economic circumstances make complete unavailability impossible, boundaries become about quality of attention rather than quantity of time offline.
@@ -219,11 +214,6 @@ export default function BoundaryTemplatesGuidePost() {
             <p className="mb-6">
               Thank people for respecting your boundaries and share how the practice served your ability to show up for relationships and responsibilities. This builds understanding and support for future preparation practices.
             </p>
-
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "After my three days off, I was so much more present for family dinner conversations. My partner noticed immediately and has been incredibly supportive of regular preparation time ever since."
-              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
-            </blockquote>
 
             <h2 className="text-heading mt-12 mb-6">Building Long-Term Boundary Skills</h2>
 
