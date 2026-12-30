@@ -10,13 +10,13 @@ export default function PrivacyPage() {
   return (
     <PlainPage
       title="Privacy"
-      intro="You can use everything on this site without telling us who you are. We don’t run ads, use analytics, set tracking cookies or sell information."
+      intro="You can use everything on this site without telling us who you are. This site is free of ads, analytics and tracking cookies, and we sell nothing."
     >
       <h2>When you visit</h2>
       <p>
         Our web host, Bluehost, receives the technical details any website needs to answer you, such as your IP address, the
         page you asked for and your browser type. It may keep these in server logs for security and to keep the site running.
-        We don’t use them to work out who you are.
+        We leave them alone beyond that.
       </p>
 
       <h2>In the breathing room</h2>
@@ -30,20 +30,27 @@ export default function PrivacyPage() {
         <li>when you arrived, and whether you are taking three breaths</li>
       </ul>
       <p>
-        There is no name, location or message. We don’t save it in a database, and it goes when you leave. A Lantern resting
+        That is all of it: no name, no location, no message. It stays out of our database, and it goes when you leave. A Lantern resting
         as an ember listens without announcing itself. Supabase also receives your IP address, as any connection requires, and
         may keep its own technical logs.
       </p>
 
+      <h2>Comfort settings</h2>
+      <p>
+        If you choose a Comfort setting, this device remembers it in its own storage. It stays there, and Start over sets it back.
+        Reading aloud uses a voice from your browser. Some browsers offer online voices, and those receive the page’s words.
+      </p>
+
       <h2>When you fill in a form</h2>
       <ul>
-        <li><strong>Pledge:</strong> what you write stays in your browser tab. It isn’t sent or saved.</li>
+        <li><strong>Pledge:</strong> what you write stays in your browser tab. Nothing is sent or saved.</li>
+        <li><strong>Homepage journal:</strong> your three lines rest in this browser tab, so they survive moving between pages. They leave when the tab closes. The card and the text file are made on your device.</li>
         <li><strong>Practice spaces and calendar partnership:</strong> these prepare an email. We receive only what you choose to send.</li>
       </ul>
 
       <h2>When you email us</h2>
       <p>
-        We receive your address and what you write, and use them to reply. We don’t add you to a mailing list unless you ask.
+        We receive your address and what you write, and use them to reply. We add you to a mailing list only when you ask.
         You can ask us to delete the conversation.
       </p>
 
@@ -54,7 +61,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Children</h2>
-      <p>This site isn’t directed at children under 13, and we don’t knowingly collect information from them.</p>
+      <p>This site is made for people aged 13 and over. We do not knowingly collect information from children.</p>
 
       <h2>Your choices</h2>
       <p>

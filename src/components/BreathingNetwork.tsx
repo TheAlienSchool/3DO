@@ -1,8 +1,8 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import LanternWindow from '@/components/LanternWindow'
+import { useEffect, type ReactNode } from 'react'
 import { useBreathingRoom, useBreathPhase, useThreeBreaths } from '@/lib/useBreathing'
+import { setWorld } from '@/world/store'
 
 const ago = (date: Date) => {
   const minutes = Math.floor((Date.now() - date.getTime()) / 60000)
@@ -12,14 +12,14 @@ const ago = (date: Date) => {
 }
 
 /** Grows for four seconds and settles for six, with everyone. */
-const BreathCue = () => {
+export const BreathCue = () => {
   const phase = useBreathPhase()
   const inhale = phase === 'inhale'
   return (
-    <p className="flex items-center gap-4 text-lg font-medium text-deep-brown">
-      <span aria-hidden="true" className="flex w-11 h-11 shrink-0 items-center justify-center rounded-full border border-deep-brown/30">
+    <p className="flex items-center gap-4 text-lg font-medium text-current">
+      <span aria-hidden="true" className="flex w-11 h-11 shrink-0 items-center justify-center rounded-full border border-current">
         <span
-          className="w-9 h-9 rounded-full bg-sage-green ease-in-out"
+          className="w-9 h-9 rounded-full bg-[#f3b356] ease-in-out"
           style={{
             transform: `scale(${inhale ? 1 : 0.4})`,
             transitionProperty: 'transform',
@@ -36,18 +36,20 @@ const BreathCue = () => {
   )
 }
 
-/** The live breathing room: a window where each lantern is someone who is here now. */
+/** The live breathing room. In the world behind these words, each lantern by the flame is someone here now. */
 export default function BreathingNetwork() {
   const { status, people } = useBreathingRoom({ present: true })
   const count = people.length
   const newest = people[count - 1]
+  const warm = people.some((person) => person.breathing)
+  useEffect(() => setWorld({ people: count, warm }), [count, warm])
+  useEffect(() => () => setWorld({ people: 0, warm: false }), [])
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
-      <LanternWindow scene="room" place={2} className="h-52 sm:h-64 lg:h-72 rounded-2xl" />
-      <div className="mt-5 flex flex-col sm:flex-row items-center sm:justify-between gap-5 sm:gap-8">
-        <div className="text-center sm:text-left min-h-[3.75rem]">
-          <p className="text-lg text-deep-brown">
+    <div className="w-full max-w-2xl">
+      <div className="flex flex-wrap items-center justify-start gap-x-8 gap-y-4">
+        <div className="min-h-[3.75rem]">
+          <p className="text-lg text-current">
             {status === 'connecting' ? (
               'Finding the room'
             ) : status === 'unavailable' ? (
@@ -60,7 +62,7 @@ export default function BreathingNetwork() {
             )}
           </p>
           {newest && (
-            <p className="text-base text-deep-brown/80">
+            <p className="text-base text-current opacity-90">
               {count === 1 ? 'This lantern is yours' : `One lantern is yours. Newest: ${ago(newest.joinedAt)}`}
             </p>
           )}
@@ -85,22 +87,22 @@ export function JoinBreathingButton({
 
   if (breath === null) {
     return (
-      <button type="button" onClick={start} className={`btn-primary ${className}`}>
+      <button type="button" onClick={start} className={`btn-light ${className}`}>
         <span>{children}</span>
       </button>
     )
   }
   return (
-    <div className={`flex flex-col items-center gap-4 p-6 rounded-2xl bg-warm-white border border-sage-green/30 ${className}`}>
-      <p role="status" className="text-deep-brown">
+    <div className={`flex flex-col items-start gap-4 p-6 rounded-2xl border border-current ${className}`}>
+      <p role="status" className="text-current">
         {breath === 0 ? 'Settle in. The next breath is coming.' : `Breath ${breath} of 3`}
       </p>
       <BreathCue />
       <div className="flex gap-6">
-        <button type="button" onClick={() => { stop(); onJoin() }} className="min-h-[44px] underline underline-offset-4 text-deep-brown">
+        <button type="button" onClick={() => { stop(); onJoin() }} className="min-h-[44px] underline underline-offset-4 text-current">
           Skip ahead
         </button>
-        <button type="button" onClick={stop} className="min-h-[44px] underline underline-offset-4 text-deep-brown">
+        <button type="button" onClick={stop} className="min-h-[44px] underline underline-offset-4 text-current">
           Stop
         </button>
       </div>

@@ -1,11 +1,12 @@
 'use client'
 
+import { Flower2, Globe, Handshake } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function GlobalCalendarPage() {
   return (
@@ -14,7 +15,7 @@ export default function GlobalCalendarPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -23,8 +24,8 @@ export default function GlobalCalendarPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  GLOBAL THREE DAYS OFF<br />
-                  CALENDAR
+                  Global Three Days Off{' '}<br />
+                  calendar
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-8 max-w-4xl mx-auto leading-relaxed">
                   Discover contemplative pause opportunities across cultures and continents. 
@@ -37,7 +38,6 @@ export default function GlobalCalendarPage() {
               </motion.div>
             </div>
           </div>
-          <LanternDoor shape="ring" place={4} />
         </section>
 
         {/* Vision Statement */}
@@ -104,7 +104,7 @@ export default function GlobalCalendarPage() {
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
                     <div>
                       <h3 className="text-heading mb-2 text-contemplative-gold">May 2026: International Workers' Day Weekend</h3>
-                      <p className="text-deep-brown/70 mb-2">Germany, France, Italy, Belgium, and 120+ countries</p>
+                      <p className="text-deep-brown/80 mb-2">Germany, France, Italy, Belgium, and 120+ countries</p>
                       <p className="text-sm bg-success-harmony/20 text-success-harmony px-3 py-1 rounded-full inline-block">
                         High Cultural Appropriateness - Secular memorial with universal themes
                       </p>
@@ -131,7 +131,7 @@ export default function GlobalCalendarPage() {
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
                     <div>
                       <h3 className="text-heading mb-2 text-intention-purple">May 2026: Vesak Day (Buddhist)</h3>
-                      <p className="text-deep-brown/70 mb-2">Thailand, Sri Lanka, Myanmar, Cambodia, and Buddhist communities globally</p>
+                      <p className="text-deep-brown/80 mb-2">Thailand, Sri Lanka, Myanmar, Cambodia, and Buddhist communities globally</p>
                       <p className="text-sm bg-success-harmony/20 text-success-harmony px-3 py-1 rounded-full inline-block">
                         High Cultural Appropriateness - Explicitly contemplative holiday
                       </p>
@@ -158,7 +158,7 @@ export default function GlobalCalendarPage() {
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
                     <div>
                       <h3 className="text-heading mb-2 text-breath-blue">October 2026: Canadian Thanksgiving</h3>
-                      <p className="text-deep-brown/70 mb-2">Canada and indigenous gratitude traditions</p>
+                      <p className="text-deep-brown/80 mb-2">Canada and indigenous gratitude traditions</p>
                       <p className="text-sm bg-gentle-warning/20 text-gentle-warning px-3 py-1 rounded-full inline-block">
                         Moderate Appropriateness - Cultural consultation required
                       </p>
@@ -200,7 +200,7 @@ export default function GlobalCalendarPage() {
                   className="text-center"
                 >
                   <div className="w-16 h-16 bg-contemplative-gold rounded-full mx-auto mb-6 flex items-center justify-center">
-                    <span className="text-warm-cream font-bold text-xl">🧘</span>
+                    <span className="text-warm-cream font-bold text-xl"><Flower2 className="glyph" aria-hidden="true" /></span>
                   </div>
                   <h3 className="text-heading mb-4">For Individuals</h3>
                   <p className="text-deep-brown/80">
@@ -218,7 +218,7 @@ export default function GlobalCalendarPage() {
                   className="text-center"
                 >
                   <div className="w-16 h-16 bg-intention-purple rounded-full mx-auto mb-6 flex items-center justify-center">
-                    <span className="text-warm-cream font-bold text-xl">🌍</span>
+                    <span className="text-warm-cream font-bold text-xl"><Globe className="glyph" aria-hidden="true" /></span>
                   </div>
                   <h3 className="text-heading mb-4">For Cultural Understanding</h3>
                   <p className="text-deep-brown/80">
@@ -236,7 +236,7 @@ export default function GlobalCalendarPage() {
                   className="text-center"
                 >
                   <div className="w-16 h-16 bg-success-harmony rounded-full mx-auto mb-6 flex items-center justify-center">
-                    <span className="text-warm-cream font-bold text-xl">🤝</span>
+                    <span className="text-warm-cream font-bold text-xl"><Handshake className="glyph" aria-hidden="true" /></span>
                   </div>
                   <h3 className="text-heading mb-4">For Global Community</h3>
                   <p className="text-deep-brown/80">
@@ -318,8 +318,8 @@ export default function GlobalCalendarPage() {
         </section>
 
         {/* Partnership Invitation */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={22} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto text-center">
               <motion.div
@@ -330,8 +330,7 @@ export default function GlobalCalendarPage() {
               >
                 <h2 className="text-display mb-8">Help Us Build the Future of Global Contemplative Practice</h2>
                 <p className="text-xl leading-relaxed mb-8">
-                  This vision requires community. We cannot and should not build a global contemplative 
-                  calendar without authentic partnership with the cultures and traditions we hope to honor.
+                  This vision requires community. We build a global contemplative calendar in authentic partnership with the cultures and traditions we hope to honor.
                 </p>
                 <p className="text-lg leading-relaxed mb-8">
                   Whether you're a cultural tradition keeper, academic researcher, technology innovator, 
@@ -488,7 +487,7 @@ export default function GlobalCalendarPage() {
                 Three Days Off
               </span>
             </div>
-            <p className="text-deep-brown/70 mb-6">
+            <p className="text-deep-brown/80 mb-6">
               A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm">

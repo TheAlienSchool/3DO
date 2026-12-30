@@ -4,21 +4,23 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Footer from '@/components/Footer'
 
 export default function CollectivePauseResearchPost() {
   return (
     <div className="min-h-screen bg-gradient-contemplative">
       <Navigation />
       
-      <main className="pt-20">
-        <article className="container-contemplative breathing-space max-w-4xl mx-auto">
+      <main id="main-content" className="pt-20">
+        <article className="post">
           
           {/* Article Header */}
           <motion.header
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
+            data-window
+            className="post-hero"
           >
             <div className="mb-6">
               <Link href="/blog" className="text-sage-green hover:text-deep-brown transition-colors">
@@ -28,13 +30,15 @@ export default function CollectivePauseResearchPost() {
             <h1 className="text-display mb-6">
               The Research Behind Collective Preparation
             </h1>
-            <p className="text-xl text-deep-brown/70 mb-4">
+            <p className="text-xl text-deep-brown/80 mb-4">
               Ancient Practices and Modern Research on Synchronized Preparation States
             </p>
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               Three Days Off Community • Research Insights • August 2025
             </div>
           </motion.header>
+
+          <div className="paper-sheet">
 
           {/* Article Content */}
           <motion.div
@@ -77,7 +81,7 @@ export default function CollectivePauseResearchPost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "When we practice together, I feel held by something larger while becoming more myself. It's like individual clarity increases because of the group presence, not despite it."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Three Days Off Community Member</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Three Days Off Community Member</footer>
             </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Pattern 1: The Group Threshold</h3>
@@ -123,7 +127,7 @@ export default function CollectivePauseResearchPost() {
               <p className="mb-4">
                 "There's something about practicing together that creates a field of safety and presence. Individual nervous systems seem to regulate more easily when held by collective practice, creating space for deeper insight to emerge."
               </p>
-              <footer className="text-sm text-deep-brown/60">:: Three Days Off Community Insight</footer>
+              <footer className="text-sm text-deep-brown/80">:: Three Days Off Community Insight</footer>
             </div>
 
             <h2 className="text-heading mt-12 mb-6">Research Applications and Future Possibilities</h2>
@@ -147,7 +151,7 @@ export default function CollectivePauseResearchPost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "Sometimes when I'm practicing Three Days Off, I feel connected to this vast network of people around the world who are also choosing pause. It's like we're all breathing together across time zones."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Three Days Off Global Community Member</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Three Days Off Global Community Member</footer>
             </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Local Community Effects</h3>
@@ -170,7 +174,7 @@ export default function CollectivePauseResearchPost() {
 
             <div className="grid md:grid-cols-2 gap-6 my-8">
               <div className="bg-warm-white p-6 rounded-lg">
-                <h4 className="font-semibold mb-3">Enhanced Effectiveness</h4>
+                <h3 className="font-semibold mb-3">Enhanced Effectiveness</h3>
                 <ul className="space-y-2 text-sm">
                   <li>• More thoughtful and efficient decision-making</li>
                   <li>• Significant improvement in creative project outcomes</li>
@@ -221,7 +225,7 @@ export default function CollectivePauseResearchPost() {
 
             <hr className="my-12 border-sage-green/30" />
 
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               <p className="mb-2">
                 <strong>Research Sources:</strong> Preparation traditions worldwide, Three Days Off community insights, emerging research in social neuroscience and collective behavior, cultural anthropology, and contemporary meditation communities.
               </p>
@@ -273,26 +277,20 @@ export default function CollectivePauseResearchPost() {
             <div className="grid md:grid-cols-2 gap-8">
               <Link href="/blog/first-time-practitioner" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">First-Time Practitioner Study</h4>
-                <p className="text-deep-brown/70">Research on transformation patterns in beginning practitioners.</p>
+                <p className="text-deep-brown/80">Research on transformation patterns in beginning practitioners.</p>
               </Link>
               <Link href="/blog/three-days-on-intensity" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">When Intensity Builds Capacity</h4>
-                <p className="text-deep-brown/70">Research on the benefits of sustained high-performance states.</p>
+                <p className="text-deep-brown/80">Research on the benefits of sustained high-performance states.</p>
               </Link>
             </div>
           </motion.div>
 
+        </div>
         </article>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-soft-gray py-12 mt-16">
-        <div className="container-contemplative text-center">
-          <p className="text-deep-brown/70">
-            A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

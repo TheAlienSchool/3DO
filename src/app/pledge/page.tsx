@@ -1,5 +1,6 @@
 'use client'
 
+import { Check, Globe, Handshake, Sprout } from 'lucide-react'
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -41,7 +42,7 @@ export default function PledgePage() {
                   className="max-w-2xl mx-auto"
                 >
                   <div className="w-20 h-20 bg-success-harmony rounded-full mx-auto mb-8 flex items-center justify-center">
-                    <span className="text-warm-cream font-bold text-2xl">✓</span>
+                    <span className="text-warm-cream font-bold text-2xl"><Check className="glyph" aria-hidden="true" /></span>
                   </div>
                   
                   <h1 className="text-hero mb-8">
@@ -74,7 +75,7 @@ export default function PledgePage() {
                   <div className="grid md:grid-cols-2 gap-6 mb-8">
                     <div className="bg-warm-white p-6 rounded-lg">
                       <h3 className="font-semibold mb-3">Share Your Practice</h3>
-                      <p className="text-sm text-deep-brown/70 mb-4">
+                      <p className="text-sm text-deep-brown/80 mb-4">
                         Invite others to prepare with you
                       </p>
                       <button
@@ -94,7 +95,7 @@ export default function PledgePage() {
 
                     <div className="bg-warm-white p-6 rounded-lg">
                       <h3 className="font-semibold mb-3">Prepare for Your Practice</h3>
-                      <p className="text-sm text-deep-brown/70 mb-4">
+                      <p className="text-sm text-deep-brown/80 mb-4">
                         Get ready for your three days
                       </p>
                       <Link href="/preparing" className="btn-secondary px-4 py-2 text-sm inline-block">
@@ -123,7 +124,7 @@ export default function PledgePage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -132,12 +133,11 @@ export default function PledgePage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  Begin Your<br />
+                  Begin Your{' '}<br />
                   Preparation Practice
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
-                  Your practice connects you to thousands preparing together.
-                  Simple, practical, research-backed—preparation for what matters to you.
+                  Three days, one intention, our own words. Settle in, take one slow breath, and begin.
                 </p>
               </motion.div>
             </div>
@@ -157,7 +157,7 @@ export default function PledgePage() {
               >
                 <h2 className="text-display mb-6">Your Practice Details</h2>
                 <p className="text-xl text-deep-brown/80">
-                  Simple information to connect you with thousands preparing together.
+                  Simple information to shape our three days.
                 </p>
               </motion.div>
 
@@ -206,7 +206,7 @@ export default function PledgePage() {
                   {/* Intention */}
                   <div>
                     <label htmlFor="intention" className="block text-sm font-medium text-deep-brown mb-2">
-                      Your Intention <span className="text-sage-green/60">(optional)</span>
+                      Your Intention <span className="text-sage-green">(optional)</span>
                     </label>
                     <textarea
                       id="intention"
@@ -222,9 +222,8 @@ export default function PledgePage() {
                   {/* Checkboxes */}
                   {/* Privacy Note */}
                   <div className="bg-warm-white p-4 rounded-lg">
-                    <p className="text-xs text-deep-brown/60">
-                      <strong>Privacy:</strong> What you write here stays in this browser tab. It is not sent or saved
-                      anywhere, and it disappears when you leave the page.
+                    <p className="text-xs text-deep-brown/80">
+                      <strong>Privacy:</strong> What you write here stays in this browser tab. It leaves when the page closes, so nothing is sent or saved.
                     </p>
                   </div>
 
@@ -252,7 +251,7 @@ export default function PledgePage() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-display mb-8">
-                  You're Joining Thousands Preparing Together
+                  We are preparing together
                 </h2>
                 <p className="text-xl leading-relaxed mb-8 text-deep-brown/80">
                   Each person who practices Three Days Off strengthens the whole. Your preparation
@@ -263,30 +262,30 @@ export default function PledgePage() {
                 <div className="grid md:grid-cols-3 gap-6">
                   <div className="bg-warm-white p-6 rounded-lg">
                     <div className="w-12 h-12 bg-contemplative-gold rounded-full mx-auto mb-4 flex items-center justify-center">
-                      <span className="text-warm-cream font-bold">🌍</span>
+                      <span className="text-warm-cream font-bold"><Globe className="glyph" aria-hidden="true" /></span>
                     </div>
                     <h3 className="font-semibold mb-2">Global Practice</h3>
-                    <p className="text-sm text-deep-brown/70">
-                      People in dozens of countries preparing together
+                    <p className="text-sm text-deep-brown/80">
+                      People preparing together, wherever they are
                     </p>
                   </div>
 
                   <div className="bg-warm-white p-6 rounded-lg">
                     <div className="w-12 h-12 bg-intention-purple rounded-full mx-auto mb-4 flex items-center justify-center">
-                      <span className="text-warm-cream font-bold">🤝</span>
+                      <span className="text-warm-cream font-bold"><Handshake className="glyph" aria-hidden="true" /></span>
                     </div>
                     <h3 className="font-semibold mb-2">Shared Timing</h3>
-                    <p className="text-sm text-deep-brown/70">
+                    <p className="text-sm text-deep-brown/80">
                       Individual practice within collective preparation window
                     </p>
                   </div>
 
                   <div className="bg-warm-white p-6 rounded-lg">
                     <div className="w-12 h-12 bg-success-harmony rounded-full mx-auto mb-4 flex items-center justify-center">
-                      <span className="text-warm-cream font-bold">🌱</span>
+                      <span className="text-warm-cream font-bold"><Sprout className="glyph" aria-hidden="true" /></span>
                     </div>
                     <h3 className="font-semibold mb-2">Research-Backed</h3>
-                    <p className="text-sm text-deep-brown/70">
+                    <p className="text-sm text-deep-brown/80">
                       HeartMath, neuroscience, and workplace studies validate this approach
                     </p>
                   </div>

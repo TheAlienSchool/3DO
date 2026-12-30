@@ -1,5 +1,6 @@
 'use client'
 
+import { Accessibility, CalendarDays, ClipboardList, FileText, Globe2, Hammer, Handshake, RefreshCw, Ruler, Timer } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -14,7 +15,7 @@ export default function ProgrammingKitPage() {
 
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -23,7 +24,7 @@ export default function ProgrammingKitPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  PROGRAMMING KIT<br />
+                  Programming kit{' '}<br />
                   Facilitator Resources & Event Creation
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
@@ -47,7 +48,7 @@ export default function ProgrammingKitPage() {
               >
                 <h2 className="text-display mb-6 three-dots">From Practice to Programming</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed">
-                  Three Days Off programming isn't about teaching meditation or imposing techniques. It's about creating containers where people can discover their own relationship with PAUSE • BREATHE • OBSERVE.
+                  Three Days Off programming creates containers where people can discover their own relationship with PAUSE • BREATHE • OBSERVE.
                 </p>
               </motion.div>
 
@@ -61,9 +62,9 @@ export default function ProgrammingKitPage() {
                 >
                   <h3 className="text-heading mb-4 text-sage-green">Facilitation Philosophy</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    Less instruction, more invitation. Facilitators create conditions for practice rather than directing experience. The framework is simple enough that people don't need experts—they need supportive containers.
+                    Less instruction, more invitation. Facilitators create conditions for practice rather than directing experience. The framework is simple enough that a supportive container is all people need.
                   </p>
-                  <ul className="space-y-2 text-sm text-deep-brown/70">
+                  <ul className="space-y-2 text-sm text-deep-brown/80">
                     <li>• Hold space without controlling outcomes</li>
                     <li>• Trust participants' inner wisdom</li>
                     <li>• Offer structure without rigidity</li>
@@ -82,7 +83,7 @@ export default function ProgrammingKitPage() {
                   <p className="text-deep-brown/80 mb-4">
                     These resources adapt to your venue's capacity and community needs. Single 30-minute sessions, multi-hour workshops, ongoing practice groups—all built on the same foundational framework.
                   </p>
-                  <div className="text-sm text-deep-brown/70">
+                  <div className="text-sm text-deep-brown/80">
                     <p className="font-medium mb-2">Session Formats:</p>
                     <p>• 30-minute Introduction<br />
                     • 90-minute Workshop<br />
@@ -121,13 +122,13 @@ export default function ProgrammingKitPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📋</span>
+                  <span className="text-warm-cream text-3xl"><ClipboardList className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Facilitator Guides</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Step-by-step session outlines, timing guides, transition scripts, and group management principles for holding contemplative space.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Includes:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Session opening scripts</li>
@@ -149,13 +150,13 @@ export default function ProgrammingKitPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">⏱️</span>
+                  <span className="text-warm-cream text-3xl"><Timer className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Session Outlines</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Minute-by-minute breakdowns for different session types—from brief intro sessions to extended workshops with integration time.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Session Types:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>30min: Framework Introduction</li>
@@ -177,13 +178,13 @@ export default function ProgrammingKitPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📄</span>
+                  <span className="text-warm-cream text-3xl"><FileText className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Participant Materials</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Handouts, practice guides, reflection prompts, and take-home resources that support continued practice after sessions.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Materials Include:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Framework overview cards</li>
@@ -205,13 +206,13 @@ export default function ProgrammingKitPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📅</span>
+                  <span className="text-warm-cream text-3xl"><CalendarDays className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Event Creation Templates</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Registration forms, event descriptions, announcement copy, email sequences—everything needed to launch and promote sessions.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Templates for:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Event page copy</li>
@@ -235,9 +236,9 @@ export default function ProgrammingKitPage() {
                 viewport={{ once: true }}
                 className="bg-warm-white p-6 rounded-lg"
               >
-                <div className="text-3xl mb-3 text-center">🏗️</div>
+                <div className="text-3xl mb-3 text-center"><Hammer className="glyph" aria-hidden="true" /></div>
                 <h4 className="font-semibold text-center mb-3">Space Setup Guides</h4>
-                <p className="text-sm text-deep-brown/70">
+                <p className="text-sm text-deep-brown/80">
                   Room arrangement, seating configurations, lighting recommendations, sound considerations for contemplative environments.
                 </p>
               </motion.div>
@@ -250,9 +251,9 @@ export default function ProgrammingKitPage() {
                 viewport={{ once: true }}
                 className="bg-warm-white p-6 rounded-lg"
               >
-                <div className="text-3xl mb-3 text-center">🔄</div>
+                <div className="text-3xl mb-3 text-center"><RefreshCw className="glyph" aria-hidden="true" /></div>
                 <h4 className="font-semibold text-center mb-3">Adaptation Guidelines</h4>
-                <p className="text-sm text-deep-brown/70">
+                <p className="text-sm text-deep-brown/80">
                   How to modify sessions for different contexts—corporate settings, faith communities, educational institutions, public spaces.
                 </p>
               </motion.div>
@@ -265,9 +266,9 @@ export default function ProgrammingKitPage() {
                 viewport={{ once: true }}
                 className="bg-warm-white p-6 rounded-lg"
               >
-                <div className="text-3xl mb-3 text-center">♿</div>
+                <div className="text-3xl mb-3 text-center"><Accessibility className="glyph" aria-hidden="true" /></div>
                 <h4 className="font-semibold text-center mb-3">Accessibility Resources</h4>
-                <p className="text-sm text-deep-brown/70">
+                <p className="text-sm text-deep-brown/80">
                   Guidance for creating inclusive sessions—physical accessibility, neurodivergent considerations, trauma-informed approaches.
                 </p>
               </motion.div>
@@ -297,8 +298,8 @@ export default function ProgrammingKitPage() {
                   {/* Arrival & Settling */}
                   <div className="border-l-4 border-sage-green pl-6">
                     <div className="flex items-baseline justify-between mb-2">
-                      <h4 className="font-semibold text-sage-green">Arrival & Settling</h4>
-                      <span className="text-sm text-deep-brown/60">0-10 minutes</span>
+                      <h3 className="font-semibold text-sage-green">Arrival & Settling</h3>
+                      <span className="text-sm text-deep-brown/80">0-10 minutes</span>
                     </div>
                     <p className="text-sm text-deep-brown/80">
                       Gentle arrival, find seating, ambient environment. Brief welcome without rushing transition from external world.
@@ -309,7 +310,7 @@ export default function ProgrammingKitPage() {
                   <div className="border-l-4 border-sage-green pl-6">
                     <div className="flex items-baseline justify-between mb-2">
                       <h4 className="font-semibold text-sage-green">Opening & Context</h4>
-                      <span className="text-sm text-deep-brown/60">10-20 minutes</span>
+                      <span className="text-sm text-deep-brown/80">10-20 minutes</span>
                     </div>
                     <p className="text-sm text-deep-brown/80">
                       Brief introduction to Three Days Off framework, PAUSE • BREATHE • OBSERVE. Why preparation practice matters. Set container for session.
@@ -320,7 +321,7 @@ export default function ProgrammingKitPage() {
                   <div className="border-l-4 border-sage-green pl-6">
                     <div className="flex items-baseline justify-between mb-2">
                       <h4 className="font-semibold text-sage-green">Guided Practice (PAUSE • BREATHE • OBSERVE)</h4>
-                      <span className="text-sm text-deep-brown/60">20-50 minutes</span>
+                      <span className="text-sm text-deep-brown/80">20-50 minutes</span>
                     </div>
                     <p className="text-sm text-deep-brown/80">
                       Moving through framework phases with gentle guidance. Extended silence. Minimal instruction once practice begins.
@@ -331,10 +332,10 @@ export default function ProgrammingKitPage() {
                   <div className="border-l-4 border-sage-green pl-6">
                     <div className="flex items-baseline justify-between mb-2">
                       <h4 className="font-semibold text-sage-green">Integration & Reflection</h4>
-                      <span className="text-sm text-deep-brown/60">50-75 minutes</span>
+                      <span className="text-sm text-deep-brown/80">50-75 minutes</span>
                     </div>
                     <p className="text-sm text-deep-brown/80">
-                      Gentle return. Optional sharing (never required). Q&A about practice. Connecting experience to daily life.
+                      Gentle return. Optional sharing. Q&A about practice. Connecting experience to daily life.
                     </p>
                   </div>
 
@@ -342,7 +343,7 @@ export default function ProgrammingKitPage() {
                   <div className="border-l-4 border-sage-green pl-6">
                     <div className="flex items-baseline justify-between mb-2">
                       <h4 className="font-semibold text-sage-green">Closing & Resources</h4>
-                      <span className="text-sm text-deep-brown/60">75-90 minutes</span>
+                      <span className="text-sm text-deep-brown/80">75-90 minutes</span>
                     </div>
                     <p className="text-sm text-deep-brown/80">
                       Share take-home materials, practice resources, upcoming sessions. Gentle completion without rushing departure.
@@ -351,7 +352,7 @@ export default function ProgrammingKitPage() {
                 </div>
 
                 <div className="mt-8 p-6 bg-warm-white rounded-lg">
-                  <p className="text-sm text-deep-brown/70 italic">
+                  <p className="text-sm text-deep-brown/80 italic">
                     <strong>Note:</strong> All timing is flexible. Some groups need more settling time, others move quickly into practice. The framework adapts to the nervous systems in the room.
                   </p>
                 </div>
@@ -361,8 +362,8 @@ export default function ProgrammingKitPage() {
         </section>
 
         {/* Help Build Section */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={36} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto text-center">
               <motion.div
@@ -424,21 +425,21 @@ export default function ProgrammingKitPage() {
               <h3 className="text-heading text-center mb-8">Other Venue Resources</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Link href="/venues/space-assets" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">📐</div>
+                  <div className="text-3xl mb-3 text-center"><Ruler className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Space Assets</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Posters, signage, environmental graphics for venues</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Posters, signage, environmental graphics for venues</p>
                 </Link>
 
                 <Link href="/venues/digital-assets" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">🌐</div>
+                  <div className="text-3xl mb-3 text-center"><Globe2 className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Digital Assets</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Website graphics, social media, email templates</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Website graphics, social media, email templates</p>
                 </Link>
 
                 <Link href="/venues/community" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">🤝</div>
+                  <div className="text-3xl mb-3 text-center"><Handshake className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Community Resources</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Engagement guides, moderation tools, reflection prompts</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Engagement guides, moderation tools, reflection prompts</p>
                 </Link>
               </div>
 

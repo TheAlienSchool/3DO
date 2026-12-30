@@ -11,7 +11,7 @@ const contacts = [
   ['Offer a practice space', 'Venues@ThreeDaysOff.com', 'Where you are, what the space is like, and what you imagine happening there.'],
   ['Volunteer or support the work', 'Community@ThreeDaysOff.com', 'What you’d like to help with, or what moved you.'],
   ['Press', 'Press@ThreeDaysOff.com', 'Your publication, your question and your deadline.'],
-  ['Access needs, privacy or anything else', 'Community@ThreeDaysOff.com', 'Tell us what got in your way, or what you’d like us to do.'],
+  ['Access needs, privacy or anything else', 'Community@ThreeDaysOff.com', 'Tell us what would help.'],
 ]
 
 export default function ContactPage() {
@@ -34,7 +34,7 @@ export default function ContactPage() {
 
       <h2>If you need help now</h2>
       <p>
-        This inbox isn’t monitored around the clock, and Three Days Off isn’t medical care or crisis support. If you or someone
+        This inbox is read when we are awake. Three Days Off is a rest practice, and medical care and crisis support live elsewhere. If you or someone
         else is in danger, contact your local emergency services. In the United States you can call or text 988. Elsewhere,{' '}
         <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a> lists support by
         country.
@@ -42,7 +42,7 @@ export default function ContactPage() {
 
       <h2>Before you write</h2>
       <p>
-        Please don’t send health details or passwords. Our <Link href="/privacy">privacy page</Link> explains what we do with
+        Please keep health details and passwords to yourself. Our <Link href="/privacy">privacy page</Link> explains what we do with
         your message.
       </p>
     </PlainPage>

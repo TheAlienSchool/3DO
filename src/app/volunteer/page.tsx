@@ -1,10 +1,11 @@
 'use client'
 
+import { Briefcase, Handshake, HeartHandshake, Mountain, Palette, PenLine, Settings } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
-import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function VolunteerPage() {
   return (
@@ -13,7 +14,7 @@ export default function VolunteerPage() {
 
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -22,11 +23,11 @@ export default function VolunteerPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  VOLUNTEER WITH<br />
-                  THREE DAYS OFF
+                  Volunteer with{' '}<br />
+                  Three Days Off
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
-                  Help build the infrastructure for a global preparation practice — your skills create capacity for thousands
+                  Help build the infrastructure for a global preparation practice — our skills create capacity for many
                 </p>
                 <p className="text-lg text-sage-green font-medium max-w-2xl mx-auto">
                   This practice costs nothing and serves everyone. Your contribution—whether a few hours or ongoing support—helps
@@ -35,7 +36,6 @@ export default function VolunteerPage() {
               </motion.div>
             </div>
           </div>
-          <LanternDoor shape="days" place={2} />
         </section>
 
         {/* Volunteer Opportunities Grid */}
@@ -63,7 +63,7 @@ export default function VolunteerPage() {
                 viewport={{ once: true }}
                 className="bg-sage-green/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">✍️</div>
+                <div className="text-4xl mb-4"><PenLine className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-4">Content Creation & Writing</h3>
                 <p className="text-deep-brown/80 mb-6 leading-relaxed">
                   Help develop resources that guide practitioners through preparation practice.
@@ -76,8 +76,8 @@ export default function VolunteerPage() {
                   <li>• <strong>Research Summaries:</strong> Digestible explanations of neuroscience, psychology, contemplative studies</li>
                 </ul>
                 <div className="bg-warm-white p-4 rounded">
-                  <p className="text-sm text-deep-brown/70 mb-2"><strong>Skills Needed:</strong></p>
-                  <p className="text-sm text-deep-brown/70">Clear writing, research synthesis, contemplative practice understanding, empathy for diverse experiences</p>
+                  <p className="text-sm text-deep-brown/80 mb-2"><strong>Skills Needed:</strong></p>
+                  <p className="text-sm text-deep-brown/80">Clear writing, research synthesis, contemplative practice understanding, empathy for diverse experiences</p>
                 </div>
               </motion.div>
 
@@ -89,7 +89,7 @@ export default function VolunteerPage() {
                 viewport={{ once: true }}
                 className="bg-contemplative-gold/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">🎨</div>
+                <div className="text-4xl mb-4"><Palette className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-4">Design & Visual Assets</h3>
                 <p className="text-deep-brown/80 mb-6 leading-relaxed">
                   Create visual resources that make the practice accessible and inviting.
@@ -102,8 +102,8 @@ export default function VolunteerPage() {
                   <li>• <strong>Iconography:</strong> Consistent visual language for Mind/Body/Spirit integration concepts</li>
                 </ul>
                 <div className="bg-warm-white p-4 rounded">
-                  <p className="text-sm text-deep-brown/70 mb-2"><strong>Skills Needed:</strong></p>
-                  <p className="text-sm text-deep-brown/70">Graphic design, brand consistency, accessibility awareness, print & digital formats</p>
+                  <p className="text-sm text-deep-brown/80 mb-2"><strong>Skills Needed:</strong></p>
+                  <p className="text-sm text-deep-brown/80">Graphic design, brand consistency, accessibility awareness, print & digital formats</p>
                 </div>
               </motion.div>
 
@@ -115,7 +115,7 @@ export default function VolunteerPage() {
                 viewport={{ once: true }}
                 className="bg-intention-purple/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">⚙️</div>
+                <div className="text-4xl mb-4"><Settings className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-4">Development & Technical</h3>
                 <p className="text-deep-brown/80 mb-6 leading-relaxed">
                   Build and maintain the digital infrastructure supporting global practice.
@@ -128,8 +128,8 @@ export default function VolunteerPage() {
                   <li>• <strong>Performance Optimization:</strong> Monitoring, analytics, page speed, mobile responsiveness</li>
                 </ul>
                 <div className="bg-warm-white p-4 rounded">
-                  <p className="text-sm text-deep-brown/70 mb-2"><strong>Skills Needed:</strong></p>
-                  <p className="text-sm text-deep-brown/70">Next.js, React, TypeScript, Supabase, web accessibility standards, responsive design</p>
+                  <p className="text-sm text-deep-brown/80 mb-2"><strong>Skills Needed:</strong></p>
+                  <p className="text-sm text-deep-brown/80">Next.js, React, TypeScript, Supabase, web accessibility standards, responsive design</p>
                 </div>
               </motion.div>
 
@@ -141,7 +141,7 @@ export default function VolunteerPage() {
                 viewport={{ once: true }}
                 className="bg-success-harmony/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">🤝</div>
+                <div className="text-4xl mb-4"><Handshake className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-4">Community & Operations</h3>
                 <p className="text-deep-brown/80 mb-6 leading-relaxed">
                   Support the human infrastructure that holds this global practice.
@@ -154,8 +154,8 @@ export default function VolunteerPage() {
                   <li>• <strong>Translation:</strong> Make resources accessible in multiple languages for global reach</li>
                 </ul>
                 <div className="bg-warm-white p-4 rounded">
-                  <p className="text-sm text-deep-brown/70 mb-2"><strong>Skills Needed:</strong></p>
-                  <p className="text-sm text-deep-brown/70">Communication, empathy, cultural sensitivity, organizational skills, language fluency</p>
+                  <p className="text-sm text-deep-brown/80 mb-2"><strong>Skills Needed:</strong></p>
+                  <p className="text-sm text-deep-brown/80">Communication, empathy, cultural sensitivity, organizational skills, language fluency</p>
                 </div>
               </motion.div>
             </div>
@@ -181,7 +181,7 @@ export default function VolunteerPage() {
             <div className="max-w-4xl mx-auto space-y-6">
               <details className="bg-warm-white p-6 rounded-lg group hover:shadow-md transition-all">
                 <summary className="cursor-pointer font-semibold text-deep-brown text-lg flex items-center justify-between">
-                  <span>📰 Media Center (Press Resources)</span>
+                  <span>Media Center (Press Resources)</span>
                   <span className="text-sage-green text-2xl group-open:rotate-180 transition-transform">↓</span>
                 </summary>
                 <div className="mt-4 text-deep-brown/80 leading-relaxed space-y-3">
@@ -198,7 +198,7 @@ export default function VolunteerPage() {
 
               <details className="bg-warm-white p-6 rounded-lg group hover:shadow-md transition-all">
                 <summary className="cursor-pointer font-semibold text-deep-brown text-lg flex items-center justify-between">
-                  <span>📚 Content Library (Educational Resources)</span>
+                  <span>Content Library (Educational Resources)</span>
                   <span className="text-sage-green text-2xl group-open:rotate-180 transition-transform">↓</span>
                 </summary>
                 <div className="mt-4 text-deep-brown/80 leading-relaxed space-y-3">
@@ -215,7 +215,7 @@ export default function VolunteerPage() {
 
               <details className="bg-warm-white p-6 rounded-lg group hover:shadow-md transition-all">
                 <summary className="cursor-pointer font-semibold text-deep-brown text-lg flex items-center justify-between">
-                  <span>🏛️ Space Assets (Venue Resources)</span>
+                  <span>Space Assets (Venue Resources)</span>
                   <span className="text-sage-green text-2xl group-open:rotate-180 transition-transform">↓</span>
                 </summary>
                 <div className="mt-4 text-deep-brown/80 leading-relaxed space-y-3">
@@ -232,7 +232,7 @@ export default function VolunteerPage() {
 
               <details className="bg-warm-white p-6 rounded-lg group hover:shadow-md transition-all">
                 <summary className="cursor-pointer font-semibold text-deep-brown text-lg flex items-center justify-between">
-                  <span>📅 Programming Kit (Facilitator Resources)</span>
+                  <span>Programming Kit (Facilitator Resources)</span>
                   <span className="text-sage-green text-2xl group-open:rotate-180 transition-transform">↓</span>
                 </summary>
                 <div className="mt-4 text-deep-brown/80 leading-relaxed space-y-3">
@@ -249,7 +249,7 @@ export default function VolunteerPage() {
 
               <details className="bg-warm-white p-6 rounded-lg group hover:shadow-md transition-all">
                 <summary className="cursor-pointer font-semibold text-deep-brown text-lg flex items-center justify-between">
-                  <span>🎁 Digital Assets (Shareable Content)</span>
+                  <span>Digital Assets (Shareable Content)</span>
                   <span className="text-sage-green text-2xl group-open:rotate-180 transition-transform">↓</span>
                 </summary>
                 <div className="mt-4 text-deep-brown/80 leading-relaxed space-y-3">
@@ -266,7 +266,7 @@ export default function VolunteerPage() {
 
               <details className="bg-warm-white p-6 rounded-lg group hover:shadow-md transition-all">
                 <summary className="cursor-pointer font-semibold text-deep-brown text-lg flex items-center justify-between">
-                  <span>🌐 Community Resources (Ongoing Support)</span>
+                  <span>Community Resources (Ongoing Support)</span>
                   <span className="text-sage-green text-2xl group-open:rotate-180 transition-transform">↓</span>
                 </summary>
                 <div className="mt-4 text-deep-brown/80 leading-relaxed space-y-3">
@@ -285,8 +285,8 @@ export default function VolunteerPage() {
         </section>
 
         {/* How to Get Involved */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={38} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-3xl mx-auto">
               <motion.div
@@ -298,7 +298,7 @@ export default function VolunteerPage() {
               >
                 <h2 className="text-display mb-6">Ready to Contribute?</h2>
                 <p className="text-xl text-warm-cream/90 mb-8">
-                  Your time, skills, and care help make preparation practice accessible to thousands
+                  Your time, skills, and care help make preparation practice accessible to everyone
                 </p>
                 <p className="text-lg text-warm-cream/80 mb-12 leading-relaxed">
                   Whether you can offer a few hours or ongoing support, whether you're experienced or just beginning—there's
@@ -318,7 +318,7 @@ export default function VolunteerPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-3 bg-warm-cream text-deep-brown px-8 py-4 rounded-full font-medium tracking-wide hover:bg-sage-green hover:text-warm-cream transition-all duration-300"
                   >
-                    <span className="text-xl">💼</span>
+                    <span className="text-xl"><Briefcase className="glyph" aria-hidden="true" /></span>
                     <span>Connect on LinkedIn</span>
                   </a>
                 </div>
@@ -347,7 +347,7 @@ export default function VolunteerPage() {
                 transition={{ duration: 0.8 }}
                 viewport={{ once: true }}
               >
-                <div className="text-5xl mb-6">🙏</div>
+                <div className="text-5xl mb-6"><HeartHandshake className="glyph" aria-hidden="true" /></div>
                 <h2 className="text-display mb-6">Thank You</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed">
                   Your willingness to serve this practice—to give your time, skills, and care to support others in their
@@ -371,23 +371,23 @@ export default function VolunteerPage() {
                 Three Days Off
               </span>
             </div>
-            <p className="text-deep-brown/70 mb-6">
+            <p className="text-deep-brown/80 mb-6">
               A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
             </p>
 
             {/* Complementary Practice */}
             <div className="mb-8 pb-6 border-b border-deep-brown/10">
-              <p className="text-sm text-deep-brown/60 mb-2">COMPLEMENTARY PRACTICE</p>
+              <p className="text-sm text-deep-brown/80 mb-2">COMPLEMENTARY PRACTICE</p>
               <a
                 href="http://wayof.netlify.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sage-green hover:text-contemplative-gold transition-colors"
               >
-                <span className="text-lg">🪨</span>
+                <span className="text-lg"><Mountain className="glyph" aria-hidden="true" /></span>
                 <span className="font-medium">The Stone Forger's Way</span>
               </a>
-              <p className="text-xs text-deep-brown/50 mt-1">Conscious creation, one stone at a time</p>
+              <p className="text-xs text-deep-brown/80 mt-1">Conscious creation, one stone at a time</p>
             </div>
 
             <div className="flex flex-wrap justify-center gap-6 text-sm">

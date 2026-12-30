@@ -1,5 +1,6 @@
 'use client'
 
+import { Clapperboard } from 'lucide-react'
 import React, { useState, useRef, useEffect } from 'react'
 
 interface ContemplativeVideoPlayerProps {
@@ -8,6 +9,8 @@ interface ContemplativeVideoPlayerProps {
   title: string
   description: string
   className?: string
+  /** Show nothing at all until the film has been uploaded */
+  quiet?: boolean
   analytics?: 'cultural-engagement' | 'preparation-depth' | 'educational-focus'
 }
 
@@ -17,6 +20,7 @@ export default function ContemplativeVideoPlayer({
   title,
   description,
   className = '',
+  quiet = false,
   analytics = 'cultural-engagement'
 }: ContemplativeVideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
@@ -60,6 +64,8 @@ export default function ContemplativeVideoPlayer({
     }
   }, [])
 
+  if (quiet && !isLoaded) return <video ref={videoRef} src={src} preload="metadata" hidden />
+
   if (isMissing) {
     return (
       <div className={`flex items-center justify-center rounded-lg bg-deep-brown text-warm-cream p-8 text-center ${className}`}>
@@ -98,7 +104,7 @@ export default function ContemplativeVideoPlayer({
         <div className="absolute inset-0 bg-deep-brown/80 flex items-center justify-center">
           <div className="text-warm-cream text-center">
             <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-4 flex items-center justify-center animate-breathe">
-              <span className="text-warm-cream font-bold">🎬</span>
+              <span className="text-warm-cream font-bold"><Clapperboard className="glyph" aria-hidden="true" /></span>
             </div>
             <p className="text-sm">Preparing contemplative experience...</p>
           </div>

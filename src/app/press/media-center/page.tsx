@@ -1,5 +1,6 @@
 'use client'
 
+import { Camera, Flower2, Globe, Landmark, Package, Palette, Ruler } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -15,7 +16,7 @@ export default function MediaCenterPage() {
 
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -24,8 +25,8 @@ export default function MediaCenterPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  THREE DAYS OFF<br />
-                  MEDIA CENTER
+                  Three Days Off{' '}<br />
+                  media center
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   Complete press kit and media resources — designed for journalists, content creators,
@@ -186,7 +187,7 @@ export default function MediaCenterPage() {
                   Three Days Off trains their collaboration. When Mind, Body, and Spirit work together,
                   you don't just rest. You develop genius."
                 </p>
-                <p className="text-sm text-deep-brown/60">
+                <p className="text-sm text-deep-brown/80">
                   — Kamau Zuberi Akabueze, Founder of Three Days Off
                 </p>
               </motion.div>
@@ -204,7 +205,7 @@ export default function MediaCenterPage() {
                   When you bring undivided attention to your own integration, you become clear.
                   Your clarity creates orientation for others."
                 </p>
-                <p className="text-sm text-deep-brown/60">
+                <p className="text-sm text-deep-brown/80">
                   — Kamau Zuberi Akabueze on the Lantern to Lighthouse framework
                 </p>
               </motion.div>
@@ -222,7 +223,7 @@ export default function MediaCenterPage() {
                   When thousands practice together, research suggests measurable effects emerge—a sales funnel
                   with nothing to sell, accessible to anyone who needs it."
                 </p>
-                <p className="text-sm text-deep-brown/60">
+                <p className="text-sm text-deep-brown/80">
                   — Kamau Zuberi Akabueze on Three Days Off as social demonstration
                 </p>
               </motion.div>
@@ -239,7 +240,7 @@ export default function MediaCenterPage() {
                   "Three Days Off works with real life, not perfect conditions. Five minutes of conscious
                   breathing counts. So does three full days of retreat. Your practice belongs to you."
                 </p>
-                <p className="text-sm text-deep-brown/60">
+                <p className="text-sm text-deep-brown/80">
                   — Kamau Zuberi Akabueze on accessibility and adaptability
                 </p>
               </motion.div>
@@ -277,7 +278,7 @@ export default function MediaCenterPage() {
                   How structured pause addresses burnout epidemic :: 46% anxiety reduction,
                   HeartMath coherence data, WHO workplace stress solutions
                 </p>
-                <p className="text-xs text-deep-brown/60">
+                <p className="text-xs text-deep-brown/80">
                   <strong>Best for:</strong> Health sections, wellness blogs, mental health coverage
                 </p>
               </motion.div>
@@ -295,7 +296,7 @@ export default function MediaCenterPage() {
                   The 2028 global pause questions productivity culture — sabbatical models,
                   remote work wellness, collective rest as resistance
                 </p>
-                <p className="text-xs text-deep-brown/60">
+                <p className="text-xs text-deep-brown/80">
                   <strong>Best for:</strong> Business sections, HR publications, labor coverage
                 </p>
               </motion.div>
@@ -313,7 +314,7 @@ export default function MediaCenterPage() {
                   Can tech support contemplative practice? :: Digital minimalism meets global
                   coordination, conscious technology use
                 </p>
-                <p className="text-xs text-deep-brown/60">
+                <p className="text-xs text-deep-brown/80">
                   <strong>Best for:</strong> Tech sections, digital culture, online communities
                 </p>
               </motion.div>
@@ -328,10 +329,10 @@ export default function MediaCenterPage() {
               >
                 <h3 className="text-heading mb-3 text-sage-green">Collective Action</h3>
                 <p className="text-sm text-deep-brown/80 mb-4">
-                  Thousands practicing stillness simultaneously — social demonstration,
+                  People practicing stillness simultaneously — social demonstration,
                   collective coherence research, consciousness as community building
                 </p>
-                <p className="text-xs text-deep-brown/60">
+                <p className="text-xs text-deep-brown/80">
                   <strong>Best for:</strong> Culture sections, social trends, community organizing
                 </p>
               </motion.div>
@@ -349,7 +350,7 @@ export default function MediaCenterPage() {
                   Sagmeister's sabbatical model scaled — rest as creative necessity,
                   pause-innovation relationship, genius development framework
                 </p>
-                <p className="text-xs text-deep-brown/60">
+                <p className="text-xs text-deep-brown/80">
                   <strong>Best for:</strong> Design publications, creative industry, arts coverage
                 </p>
               </motion.div>
@@ -367,7 +368,7 @@ export default function MediaCenterPage() {
                   Valuing being alongside doing — consciousness culture, generational values shift,
                   lifestyle evolution post-pandemic
                 </p>
-                <p className="text-xs text-deep-brown/60">
+                <p className="text-xs text-deep-brown/80">
                   <strong>Best for:</strong> Lifestyle sections, trend reporting, cultural analysis
                 </p>
               </motion.div>
@@ -376,8 +377,8 @@ export default function MediaCenterPage() {
         </section>
 
         {/* Visual Assets Library */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={27} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -405,19 +406,19 @@ export default function MediaCenterPage() {
                   <h3 className="text-heading mb-4">Logo & Branding Package</h3>
                   <div className="space-y-3 text-warm-cream/80 text-sm">
                     <div className="flex items-center gap-3">
-                      <span className="text-sage-green">📦</span>
+                      <span className="text-sage-green"><Package className="glyph" aria-hidden="true" /></span>
                       <span><strong>Primary Logo:</strong> Full wordmark with symbol (PNG, SVG, EPS)</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sage-green">⚪</span>
+                      <span className="text-sage-green">•</span>
                       <span><strong>Symbol Only:</strong> 3DO icon for small spaces</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sage-green">🎨</span>
+                      <span className="text-sage-green"><Palette className="glyph" aria-hidden="true" /></span>
                       <span><strong>Color Variations:</strong> Full color, black, white, single-color</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sage-green">📐</span>
+                      <span className="text-sage-green"><Ruler className="glyph" aria-hidden="true" /></span>
                       <span><strong>Usage Guidelines:</strong> Spacing, sizing, placement rules</span>
                     </div>
                   </div>
@@ -440,19 +441,19 @@ export default function MediaCenterPage() {
                   <h3 className="text-heading mb-4">Stock Photography</h3>
                   <div className="space-y-3 text-warm-cream/80 text-sm">
                     <div className="flex items-center gap-3">
-                      <span className="text-sage-green">🧘</span>
+                      <span className="text-sage-green"><Flower2 className="glyph" aria-hidden="true" /></span>
                       <span><strong>Practice Images:</strong> People in contemplative states</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sage-green">🌍</span>
+                      <span className="text-sage-green"><Globe className="glyph" aria-hidden="true" /></span>
                       <span><strong>Global Scenes:</strong> Diverse locations and practitioners</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sage-green">🏛️</span>
+                      <span className="text-sage-green"><Landmark className="glyph" aria-hidden="true" /></span>
                       <span><strong>Venue Spaces:</strong> Libraries, studios, community centers</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sage-green">📸</span>
+                      <span className="text-sage-green"><Camera className="glyph" aria-hidden="true" /></span>
                       <span><strong>Founder Headshots:</strong> Multiple resolution options</span>
                     </div>
                   </div>
@@ -476,19 +477,19 @@ export default function MediaCenterPage() {
                 <h3 className="text-heading mb-6 text-center">Editorial Infographics</h3>
                 <div className="grid md:grid-cols-3 gap-6 text-sm">
                   <div className="bg-deep-brown/30 p-4 rounded-lg">
-                    <div className="text-contemplative-gold font-bold mb-2">🎯 Practice Framework</div>
+                    <div className="text-contemplative-gold font-bold mb-2">Practice Framework</div>
                     <p className="text-warm-cream/90">
                       Visual breakdown of PAUSE • BREATHE • OBSERVE cycle with timing suggestions
                     </p>
                   </div>
                   <div className="bg-deep-brown/30 p-4 rounded-lg">
-                    <div className="text-contemplative-gold font-bold mb-2">🌐 Global Participation</div>
+                    <div className="text-contemplative-gold font-bold mb-2">Global Participation</div>
                     <p className="text-warm-cream/90">
                       World map showing participant distribution, time zones, venue partners
                     </p>
                   </div>
                   <div className="bg-deep-brown/30 p-4 rounded-lg">
-                    <div className="text-contemplative-gold font-bold mb-2">📊 Research Data</div>
+                    <div className="text-contemplative-gold font-bold mb-2">Research Data</div>
                     <p className="text-warm-cream/90">
                       Anxiety reduction, HRV coherence, workplace stress statistics visualized
                     </p>
@@ -530,7 +531,7 @@ export default function MediaCenterPage() {
                     <strong>Finding:</strong> Structured pause practices showed 46% reduction in anxiety symptoms
                     compared to control groups over 8-week periods. Effects maintained at 6-month follow-up.
                   </p>
-                  <p className="text-sm text-deep-brown/60">
+                  <p className="text-sm text-deep-brown/80">
                     <strong>Relevance:</strong> Three Days Off provides accessible structure for this type of
                     anxiety-reducing pause practice.
                   </p>
@@ -546,7 +547,7 @@ export default function MediaCenterPage() {
                     <strong>Finding:</strong> Intentional breathing practices increased Heart Rate Variability
                     coherence by 31%, indicating improved autonomic nervous system regulation and emotional resilience.
                   </p>
-                  <p className="text-sm text-deep-brown/60">
+                  <p className="text-sm text-deep-brown/80">
                     <strong>Relevance:</strong> The BREATHE component of Three Days Off directly engages
                     these coherence-building mechanisms.
                   </p>
@@ -562,7 +563,7 @@ export default function MediaCenterPage() {
                     <strong>Finding:</strong> 264 million workers globally affected by work-related stress,
                     anxiety, and burnout. Economic impact exceeds $1 trillion annually in lost productivity.
                   </p>
-                  <p className="text-sm text-deep-brown/60">
+                  <p className="text-sm text-deep-brown/80">
                     <strong>Relevance:</strong> Three Days Off addresses this global challenge through structured,
                     accessible pause practice.
                   </p>
@@ -578,7 +579,7 @@ export default function MediaCenterPage() {
                     <strong>Finding:</strong> Regular extended breaks (one year every seven years) produced
                     measurably higher creative output, innovative thinking, and sustained professional satisfaction.
                   </p>
-                  <p className="text-sm text-deep-brown/60">
+                  <p className="text-sm text-deep-brown/80">
                     <strong>Relevance:</strong> Three Days Off adapts sabbatical principles to accessible
                     72-hour format practiced annually.
                   </p>
@@ -622,25 +623,25 @@ export default function MediaCenterPage() {
                 <div className="bg-sage-green/10 p-6 rounded-lg text-left">
                   <h3 className="font-semibold text-sage-green mb-2">General Press Inquiries</h3>
                   <p className="text-deep-brown/80 mb-2">Press@ThreeDaysOff.com</p>
-                  <p className="text-sm text-deep-brown/60">Questions, fact-checking, general coverage</p>
+                  <p className="text-sm text-deep-brown/80">Questions, fact-checking, general coverage</p>
                 </div>
 
                 <div className="bg-sage-green/10 p-6 rounded-lg text-left">
                   <h3 className="font-semibold text-sage-green mb-2">Interview Requests</h3>
                   <p className="text-deep-brown/80 mb-2">Interviews@ThreeDaysOff.com</p>
-                  <p className="text-sm text-deep-brown/60">Founder availability, expert commentary</p>
+                  <p className="text-sm text-deep-brown/80">Founder availability, expert commentary</p>
                 </div>
 
                 <div className="bg-sage-green/10 p-6 rounded-lg text-left">
                   <h3 className="font-semibold text-sage-green mb-2">Research & Data</h3>
                   <p className="text-deep-brown/80 mb-2">Research@ThreeDaysOff.com</p>
-                  <p className="text-sm text-deep-brown/60">Studies, statistics, expert sources</p>
+                  <p className="text-sm text-deep-brown/80">Studies, statistics, expert sources</p>
                 </div>
 
                 <div className="bg-sage-green/10 p-6 rounded-lg text-left">
                   <h3 className="font-semibold text-sage-green mb-2">Custom Assets</h3>
                   <p className="text-deep-brown/80 mb-2">Creative@ThreeDaysOff.com</p>
-                  <p className="text-sm text-deep-brown/60">Specialized visuals, custom graphics</p>
+                  <p className="text-sm text-deep-brown/80">Specialized visuals, custom graphics</p>
                 </div>
               </div>
 

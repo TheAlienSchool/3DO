@@ -1,13 +1,18 @@
 import type { Metadata } from 'next'
 // Served from this site, so visitors' browsers never contact Google for it
 import '@fontsource-variable/inter'
+// For Easy reading. Fetched only when someone chooses it.
+import '@fontsource/atkinson-hyperlegible/latin-400.css'
+import '@fontsource/atkinson-hyperlegible/latin-700.css'
 import './globals.css'
-import LanternBackdrop from '@/components/LanternBackdrop'
+import Calm from '@/components/Calm'
+import { COMFORT_SCRIPT } from '@/lib/comfortScript'
+import LanternWorld from '@/components/LanternWorld'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://threedaysoff.com'),
   title: 'Three Days Off | A three-day practice of rest',
-  description: 'A threesome with mind, body, and spirit. What would change if you gave yourself permission to pause?',
+  description: 'Light a candle and walk through three days of rest: pause, breathe, observe. A threesome with mind, body, and spirit.',
   keywords: ['meditation', 'wellness', 'rest', 'sabbatical', 'mindfulness', 'pause'],
   authors: [{ name: 'Kamau Zuberi Akabueze' }],
   creator: 'Kamau Zuberi Akabueze',
@@ -44,10 +49,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#F5F1E8" />
+        <meta name="theme-color" content="#071518" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: COMFORT_SCRIPT }} />
         {/* Entrance animations start invisible. Without JavaScript, show everything. */}
         <noscript>
           <style
@@ -56,19 +62,8 @@ export default function RootLayout({
         </noscript>
       </head>
       <body className="antialiased">
-        <LanternBackdrop />
-        {/* Outlines for shaped windows, as fractions of their size */}
-        <svg aria-hidden="true" width="0" height="0" className="absolute">
-          <clipPath id="lantern-river" clipPathUnits="objectBoundingBox">
-            <path d="M0 .3C.16 0 .3 .02 .48 .3S.82 .56 1 .22V.72C.84 1.02 .68 .98 .5 .74S.18 .5 0 .84Z" />
-          </clipPath>
-          <clipPath id="lantern-stones" clipPathUnits="objectBoundingBox">
-            <ellipse cx=".5" cy=".14" rx=".2" ry=".13" />
-            <ellipse cx=".47" cy=".44" rx=".33" ry=".155" />
-            <ellipse cx=".51" cy=".81" rx=".48" ry=".19" />
-          </clipPath>
-        </svg>
-        {children}
+        <LanternWorld />
+        <Calm>{children}</Calm>
       </body>
     </html>
   )

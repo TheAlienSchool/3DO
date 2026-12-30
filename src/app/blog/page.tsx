@@ -1,11 +1,12 @@
 'use client'
 
+import { CalendarRange, Flower2, Globe, Mail, Microscope, PenLine } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function BlogPage() {
   return (
@@ -14,7 +15,7 @@ export default function BlogPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -23,8 +24,8 @@ export default function BlogPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  FIELD NOTES<br />
-                  FROM THE PAUSE
+                  Field notes{' '}<br />
+                  from the pause
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   Stories, insights, and discoveries from the global Three Days Off community. 
@@ -33,7 +34,6 @@ export default function BlogPage() {
               </motion.div>
             </div>
           </div>
-          <LanternDoor shape="book" place={6} />
         </section>
 
         {/* Featured Posts */}
@@ -63,7 +63,7 @@ export default function BlogPage() {
               >
                 <div className="mb-4">
                   <span className="text-sm text-sage-green font-medium">Field Notes</span>
-                  <span className="text-sm text-deep-brown/60 ml-2">August 12, 2025</span>
+                  <span className="text-sm text-deep-brown/80 ml-2">August 12, 2025</span>
                 </div>
                 <h3 className="text-heading mb-3">
                   <Link href="/blog/first-time-practitioner" className="hover:text-sage-green transition-colors">
@@ -71,8 +71,7 @@ export default function BlogPage() {
                   </Link>
                 </h3>
                 <p className="text-deep-brown/80 mb-4">
-                  A first-time participant discovers that stillness isn't about perfection — it's about 
-                  showing up with whatever capacity you have and letting the process unfold naturally.
+                  A first-time participant discovers that stillness is about showing up with whatever capacity you have and letting the process unfold naturally.
                 </p>
                 <Link 
                   href="/blog/first-time-practitioner" 
@@ -92,7 +91,7 @@ export default function BlogPage() {
               >
                 <div className="mb-4">
                   <span className="text-sm text-sage-green font-medium">Research Update</span>
-                  <span className="text-sm text-deep-brown/60 ml-2">August 10, 2025</span>
+                  <span className="text-sm text-deep-brown/80 ml-2">August 10, 2025</span>
                 </div>
                 <h3 className="text-heading mb-3">
                   <Link href="/blog/collective-pause-research" className="hover:text-sage-green transition-colors">
@@ -121,7 +120,7 @@ export default function BlogPage() {
               >
                 <div className="mb-4">
                   <span className="text-sm text-sage-green font-medium">Practice Wisdom</span>
-                  <span className="text-sm text-deep-brown/60 ml-2">August 8, 2025</span>
+                  <span className="text-sm text-deep-brown/80 ml-2">August 8, 2025</span>
                 </div>
                 <h3 className="text-heading mb-3">
                   <Link href="/blog/creating-sanctuary-spaces" className="hover:text-sage-green transition-colors">
@@ -169,13 +168,13 @@ export default function BlogPage() {
                 className="bg-warm-white p-6 rounded-lg text-center"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">📝</span>
+                  <span className="text-warm-cream font-bold"><PenLine className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-3">Field Notes</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Personal stories and experiences from Three Days Off practitioners around the world.
                 </p>
-                <span className="text-sage-green/60 font-medium">
+                <span className="text-sage-green font-medium">
                   Browse Stories (Coming Soon)
                 </span>
               </motion.div>
@@ -189,7 +188,7 @@ export default function BlogPage() {
                 className="bg-warm-white p-6 rounded-lg text-center"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🧘</span>
+                  <span className="text-warm-cream font-bold"><Flower2 className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-3">Practice Wisdom</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
@@ -209,7 +208,7 @@ export default function BlogPage() {
                 className="bg-warm-white p-6 rounded-lg text-center"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🔬</span>
+                  <span className="text-warm-cream font-bold"><Microscope className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-3">Research Updates</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
@@ -229,13 +228,13 @@ export default function BlogPage() {
                 className="bg-warm-white p-6 rounded-lg text-center"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🌍</span>
+                  <span className="text-warm-cream font-bold"><Globe className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-3">Community Stories</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   How Three Days Off is creating ripples of change in communities worldwide.
                 </p>
-                <span className="text-sage-green/60 font-medium">
+                <span className="text-sage-green font-medium">
                   Read Impact (Coming Soon)
                 </span>
               </motion.div>
@@ -271,7 +270,7 @@ export default function BlogPage() {
                 <div className="flex-1">
                   <div className="mb-3">
                     <span className="text-sm text-sage-green font-medium">Field Notes</span>
-                    <span className="text-sm text-deep-brown/60 ml-2">August 14, 2025</span>
+                    <span className="text-sm text-deep-brown/80 ml-2">August 14, 2025</span>
                   </div>
                   <h3 className="text-heading mb-3">
                     <Link href="/blog/three-days-on-intensity" className="hover:text-sage-green transition-colors">
@@ -303,7 +302,7 @@ export default function BlogPage() {
                 <div className="flex-1">
                   <div className="mb-3">
                     <span className="text-sm text-sage-green font-medium">Practice Wisdom</span>
-                    <span className="text-sm text-deep-brown/60 ml-2">August 13, 2025</span>
+                    <span className="text-sm text-deep-brown/80 ml-2">August 13, 2025</span>
                   </div>
                   <h3 className="text-heading mb-3">
                     <Link href="/blog/boundary-templates-guide" className="hover:text-sage-green transition-colors">
@@ -335,7 +334,7 @@ export default function BlogPage() {
                 <div className="flex-1">
                   <div className="mb-3">
                     <span className="text-sm text-sage-green font-medium">Community Stories</span>
-                    <span className="text-sm text-deep-brown/60 ml-2">August 12, 2025</span>
+                    <span className="text-sm text-deep-brown/80 ml-2">August 12, 2025</span>
                   </div>
                   <h3 className="text-heading mb-3">
                     <Link href="/blog/library-sanctuary-space" className="hover:text-sage-green transition-colors">
@@ -373,8 +372,8 @@ export default function BlogPage() {
         </section>
 
         {/* Newsletter Signup */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={21} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-2xl mx-auto text-center">
               <motion.div
@@ -394,19 +393,19 @@ export default function BlogPage() {
                   <h3 className="text-heading mb-4">What You'll Receive</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📧</span>
+                      <span className="text-sage-green"><Mail className="glyph" aria-hidden="true" /></span>
                       <span className="text-warm-cream/80">Weekly field notes from practitioners</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🔬</span>
+                      <span className="text-sage-green"><Microscope className="glyph" aria-hidden="true" /></span>
                       <span className="text-warm-cream/80">Contemplative wisdom insights</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🗓️</span>
+                      <span className="text-sage-green"><CalendarRange className="glyph" aria-hidden="true" /></span>
                       <span className="text-warm-cream/80">Seasonal practice opportunities</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🌍</span>
+                      <span className="text-sage-green"><Globe className="glyph" aria-hidden="true" /></span>
                       <span className="text-warm-cream/80">Global community updates</span>
                     </div>
                   </div>

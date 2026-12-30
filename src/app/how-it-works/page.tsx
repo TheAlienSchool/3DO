@@ -1,11 +1,12 @@
 'use client'
 
+import { Eye, Pause as PauseIcon , Circle } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function HowItWorksPage() {
   return (
@@ -14,7 +15,7 @@ export default function HowItWorksPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -23,8 +24,8 @@ export default function HowItWorksPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  HOW THREE DAYS OFF<br />
-                  ACTUALLY WORKS
+                  How Three Days Off{' '}<br />
+                  actually works
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   The science, research, and real-world application behind preparation practice—why intentional time-awareness builds measurable capacity for what matters.
@@ -32,7 +33,6 @@ export default function HowItWorksPage() {
               </motion.div>
             </div>
           </div>
-          <LanternDoor shape="stones" place={3} />
         </section>
 
         {/* The Science Foundation */}
@@ -164,21 +164,20 @@ export default function HowItWorksPage() {
                 className="bg-warm-white p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">⏸</span>
+                  <span className="text-warm-cream font-bold text-xl"><PauseIcon className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">PAUSE</h3>
                 <p className="text-deep-brown/80 mb-6">
-                  Intentionally interrupt the automatic flow of external input. This doesn't mean stopping
-                  all activity—it means choosing what receives your attention.
+                  Intentionally interrupt the automatic flow of external input. It means choosing what receives our attention.
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-sage-green">What This Looks Like:</h4>
-                  <ul className="text-sm text-deep-brown/70 space-y-1">
+                  <ul className="text-sm text-deep-brown/80 space-y-1">
                     <li>• Turning off notifications</li>
                     <li>• Choosing silence over music</li>
                     <li>• Sitting still instead of staying busy</li>
                     <li>• Creating buffer space between activities</li>
-                    <li>• Practicing saying "not right now"</li>
+                    <li>• Practicing saying "later, with care"</li>
                   </ul>
                 </div>
               </motion.div>
@@ -192,7 +191,7 @@ export default function HowItWorksPage() {
                 className="bg-warm-white p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">◯</span>
+                  <Circle className="glyph" aria-hidden="true" />
                 </div>
                 <h3 className="text-heading mb-4">BREATHE</h3>
                 <p className="text-deep-brown/80 mb-6">
@@ -201,7 +200,7 @@ export default function HowItWorksPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-sage-green">What This Looks Like:</h4>
-                  <ul className="text-sm text-deep-brown/70 space-y-1">
+                  <ul className="text-sm text-deep-brown/80 space-y-1">
                     <li>• Notice your natural breath rhythm</li>
                     <li>• Extend exhales to activate calm</li>
                     <li>• Use breath as an anchor to present moment</li>
@@ -220,7 +219,7 @@ export default function HowItWorksPage() {
                 className="bg-warm-white p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">👁</span>
+                  <span className="text-warm-cream font-bold text-xl"><Eye className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">OBSERVE</h3>
                 <p className="text-deep-brown/80 mb-6">
@@ -229,7 +228,7 @@ export default function HowItWorksPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-sage-green">What This Looks Like:</h4>
-                  <ul className="text-sm text-deep-brown/70 space-y-1">
+                  <ul className="text-sm text-deep-brown/80 space-y-1">
                     <li>• Watch thoughts like clouds passing</li>
                     <li>• Feel sensations without judgment</li>
                     <li>• Notice what wants to emerge</li>
@@ -243,8 +242,8 @@ export default function HowItWorksPage() {
         </section>
 
         {/* Cultural & Historical Context */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={23} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto">
               <motion.div
@@ -473,7 +472,7 @@ export default function HowItWorksPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Universal Biology</h3>
                   <p className="text-deep-brown/80">
                     Every human nervous system responds to rhythm, rest, and conscious breathing.
-                    These aren't cultural preferences—they're biological necessities that modern
+                    These are biological necessities that modern
                     life often overlooks. Three Days Off simply provides space for natural
                     restoration processes to function.
                   </p>
@@ -489,8 +488,7 @@ export default function HowItWorksPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Innate Wisdom</h3>
                   <p className="text-deep-brown/80">
                     Every person already possesses the capacity for insight, self-regulation,
-                    and wise decision-making. Three Days Off doesn't teach you anything new—it
-                    creates conditions where your existing wisdom can surface and be heard clearly.
+                    and wise decision-making. Three Days Off creates conditions where our existing wisdom can surface and be heard clearly.
                   </p>
                 </motion.div>
 
@@ -542,7 +540,7 @@ export default function HowItWorksPage() {
                   Beyond Individual Benefits
                 </h2>
                 <p className="text-xl leading-relaxed mb-8 text-deep-brown/80">
-                  When thousands prepare together, research suggests network effects emerge.
+                  As more of us prepare together, research on synchrony suggests the effects may be shared.
                   Your individual practice contributes to a global demonstration that intentional
                   time-awareness creates measurable capacity—for individuals and communities.
                 </p>

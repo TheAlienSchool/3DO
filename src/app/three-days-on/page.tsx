@@ -1,5 +1,6 @@
 'use client'
 
+import { Flame, Rocket, Zap } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -14,8 +15,7 @@ export default function ThreeDaysOnPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={30} behindText className="absolute inset-0 -z-10" />
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -24,8 +24,8 @@ export default function ThreeDaysOnPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  THREE DAYS ON<br />
-                  THE COUNTERCULTURE MANIFESTO
+                  Three Days On{' '}<br />
+                  the counterculture manifesto
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-warm-cream/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   For those who choose intensity over stillness, acceleration over pause, 
@@ -64,13 +64,11 @@ export default function ThreeDaysOnPage() {
                 >
                   <h3 className="text-heading mb-6">The High-Intensity Path</h3>
                   <p className="text-deep-brown/80 mb-6 leading-relaxed">
-                    Three Days On recognizes that some nervous systems thrive through intensity,
-                    not absence. Some find clarity in the grind, breakthrough in engagement, and
-                    presence through purposeful productivity. Your nervous system doesn't need rest—
-                    it needs the right kind of challenge.
+                    Three Days On recognizes that some nervous systems thrive through intensity. Some find clarity in the grind, breakthrough in engagement, and
+                    presence through purposeful productivity. Some nervous systems ask for the right kind of challenge.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
-                    This isn't about workaholism or toxic hustle culture. This is about honoring
+                    Workaholism and hustle culture are a different road. This path honors
                     those whose capabilities expand through intentional action, creative pressure,
                     and the transformative power of sustained focus.
                   </p>
@@ -126,7 +124,7 @@ export default function ThreeDaysOnPage() {
                 className="bg-warm-cream/10 p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-warm-cream rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-sage-green font-bold text-xl">⚡</span>
+                  <span className="text-sage-green font-bold text-xl"><Zap className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">ENGAGE</h3>
                 <p className="text-warm-cream/80 mb-6">
@@ -138,7 +136,7 @@ export default function ThreeDaysOnPage() {
                   <ul className="text-sm text-warm-cream/90 space-y-1">
                     <li>• Eliminate non-essential activities</li>
                     <li>• Create deep work time blocks</li>
-                    <li>• Set ambitious but achievable goals</li>
+                    <li>• Set ambitious, achievable goals</li>
                     <li>• Design supportive environments</li>
                     <li>• Commit to consistent execution</li>
                   </ul>
@@ -154,7 +152,7 @@ export default function ThreeDaysOnPage() {
                 className="bg-warm-cream/10 p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-warm-cream rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-sage-green font-bold text-xl">🔥</span>
+                  <span className="text-sage-green font-bold text-xl"><Flame className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">AMPLIFY</h3>
                 <p className="text-warm-cream/80 mb-6">
@@ -182,7 +180,7 @@ export default function ThreeDaysOnPage() {
                 className="bg-warm-cream/10 p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-warm-cream rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-sage-green font-bold text-xl">🚀</span>
+                  <span className="text-sage-green font-bold text-xl"><Rocket className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">TRANSCEND</h3>
                 <p className="text-warm-cream/80 mb-6">
@@ -217,7 +215,7 @@ export default function ThreeDaysOnPage() {
               >
                 <h2 className="text-display mb-6">The Neuroscience of Beneficial Stress</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed">
-                  Three Days On isn't about ignoring your well-being—it's about understanding that
+                  Three Days On includes our well-being. It begins with understanding that
                   some nervous systems thrive on conscious challenge and purpose-driven intensity.
                 </p>
               </motion.div>
@@ -307,8 +305,8 @@ export default function ThreeDaysOnPage() {
         </section>
 
         {/* Archetype Variations */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={31} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -480,10 +478,10 @@ export default function ThreeDaysOnPage() {
                 >
                   <h3 className="text-heading mb-4 text-sage-green">During the Practice</h3>
                   <ul className="space-y-3 text-deep-brown/80">
-                    <li>• <strong>Breathing Awareness:</strong> Never lose connection to breath</li>
+                    <li>• <strong>Breathing Awareness:</strong> Stay connected to breath</li>
                     <li>• <strong>Body Scanning:</strong> Regular check-ins with physical state</li>
                     <li>• <strong>Purpose Remembering:</strong> Stay connected to deeper meaning</li>
-                    <li>• <strong>Hydration/Nutrition:</strong> Fuel awareness, not just performance</li>
+                    <li>• <strong>Hydration/Nutrition:</strong> Fuel awareness as well as performance</li>
                     <li>• <strong>Micro-Adjustments:</strong> Listen to what wants to shift</li>
                   </ul>
                 </motion.div>
@@ -527,8 +525,8 @@ export default function ThreeDaysOnPage() {
         </section>
 
         {/* Call to Action */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={32} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-3xl mx-auto text-center">
               <motion.div

@@ -1,5 +1,6 @@
 'use client'
 
+import { Check } from 'lucide-react'
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -65,7 +66,7 @@ export default function VenueRegisterPage() {
                   className="max-w-2xl mx-auto"
                 >
                   <div className="w-20 h-20 bg-success-harmony rounded-full mx-auto mb-8 flex items-center justify-center">
-                    <span className="text-warm-cream font-bold text-2xl">✓</span>
+                    <span className="text-warm-cream font-bold text-2xl"><Check className="glyph" aria-hidden="true" /></span>
                   </div>
                   
                   <h1 className="text-hero mb-8">
@@ -92,7 +93,7 @@ export default function VenueRegisterPage() {
                         {copied ? 'Copied' : 'Copy the text'}
                       </button>
                     </div>
-                    <p className="text-sm text-deep-brown/70 mt-4">Send it to Venues@ThreeDaysOff.com</p>
+                    <p className="text-sm text-deep-brown/80 mt-4">Send it to Venues@ThreeDaysOff.com</p>
                   </div>
 
                   <div className="bg-sage-green/10 p-8 rounded-lg mb-8">
@@ -103,7 +104,7 @@ export default function VenueRegisterPage() {
                           <span className="text-warm-cream font-bold">1</span>
                         </div>
                         <h3 className="font-semibold mb-2">Review & Connect</h3>
-                        <p className="text-sm text-deep-brown/70">
+                        <p className="text-sm text-deep-brown/80">
                           We read your email and write back to begin the conversation
                         </p>
                       </div>
@@ -113,7 +114,7 @@ export default function VenueRegisterPage() {
                           <span className="text-warm-cream font-bold">2</span>
                         </div>
                         <h3 className="font-semibold mb-2">Explore Together</h3>
-                        <p className="text-sm text-deep-brown/70">
+                        <p className="text-sm text-deep-brown/80">
                           We discuss programming options and ensure Three Days Off aligns with your community
                         </p>
                       </div>
@@ -123,7 +124,7 @@ export default function VenueRegisterPage() {
                           <span className="text-warm-cream font-bold">3</span>
                         </div>
                         <h3 className="font-semibold mb-2">Access Resources</h3>
-                        <p className="text-sm text-deep-brown/70">
+                        <p className="text-sm text-deep-brown/80">
                           Receive complete venue toolkit and join our community of sanctuary spaces
                         </p>
                       </div>
@@ -153,7 +154,7 @@ export default function VenueRegisterPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -293,7 +294,7 @@ export default function VenueRegisterPage() {
                           name="address"
                           value={formData.address}
                           onChange={handleInputChange}
-                          placeholder="Street address (will not be published)"
+                          placeholder="Street address (kept private)"
                           className="w-full px-4 py-3 rounded-full border border-sage-green/30 focus:outline-none focus:ring-2 focus:ring-contemplative-gold focus:border-transparent"
                         />
                       </div>
@@ -473,14 +474,14 @@ export default function VenueRegisterPage() {
                   {/* Privacy Note */}
                   <div className="bg-warm-white p-6 rounded-lg">
                     <h4 className="font-semibold mb-3">Partnership Commitment</h4>
-                    <p className="text-sm text-deep-brown/70 mb-4">
+                    <p className="text-sm text-deep-brown/80 mb-4">
                       Three Days Off venue partnerships are offered at no cost as a service to contemplative 
                       community building. We provide complete resources and ongoing support to ensure your 
                       programming serves both individual transformation and collective wellbeing.
                     </p>
-                    <p className="text-xs text-deep-brown/60">
+                    <p className="text-xs text-deep-brown/80">
                       <strong>Privacy:</strong> Your contact information is used solely for venue partnership 
-                      coordination. We never share venue data and you can request removal at any time.
+                      coordination. Venue data stays with us, and we remove it whenever you ask.
                     </p>
                   </div>
 
@@ -518,7 +519,7 @@ export default function VenueRegisterPage() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="bg-warm-white p-6 rounded-lg text-left">
                     <h3 className="font-semibold mb-3">Programming Support</h3>
-                    <p className="text-sm text-deep-brown/70 mb-4">
+                    <p className="text-sm text-deep-brown/80 mb-4">
                       Get guidance on session planning, community engagement, and contemplative facilitation
                     </p>
                     <a 
@@ -531,7 +532,7 @@ export default function VenueRegisterPage() {
 
                   <div className="bg-warm-white p-6 rounded-lg text-left">
                     <h3 className="font-semibold mb-3">Resource Access</h3>
-                    <p className="text-sm text-deep-brown/70 mb-4">
+                    <p className="text-sm text-deep-brown/80 mb-4">
                       Questions about toolkit materials, signage, or promotional resources
                     </p>
                     <Link href="/venues" className="text-sage-green hover:underline text-sm font-medium">
@@ -557,7 +558,7 @@ export default function VenueRegisterPage() {
                 Three Days Off
               </span>
             </div>
-            <p className="text-deep-brown/70 mb-6">
+            <p className="text-deep-brown/80 mb-6">
               A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm">

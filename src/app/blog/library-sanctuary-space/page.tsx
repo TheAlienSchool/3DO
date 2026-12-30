@@ -4,21 +4,23 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Footer from '@/components/Footer'
 
 export default function LibraryPracticeSpacePost() {
   return (
     <div className="min-h-screen bg-gradient-preparation">
       <Navigation />
       
-      <main className="pt-20">
-        <article className="container-preparation breathing-space max-w-4xl mx-auto">
+      <main id="main-content" className="pt-20">
+        <article className="post">
           
           {/* Article Header */}
           <motion.header
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
+            data-window
+            className="post-hero"
           >
             <div className="mb-6">
               <Link href="/blog" className="text-sage-green hover:text-deep-brown transition-colors">
@@ -28,13 +30,15 @@ export default function LibraryPracticeSpacePost() {
             <h1 className="text-display mb-6">
               How One Library Became a Practice Space
             </h1>
-            <p className="text-xl text-deep-brown/70 mb-4">
+            <p className="text-xl text-deep-brown/80 mb-4">
               Community Spaces as Gardens for Collective Preparation
             </p>
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               Three Days Off Community • August 2025 • Community Stories
             </div>
           </motion.header>
+
+          <div className="paper-sheet">
 
           {/* Article Content */}
           <motion.div
@@ -70,7 +74,7 @@ export default function LibraryPracticeSpacePost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "The moment we put up the Three Days Off practice space signs, something shifted. People who came for regular library activities started moving more slowly, speaking more quietly. The entire atmosphere became more preparation."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Maria Santos, Head Librarian</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Maria Santos, Head Librarian</footer>
             </blockquote>
 
             <h2 className="text-heading mt-12 mb-6">Creating Sacred Structure in Public Space</h2>
@@ -130,7 +134,7 @@ export default function LibraryPracticeSpacePost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "A woman came in on Saturday of Three Days Off weekend looking very stressed. She sat in our preparation corner for about an hour, just breathing and looking out the window. When she left, she thanked me with tears in her eyes. She said she had been in crisis and stumbled upon our practice space just when she needed it most."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Maria Santos, Head Librarian</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Maria Santos, Head Librarian</footer>
             </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Measurable Changes</h3>
@@ -150,7 +154,7 @@ export default function LibraryPracticeSpacePost() {
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Challenge: Balancing Contemplative Atmosphere with Regular Operations</h3>
             <p className="mb-6">
-              <strong>Solution:</strong> Designated preparation zones that coexisted with normal library activities. Clear but gentle signage helped people understand different areas without creating exclusionary atmosphere.
+              <strong>Solution:</strong> Designated preparation zones that coexisted with normal library activities. Clear, gentle signage helped people understand different areas without creating exclusionary atmosphere.
             </p>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Challenge: Staff Training and Buy-In</h3>
@@ -211,7 +215,7 @@ export default function LibraryPracticeSpacePost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "What we learned is that preparation practice isn't just individual self-care::it's community development. When people have access to practice space, the whole neighborhood becomes more peaceful, creative, and connected."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Maria Santos, Head Librarian</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Maria Santos, Head Librarian</footer>
             </blockquote>
 
             <h2 className="text-heading mt-12 mb-6">How to Support Practice Space Development</h2>
@@ -252,7 +256,7 @@ export default function LibraryPracticeSpacePost() {
 
             <hr className="my-12 border-sage-green/30" />
 
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               <p>
                 <strong>About This Story:</strong> Riverside Public Library's practice space experiment demonstrates how existing community institutions can expand their service to human flourishing through preparation programming. Their model has been adapted by libraries, community centers, and other public spaces across the country.
               </p>
@@ -298,26 +302,20 @@ export default function LibraryPracticeSpacePost() {
             <div className="grid md:grid-cols-2 gap-8">
               <Link href="/blog/creating-sanctuary-spaces" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">Creating Practice in Small Spaces</h4>
-                <p className="text-deep-brown/70">Practical guidance for establishing preparation practice in any environment.</p>
+                <p className="text-deep-brown/80">Practical guidance for establishing preparation practice in any environment.</p>
               </Link>
               <Link href="/blog/collective-pause-research" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">The Science of Collective Pause</h4>
-                <p className="text-deep-brown/70">Understanding the benefits of synchronized preparation practice in community spaces.</p>
+                <p className="text-deep-brown/80">Understanding the benefits of synchronized preparation practice in community spaces.</p>
               </Link>
             </div>
           </motion.div>
 
+        </div>
         </article>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-soft-gray py-12 mt-16">
-        <div className="container-preparation text-center">
-          <p className="text-deep-brown/70">
-            A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

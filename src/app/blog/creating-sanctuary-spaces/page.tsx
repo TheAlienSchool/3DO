@@ -4,21 +4,23 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Footer from '@/components/Footer'
 
 export default function CreatingPracticeSpacesPost() {
   return (
     <div className="min-h-screen bg-gradient-preparation">
       <Navigation />
       
-      <main className="pt-20">
-        <article className="container-preparation breathing-space max-w-4xl mx-auto">
+      <main id="main-content" className="pt-20">
+        <article className="post">
           
           {/* Article Header */}
           <motion.header
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
+            data-window
+            className="post-hero"
           >
             <div className="mb-6">
               <Link href="/blog" className="text-sage-green hover:text-deep-brown transition-colors">
@@ -28,13 +30,15 @@ export default function CreatingPracticeSpacesPost() {
             <h1 className="text-display mb-6">
               Creating Practice in Small Spaces
             </h1>
-            <p className="text-xl text-deep-brown/70 mb-4">
+            <p className="text-xl text-deep-brown/80 mb-4">
               The Art of Sacred Space-Making in Every Environment
             </p>
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               Three Days Off Community • August 2025 • Practice Wisdom
             </div>
           </motion.header>
+
+          <div className="paper-sheet">
 
           {/* Article Content */}
           <motion.div
@@ -83,7 +87,7 @@ export default function CreatingPracticeSpacesPost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "I live in a tiny studio, but every morning I roll out my yoga mat facing the window and suddenly I have a temple that spans from floor to sky."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Community Participant</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
             </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">The Temporary Temple</h3>
@@ -94,7 +98,7 @@ export default function CreatingPracticeSpacesPost() {
             <h2 className="text-heading mt-12 mb-6">Sensory Practice Design</h2>
 
             <p className="mb-6">
-              Small spaces require careful attention to sensory experience. When you cannot expand outward, expand inward through the quality of what you include in your preparation environment.
+              Small spaces require careful attention to sensory experience. Where outward space is small, expand inward through the quality of what you include in your preparation environment.
             </p>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Visual Simplicity</h3>
@@ -104,7 +108,7 @@ export default function CreatingPracticeSpacesPost() {
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Sound Awareness</h3>
             <p className="mb-6">
-              Urban environments and shared living require creative approaches to sound. Sometimes silence is impossible, but stillness remains available. Noise-canceling headphones playing gentle nature sounds, a small fountain masking building noise, or learning to find peace within the sound environment rather than despite it.
+              Urban environments and shared living require creative approaches to sound. Even where the street is loud, stillness remains available. Noise-canceling headphones playing gentle nature sounds, a small fountain masking building noise, or learning to find peace within the sound environment rather than despite it.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6 my-8">
@@ -154,7 +158,7 @@ export default function CreatingPracticeSpacesPost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "My practice is a library carrel where I go every Tuesday. I bring the same pen, sit in the same chair, and for two hours that corner of the library becomes my temple. The librarians know me now::they smile when I walk to 'my' spot."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Community Participant</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
             </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Free Practice Resources</h3>
@@ -201,7 +205,7 @@ export default function CreatingPracticeSpacesPost() {
 
             <hr className="my-12 border-sage-green/30" />
 
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               <p>
                 <strong>About This Practice:</strong> Creating practice in small spaces is one of the foundational skills for sustainable preparation life in modern environments. These suggestions serve as starting points for your own creative exploration of intentional space-making.
               </p>
@@ -247,26 +251,20 @@ export default function CreatingPracticeSpacesPost() {
             <div className="grid md:grid-cols-2 gap-8">
               <Link href="/blog/boundary-templates-guide" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">The Art of Loving Boundaries</h4>
-                <p className="text-deep-brown/70">Creating healthy containers for preparation practice within relationships and responsibilities.</p>
+                <p className="text-deep-brown/80">Creating healthy containers for preparation practice within relationships and responsibilities.</p>
               </Link>
               <Link href="/blog/first-time-practitioner" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">Beginning Your Practice</h4>
-                <p className="text-deep-brown/70">Guidance for those new to preparation pause practices and intentional space creation.</p>
+                <p className="text-deep-brown/80">Guidance for those new to preparation pause practices and intentional space creation.</p>
               </Link>
             </div>
           </motion.div>
 
+        </div>
         </article>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-soft-gray py-12 mt-16">
-        <div className="container-preparation text-center">
-          <p className="text-deep-brown/70">
-            A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

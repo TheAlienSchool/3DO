@@ -4,21 +4,23 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Footer from '@/components/Footer'
 
 export default function FirstTimePractitionerPost() {
   return (
     <div className="min-h-screen bg-gradient-preparation">
       <Navigation />
       
-      <main className="pt-20">
-        <article className="container-preparation breathing-space max-w-4xl mx-auto">
+      <main id="main-content" className="pt-20">
+        <article className="post">
           
           {/* Article Header */}
           <motion.header
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
+            data-window
+            className="post-hero"
           >
             <div className="mb-6">
               <Link href="/blog" className="text-sage-green hover:text-deep-brown transition-colors">
@@ -28,13 +30,15 @@ export default function FirstTimePractitionerPost() {
             <h1 className="text-display mb-6">
               "I Never Thought I Could Sit Still"
             </h1>
-            <p className="text-xl text-deep-brown/70 mb-4">
+            <p className="text-xl text-deep-brown/80 mb-4">
               A Cultural Anthropologist's Field Study on First-Time Practitioners
             </p>
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               By Dr. Amara Patel & Luna Park • August 2025 • Field Notes
             </div>
           </motion.header>
+
+          <div className="paper-sheet">
 
           {/* Article Content */}
           <motion.div
@@ -65,7 +69,7 @@ export default function FirstTimePractitionerPost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "Three Days Off revealed that my 'inability' to be still was actually a sophisticated nervous system protection strategy. Once I understood this, stillness became medicine instead of failure."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Maya Chen, Software Developer, Seoul</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Maya Chen, Software Developer, Seoul</footer>
             </blockquote>
 
             <h2 className="text-heading mt-12 mb-6">Sacred Geometry in Human Transformation</h2>
@@ -118,7 +122,7 @@ export default function FirstTimePractitionerPost() {
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Day Three: "The Recognition"</h3>
             <p className="mb-6">
-              The final day brought recognition::not necessarily of profound insights, but of capacity. Participants recognized their ability to be with themselves, to find sustenance in stillness, and to access inner resources they had forgotten existed.
+              The final day brought recognition :: above all, of capacity. Participants recognized their ability to be with themselves, to find sustenance in stillness, and to access inner resources they had forgotten existed.
             </p>
 
             <h2 className="text-heading mt-12 mb-6">Implications for Future-Casting Legacy Design</h2>
@@ -136,7 +140,7 @@ export default function FirstTimePractitionerPost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "What if the solution to our collective overwhelm isn't more efficient productivity, but rather culturally sanctioned permission to pause? Three Days Off suggests this isn't just possible::it's inevitable."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Dr. Luna Park, Cultural Futures Institute</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Dr. Luna Park, Cultural Futures Institute</footer>
             </blockquote>
 
             <h2 className="text-heading mt-12 mb-6">The Paradox of Effortless Effort</h2>
@@ -172,7 +176,7 @@ export default function FirstTimePractitionerPost() {
 
             <hr className="my-12 border-sage-green/30" />
 
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               <p className="mb-2">
                 <strong>About the Researchers:</strong> Dr. Amara Patel is a cultural anthropologist specializing in preparation practices and social transformation. Luna Park focuses on future-casting legacy design and the intersection of individual practice with collective change.
               </p>
@@ -193,7 +197,7 @@ export default function FirstTimePractitionerPost() {
             <div className="bg-warm-white p-8 rounded-lg">
               <h3 className="text-heading mb-4">Ready to Discover Your Own Capacity?</h3>
               <p className="text-lg mb-6 text-deep-brown/80">
-                Join thousands of first-time practitioners discovering what becomes possible in three days of conscious pause.
+                Join us in discovering what becomes possible in three days of conscious pause.
               </p>
               <Link 
                 href="/pledge"
@@ -221,26 +225,20 @@ export default function FirstTimePractitionerPost() {
             <div className="grid md:grid-cols-2 gap-8">
               <Link href="/blog/collective-pause-research" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">The Science of Collective Pause</h4>
-                <p className="text-deep-brown/70">Research reveals the neurological and social benefits of synchronized preparation practice.</p>
+                <p className="text-deep-brown/80">Research reveals the neurological and social benefits of synchronized preparation practice.</p>
               </Link>
               <Link href="/blog/creating-sanctuary-spaces" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">Creating Sanctuary in Small Spaces</h4>
-                <p className="text-deep-brown/70">Practical guidance for establishing preparation practice in any environment.</p>
+                <p className="text-deep-brown/80">Practical guidance for establishing preparation practice in any environment.</p>
               </Link>
             </div>
           </motion.div>
 
+        </div>
         </article>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-soft-gray py-12 mt-16">
-        <div className="container-preparation text-center">
-          <p className="text-deep-brown/70">
-            A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

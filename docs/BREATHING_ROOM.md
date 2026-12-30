@@ -27,8 +27,6 @@ here right now" means it is connected. The key is read while building, so build 
 |---|---|
 | `src/lib/breath.ts` | The shared clock |
 | `src/lib/breathingRoom.ts` | Who is here, and who is breathing |
-| `src/lib/lanternWorld.ts` | Draws the landscape, once, for every window |
-| `src/components/LanternWindow.tsx` | An opening in the page. Give it a `shape` and a `place` |
-| `src/components/LanternBackdrop.tsx` | The light behind the page |
-| `src/components/BreathingNetwork.tsx` | The homepage window, where each lantern is a person |
+| `src/components/BreathingNetwork.tsx` | The homepage count. Each small lantern by the flame is a person here now |
+| `src/world` | The landscape behind every page. See [LANTERN_WORLD.md](LANTERN_WORLD.md) |
 | `src/components/Lantern.tsx` | The Lantern itself |

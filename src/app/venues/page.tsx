@@ -1,11 +1,12 @@
 'use client'
 
+import { BarChart3, ClipboardList, Drama, Flame, Globe2, Hammer, Handshake, Image as ImageIcon, Mail, Mic, Palette, PenLine, Ruler, Smartphone, Sprout, Target } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function VenuesPage() {
   return (
@@ -14,7 +15,7 @@ export default function VenuesPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -23,8 +24,8 @@ export default function VenuesPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  PRACTICE SPACES<br />
-                  FOR THREE DAYS OFF
+                  Practice spaces{' '}<br />
+                  for Three Days Off
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   We invite venues, organizations, and communities to become practice spaces — places where
@@ -33,7 +34,6 @@ export default function VenuesPage() {
               </motion.div>
             </div>
           </div>
-          <LanternDoor shape="door" place={7} />
         </section>
 
         {/* Invitation Section */}
@@ -124,7 +124,7 @@ export default function VenuesPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🎯</span>
+                  <span className="text-warm-cream font-bold"><Target className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Guided Sessions</h3>
                 <p className="text-deep-brown/80 mb-4">
@@ -145,7 +145,7 @@ export default function VenuesPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🕯️</span>
+                  <span className="text-warm-cream font-bold"><Flame className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Open Practice Space</h3>
                 <p className="text-deep-brown/80 mb-4">
@@ -166,7 +166,7 @@ export default function VenuesPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🌱</span>
+                  <span className="text-warm-cream font-bold"><Sprout className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Flexible Programming</h3>
                 <p className="text-deep-brown/80 mb-4">
@@ -182,8 +182,8 @@ export default function VenuesPage() {
         </section>
 
         {/* 3DO Media Center */}
-        <section className="relative isolate bg-[#10272c] text-warm-cream">
-          <LanternWindow place={35} behindText className="absolute inset-0 -z-10" />
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto">
               <motion.div
@@ -223,15 +223,15 @@ export default function VenuesPage() {
                   <h3 className="text-lg font-semibold mb-4">Space Transformation</h3>
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📐</span>
+                      <span className="text-sage-green"><Ruler className="glyph" aria-hidden="true" /></span>
                       <span><strong>Bauhaus Poster Series:</strong> Clean geometric contemplative designs</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🎨</span>
+                      <span className="text-sage-green"><Palette className="glyph" aria-hidden="true" /></span>
                       <span><strong>Swiss Style Collection:</strong> Typography that breathes with meaning</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🖼️</span>
+                      <span className="text-sage-green"><ImageIcon className="glyph" aria-hidden="true" /></span>
                       <span><strong>Environmental Graphics:</strong> Sanctuary signage and displays</span>
                     </div>
                   </div>
@@ -254,15 +254,15 @@ export default function VenuesPage() {
                   <h3 className="text-lg font-semibold mb-4">Event Creation</h3>
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📋</span>
+                      <span className="text-sage-green"><ClipboardList className="glyph" aria-hidden="true" /></span>
                       <span><strong>Program Templates:</strong> Workshop guides and session outlines</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📱</span>
+                      <span className="text-sage-green"><Smartphone className="glyph" aria-hidden="true" /></span>
                       <span><strong>Social Media Kit:</strong> Engagement-optimized announcement templates</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📝</span>
+                      <span className="text-sage-green"><PenLine className="glyph" aria-hidden="true" /></span>
                       <span><strong>Registration Materials:</strong> Sign-up forms and participant guides</span>
                     </div>
                   </div>
@@ -285,15 +285,15 @@ export default function VenuesPage() {
                   <h3 className="text-lg font-semibold mb-4">Digital Integration</h3>
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🌐</span>
+                      <span className="text-sage-green"><Globe2 className="glyph" aria-hidden="true" /></span>
                       <span><strong>Website Graphics:</strong> Branded integration elements</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📧</span>
+                      <span className="text-sage-green"><Mail className="glyph" aria-hidden="true" /></span>
                       <span><strong>Email Templates:</strong> Newsletter and announcement designs</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📊</span>
+                      <span className="text-sage-green"><BarChart3 className="glyph" aria-hidden="true" /></span>
                       <span><strong>Story Format Series:</strong> Sequential visual storytelling assets</span>
                     </div>
                   </div>
@@ -316,15 +316,15 @@ export default function VenuesPage() {
                   <h3 className="text-lg font-semibold mb-4">Programming Resources</h3>
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📋</span>
+                      <span className="text-sage-green"><ClipboardList className="glyph" aria-hidden="true" /></span>
                       <span><strong>Facilitator Guides:</strong> Session outlines and group management</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🗣️</span>
+                      <span className="text-sage-green"><Mic className="glyph" aria-hidden="true" /></span>
                       <span><strong>Script Templates:</strong> Opening words and transitions</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🏗️</span>
+                      <span className="text-sage-green"><Hammer className="glyph" aria-hidden="true" /></span>
                       <span><strong>Space Setup Guides:</strong> Layout and atmosphere creation</span>
                     </div>
                   </div>
@@ -347,15 +347,15 @@ export default function VenuesPage() {
                   <h3 className="text-lg font-semibold mb-4">Community Engagement</h3>
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🤝</span>
+                      <span className="text-sage-green"><Handshake className="glyph" aria-hidden="true" /></span>
                       <span><strong>Boundary Templates:</strong> Loving communication guidelines</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">🎭</span>
+                      <span className="text-sage-green"><Drama className="glyph" aria-hidden="true" /></span>
                       <span><strong>Moderation Guides:</strong> Creating safe containers</span>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className="text-sage-green">📝</span>
+                      <span className="text-sage-green"><PenLine className="glyph" aria-hidden="true" /></span>
                       <span><strong>Reflection Prompts:</strong> Integration and sharing activities</span>
                     </div>
                   </div>

@@ -4,21 +4,23 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Footer from '@/components/Footer'
 
 export default function ThreeDaysOnIntensityPost() {
   return (
     <div className="min-h-screen bg-gradient-preparation">
       <Navigation />
       
-      <main className="pt-20">
-        <article className="container-preparation breathing-space max-w-4xl mx-auto">
+      <main id="main-content" className="pt-20">
+        <article className="post">
           
           {/* Article Header */}
           <motion.header
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
+            data-window
+            className="post-hero"
           >
             <div className="mb-6">
               <Link href="/blog" className="text-sage-green hover:text-deep-brown transition-colors">
@@ -28,13 +30,15 @@ export default function ThreeDaysOnIntensityPost() {
             <h1 className="text-display mb-6">
               When Intensity Builds Capacity
             </h1>
-            <p className="text-xl text-deep-brown/70 mb-4">
+            <p className="text-xl text-deep-brown/80 mb-4">
               Understanding the Research-Backed Path of Three Days On
             </p>
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               Three Days Off Community • August 2025 • Practice Insights
             </div>
           </motion.header>
+
+          <div className="paper-sheet">
 
           {/* Article Content */}
           <motion.div
@@ -81,7 +85,7 @@ export default function ThreeDaysOnIntensityPost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "When my daughter was born premature, those three days in the NICU became the most intense practice of my life. Every breath was intentional attention. Every moment was both urgency and presence. I had never been so exhausted or so alive."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Community Participant</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
             </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Distinguishing from Burnout Culture</h3>
@@ -97,7 +101,7 @@ export default function ThreeDaysOnIntensityPost() {
 
             <div className="grid md:grid-cols-2 gap-6 my-8">
               <div className="bg-warm-white p-6 rounded-lg">
-                <h4 className="font-semibold mb-3">The Creator</h4>
+                <h3 className="font-semibold mb-3">The Creator</h3>
                 <p className="text-sm mb-3">Artists, writers, designers in creative flow states</p>
                 <p className="text-sm">Sacred intensity channels through uninterrupted creative expression, breakthrough innovation, and artistic breakthrough.</p>
               </div>
@@ -166,7 +170,7 @@ export default function ThreeDaysOnIntensityPost() {
 
             <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
               "The three days I spent finishing my thesis felt like climbing a mountain made of words. Each day required everything I had, but each day also revealed capabilities I never knew I possessed. By the third day, I was writing beyond my normal mind."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Community Participant</footer>
+              <footer className="text-base text-deep-brown/80 mt-2">:: Community Participant</footer>
             </blockquote>
 
             <h2 className="text-heading mt-12 mb-6">Honor All Paths</h2>
@@ -201,12 +205,12 @@ export default function ThreeDaysOnIntensityPost() {
             </p>
 
             <p className="mb-6">
-              The goal is neither to avoid intensity nor to seek it compulsively, but to recognize when conscious engagement serves life and to bring spiritual presence to whatever level of effort the moment requires.
+              The goal is to recognize when conscious engagement serves life and to bring spiritual presence to whatever level of effort the moment requires.
             </p>
 
             <hr className="my-12 border-sage-green/30" />
 
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               <p>
                 <strong>About This Practice:</strong> Three Days On complements Three Days Off by honoring the full spectrum of human spiritual experience, from deep rest to conscious intensity. Both approaches serve the development of wisdom, compassion, and authentic engagement with life's opportunities and challenges.
               </p>
@@ -252,26 +256,20 @@ export default function ThreeDaysOnIntensityPost() {
             <div className="grid md:grid-cols-2 gap-8">
               <Link href="/blog/boundary-templates-guide" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">The Art of Loving Boundaries</h4>
-                <p className="text-deep-brown/70">Creating sustainable containers for both intensive work and restorative practice.</p>
+                <p className="text-deep-brown/80">Creating sustainable containers for both intensive work and restorative practice.</p>
               </Link>
               <Link href="/blog/creating-sanctuary-spaces" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">Creating Sanctuary Spaces</h4>
-                <p className="text-deep-brown/70">Designing environments that support both high performance and deep restoration.</p>
+                <p className="text-deep-brown/80">Designing environments that support both high performance and deep restoration.</p>
               </Link>
             </div>
           </motion.div>
 
+        </div>
         </article>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-soft-gray py-12 mt-16">
-        <div className="container-preparation text-center">
-          <p className="text-deep-brown/70">
-            A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
