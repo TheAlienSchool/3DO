@@ -3,9 +3,10 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { breathLevel } from '@/lib/breath'
+import { createEmberLight } from '@/lib/emberLight'
 import { useBreathingRoom, useBreathPhase, useThreeBreaths } from '@/lib/useBreathing'
 
-const EMBER = 0.16
+const EMBER = 0.28
 
 const Lantern = () => {
   const [on, setOn] = useState(false)
@@ -79,7 +80,8 @@ const Light = ({ onExit }: { onExit: () => void }) => {
   const phase = useBreathPhase()
   const { breath, start, stop } = useThreeBreaths()
   const [showing, setShowing] = useState(true)
-  const glow = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const plain = useRef<HTMLDivElement>(null)
   const hideTimer = useRef<ReturnType<typeof setTimeout>>()
 
   const others = room.people.filter((person) => person.breathing && !person.isMe).length
@@ -104,20 +106,39 @@ const Light = ({ onExit }: { onExit: () => void }) => {
 
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let paint = canvas.current && createEmberLight(canvas.current)
     let frame = 0
+    let leaning = 0
     let warmth = 0 // 0 is an ember, 1 is fully with someone
     let last = Date.now()
+
+    // Without WebGL, or if the phone takes it away, a plain gradient stands in.
+    const usePlain = () => {
+      paint = null
+      if (canvas.current) canvas.current.style.display = 'none'
+    }
+    if (!paint) usePlain()
+    const surface = canvas.current
+    surface?.addEventListener('webglcontextlost', usePlain)
+
     const draw = () => {
       const now = Date.now()
-      const target = litRef.current ? 1 : 0
-      warmth += (target - warmth) * (1 - Math.exp(-(now - last) / 900))
+      // Followed twice, so the light eases in as gently as it eases out
+      const step = 1 - Math.exp(-(now - last) / 1000)
+      leaning += ((litRef.current ? 1 : 0) - leaning) * step
+      warmth += (leaning - warmth) * step
       last = now
-      const full = 0.3 + 0.7 * (still ? 0.6 : breathLevel(now))
-      if (glow.current) glow.current.style.opacity = String(EMBER + (full - EMBER) * warmth)
+      const full = 0.45 + 0.55 * (still ? 0.6 : breathLevel(now))
+      const level = EMBER + (full - EMBER) * warmth
+      if (paint) paint(level)
+      else if (plain.current) plain.current.style.opacity = String(level * level + 0.08)
       frame = requestAnimationFrame(draw)
     }
     draw()
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(frame)
+      surface?.removeEventListener('webglcontextlost', usePlain)
+    }
   }, [])
 
   useEffect(() => {
@@ -174,10 +195,11 @@ const Light = ({ onExit }: { onExit: () => void }) => {
     >
       <h1 className="sr-only">The Lantern</h1>
       <div
-        ref={glow}
+        ref={plain}
         className="absolute inset-0"
-        style={{ opacity: EMBER, background: 'radial-gradient(circle at 50% 50%, #fff1b8, #fbd878 60%, #e9b050)' }}
+        style={{ opacity: 0.16, background: 'radial-gradient(circle at 50% 50%, #fff1b8, #fbd878 60%, #e9b050)' }}
       />
+      <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 w-full h-full" />
       <div
         className={`relative m-6 p-6 w-full max-w-sm rounded-2xl bg-deep-brown text-warm-cream text-center transition-opacity duration-1000 focus-within:opacity-100 ${
           visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
