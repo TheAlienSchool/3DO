@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Lantern</title>
+<meta name="claude:search" content="An illustrated, working concept for the Three Days Off Lantern: a retired phone in a paper shade that breathes, is kept for three days and is passed on. Change who is present, try other shades, turn a night-side globe, see a paper folding pattern, and fill the screen to use a phone as a Lantern. Dark teal night scene with pale yellow light.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#10272c;--teal:#1c3d44;--mid:#325259;--glow:#fffedb;--lit:#f9e6a0;--brown:#2c1810;--cream:#f5f1e8;--soft:#bfd0ce;--L:.6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--cream);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,52px)}h2{font-size:clamp(32px,4.6vw,46px)}h3{font-size:18px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch}
+.band{padding:clamp(48px,7vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+button{font:500 16px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:22px;border:1px solid #6f9095;background:#16343a;color:var(--cream);cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--glow);border-color:var(--glow);color:var(--brown)}
+button:focus-visible{outline:3px solid var(--lit);outline-offset:3px}
+.set{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.note{font-size:14px;color:var(--soft)}
+/* hero */
+#hero{position:relative;min-height:min(760px,100vh);display:grid;align-items:center;overflow:hidden;background:#16343a}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#say{position:relative;width:min(46%,500px);margin-left:max(5vw,16px);padding:40px 0}
+#cap{min-height:4.7em;font-size:18px}
+@media(min-width:1380px){#say{margin-left:calc(50vw - 620px)}}
+@media(max-width:860px){#hero{display:block;background:var(--deep)}#scene{position:static;height:min(118vw,520px);display:block}#say{width:auto;margin:0;padding:28px max(5vw,16px) 40px}.two{grid-template-columns:minmax(0,1fr)}}
+/* globe */
+#globe{width:100%;aspect-ratio:1;display:block;touch-action:pan-y;cursor:grab}
+#planet{background:#0c1f23}
+/* paper */
+#make{background:var(--cream);color:var(--brown)}#make .note{color:#5c4a40}
+#make svg{display:block;width:100%;height:auto}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px;border-top:2px solid var(--brown);padding-top:22px}
+/* days */
+#days{background:var(--mid)}
+#card{background:var(--glow);color:var(--brown);padding:clamp(22px,4vw,38px);border-radius:4px;transform:rotate(-1.6deg);box-shadow:14px 16px 0 #223f45}
+#card p{font-size:clamp(18px,2.4vw,22px);line-height:1.4}#card b{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;display:block;margin-bottom:16px}
+#card div{display:flex;gap:24px;margin-top:26px;font-size:15px}#card span{flex:1;border-top:1.5px solid var(--brown);padding-top:6px}
+ol{list-style:none;padding:0;margin:26px 0 0}ol li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:12px 0}ol p{margin:0}ol svg{width:64px;height:72px}
+/* many */
+#num{font-size:clamp(68px,14vw,168px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--glow);font-variant-numeric:tabular-nums}
+#next{background:var(--teal)}#next ul{margin:0;padding:0;list-style:none}#next li{padding:12px 0;border-top:1px solid #557479}
+/* lantern mode */
+#lamp{position:fixed;inset:0;border:0;border-radius:0;width:100%;height:100%;background:#1b0f06;padding:0;z-index:9;display:grid;place-items:center;overflow:hidden}
+#lamp[hidden]{display:none}#lamp i{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fffedb,#fbe08a 60%,#e9b95a);opacity:var(--L)}
+#lamp span{position:relative;background:var(--brown);color:var(--cream);padding:14px 20px;border-radius:24px;margin:20px;max-width:34ch;transition:opacity 1.5s}
+@media(max-width:700px){.parts{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header id="hero">
+<svg id="scene" viewBox="0 0 1200 760" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="A paper lantern holding a phone glows on a windowsill at night. Lit houses sit in the hills beyond.">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16343a"/><stop offset="1" stop-color="#4a7c7e"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff3b4" stop-opacity=".62"/><stop offset=".5" stop-color="#f3d983" stop-opacity=".2"/><stop offset="1" stop-color="#f3d983" stop-opacity="0"/></radialGradient>
+<radialGradient id="fire" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#fffedb"/><stop offset=".55" stop-color="#fbe59a"/><stop offset="1" stop-color="#e2ae57"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4632"/><stop offset="1" stop-color="#3d2417"/></linearGradient>
+<pattern id="weave" width="32" height="28" patternUnits="userSpaceOnUse"><path d="M0 5H32M0 19H32" stroke="#6b4632" stroke-width="7"/><path d="M8 0V14M24 14V28" stroke="#89604a" stroke-width="8"/></pattern>
+</defs>
+<rect width="1200" height="760" fill="url(#sky)"/>
+<g fill="#dfe9d8"><circle cx="90" cy="90" r="2"/><circle cx="240" cy="52" r="1.6"/><circle cx="420" cy="118" r="2"/><circle cx="560" cy="60" r="1.6"/><circle cx="655" cy="150" r="2"/><circle cx="1050" cy="84" r="2"/><circle cx="1140" cy="170" r="1.6"/><circle cx="960" cy="48" r="1.6"/></g>
+<path d="M0 420Q150 330 330 400T680 360T980 380T1200 330V760H0Z" fill="#3b686c"/>
+<path d="M0 500Q220 410 430 480T800 440T1200 450V760H0Z" fill="#2a5157"/>
+<path d="M0 570Q260 500 520 560T1200 520V760H0Z" fill="#1c3d44"/>
+<g id="homes"></g>
+<rect x="0" y="622" width="1200" height="138" fill="url(#wood)"/><rect y="622" width="1200" height="7" fill="#9a6d50"/>
+<rect x="1090" width="26" height="622" fill="#3d2417"/><rect x="1090" width="5" height="622" fill="#7d5640"/>
+<circle class="g" cx="860" cy="420" r="430" fill="url(#halo)"/>
+<ellipse class="g" cx="860" cy="650" rx="280" ry="38" fill="#f6d98a" opacity=".5"/>
+<path d="M940 640C1010 650 1010 700 1080 690S1160 720 1200 716" fill="none" stroke="#20120b" stroke-width="5"/>
+<g id="shade"></g>
+</svg>
+<div id="say">
+<h1>The Lantern</h1>
+<p>A retired phone with one job left. It breathes when a stranger is here to breathe with you. Keep it three days, then pass it on.</p>
+<div class="set" id="who" role="group" aria-label="Who is here"></div>
+<p id="cap" aria-live="polite"></p>
+<div class="set" id="skin" role="group" aria-label="Shade"></div>
+<p class="note">The shade is whatever your place has. The breath is the same everywhere. Presence here is simulated.</p>
+</div>
+</header>
+
+<section class="band" id="planet"><div class="in two">
+<div><h2>It is always three in the morning somewhere</h2>
+<p id="three"></p>
+<p>Today, each visitor to 3DO’s breathing room starts their own rhythm when the page loads. People share the room and miss each other’s breath. The Lantern sets every breath by the same clock.</p>
+<div class="set" id="sync" role="group" aria-label="Breath timing"><button id="s0" aria-pressed="false">Separate, as today</button><button id="s1" aria-pressed="true">One shared breath</button></div>
+<p id="phase" style="font-size:22px;font-weight:700;margin-top:22px"></p>
+<p class="note">Four seconds in, six out. Night is drawn from the real position of the sun. The lights are sample places, not people online now. Drag to turn the globe.</p></div>
+<canvas id="globe" role="img" aria-label="A globe showing day and night now, with sample lanterns breathing in cities around the world"></canvas>
+</div></section>
+
+<section class="band" id="make"><div class="in">
+<div class="two"><div><h2>One sheet of paper, one phone from the drawer</h2>
+<p>Fold an A4 sheet into four 70 mm sides and tuck the last 17 mm in as a tab. The phone stands corner to corner inside. The open top lets heat out.</p>
+<p>This is what lets it travel. Nobody has to manufacture or ship a Lantern. The pattern crosses borders, and each place makes its own from what it already has.</p>
+<button class="go" id="light">Turn this screen into a Lantern</button>
+<p class="note" style="margin-top:14px">On a phone, turn brightness up and set the screen to stay on. This preview always breathes and isn’t connected to anyone yet.</p></div>
+<svg viewBox="0 0 640 520" role="img" aria-label="Folding pattern: an A4 sheet, 297 by 210 millimetres, with folds at 70, 140, 210 and 280 millimetres, and a top view of the phone standing diagonally in the 70 millimetre square">
+<g font-family="Inter,sans-serif" font-size="20" fill="#2c1810"><path d="M29 36h580v304H29z" fill="#325259"/><path d="M20 26h594v304H20z" fill="#fffedb" stroke="#2c1810" stroke-width="2"/><path d="M580 26h34v304h-34z" fill="#c9d8c6"/><path d="M160 26v304M300 26v304M440 26v304M580 26v304" stroke="#2c1810" stroke-width="2" stroke-dasharray="9 8"/>
+<g text-anchor="middle"><text x="90" y="188">70 mm</text><text x="230" y="188">70 mm</text><text x="370" y="188">70 mm</text><text x="510" y="188">70 mm</text><text transform="rotate(-90 597 180)" x="597" y="186">tab 17 mm</text></g>
+<path d="M44 386h110v110H44z" fill="#fffedb" stroke="#2c1810" stroke-width="3"/><path d="M58 474l84-70 8 9-84 72z" fill="#2c1810"/><text x="180" y="420">From above: the phone stands</text><text x="180" y="448">corner to corner. About 99 mm</text><text x="180" y="476">of room, so most phones fit.</text></g></svg></div>
+<div class="parts"><div><h3>What’s inside</h3><p>A phone that still lights and connects, its charger, and one web page. No app or account.</p></div><div><h3>What keeps it safe</h3><p>No flame. Keep the top open and the base on a hard surface. Never use a phone with a swollen, damaged or hot battery.</p></div><div><h3>What it isn’t</h3><p>Nobody is monitoring it. It is company, not medical care or crisis support, and the card with it should say so.</p></div></div>
+</div></section>
+
+<section class="band" id="days"><div class="in two">
+<div><h2>Three days, then it has to move</h2><p>A gift you can keep forever becomes a possession. This one stays a gift because it leaves.</p>
+<ol id="steps"></ol></div>
+<div id="card"><b>This breathes.</b><p>When it glows, someone is here. When it rests at an ember, no one is. You can be first.</p><p>Keep it for three days. Then give it to someone carrying something heavy.</p><p>You don’t have to tell us anything.</p><p style="font-size:15px">No one is watching this light. If you’re in danger, contact local emergency services.</p><div><span>Arrived</span><span>Moves on</span></div></div>
+</div></section>
+
+<section class="band"><div class="in"><h2>One Lantern can reach a street. A pattern can reach a planet.</h2>
+<div class="set" id="count" role="group" aria-label="Number of lanterns"></div>
+<div id="num" aria-live="polite"></div><p id="numcap" style="font-size:20px"></p>
+<p class="note">The most possible in a year, if every Lantern is passed on every third day to someone new. Some will vanish. Some will stay longer because somebody needed them to.</p></div></section>
+
+<section class="band" id="next"><div class="in two" style="align-items:start">
+<div><h2>Real now</h2><ul><li>The shared clock. Open this page on two phones and compare: they breathe together, as closely as their clocks agree.</li><li>The full-screen light and the folding pattern.</li><li>Anonymous live presence, written into 3DO’s breathing room but not yet confirmed on the live site.</li></ul></div>
+<div><h2>Built next</h2><ul><li>Connect this light to that room, so the glow means a real person.</li><li>Return to an ember whenever the room is empty or the connection drops. The Lantern never pretends.</li><li>Fold one, live with it for three days, and hand it to someone you love.</li></ul></div>
+</div></section>
+<button id="lamp" hidden aria-label="Lantern is on. Press to return."><i></i><span>Stand me in the shade. Tap anywhere to come back.</span></button>
+
+<script>{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2;
+const breath=(ms,off=0)=>{const t=((ms/1000+off)%10+10)%10;return t<4?(1-Math.cos(Math.PI*t/4))/2:(1+Math.cos(Math.PI*(t-4)/6))/2};
+const pick=(box,items,fn,start)=>{$(box).innerHTML=items.map((x,i)=>`<button id="${box}${i}">${x}</button>`).join('');const set=i=>{[...$(box).children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)};[...$(box).children].forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(start)};
+// hero
+const homes=[[590,500],[625,560],[690,520],[700,575],[1025,560],[1050,430],[655,462],[1010,490],[1060,535],[1150,480],[1165,560]];
+$('homes').innerHTML=homes.map(([x,y])=>`<path d="M${x-15} ${y}l15-13 15 13v20h-30z" fill="#132c31"/><circle class="h" cx="${x}" cy="${y+8}" r="38" fill="url(#halo)"/><rect class="h" x="${x-5}" y="${y+2}" width="10" height="11" fill="#fffedb"/>`).join('');
+const phone='<rect x="806" y="372" width="108" height="222" rx="13" fill="#2c1810" opacity=".34"/><rect class="g" x="814" y="382" width="92" height="202" rx="7" fill="#fffedb"/>';
+const holes=[];for(let r=0;r<9;r++)for(let c=0;c<7;c++){const d=Math.abs(r-4)+Math.abs(c-3);if(d%2===0)holes.push(`<circle cx="${764+c*32}" cy="${340+r*30}" r="${d<4?8:5}"/>`)}
+const shades=[
+`<path d="M742 292L860 276 978 292 966 640 860 652 754 640Z" fill="#927a55"/><path class="g" d="M742 292L860 276 978 292 966 640 860 652 754 640Z" fill="url(#fire)"/>${phone}<path d="M860 276V652L966 640 978 292Z" fill="#6b4632" opacity=".16"/><path d="M742 292L860 276 978 292M860 276V652" stroke="#fff8d0" stroke-width="3" fill="none" opacity=".7"/>`,
+`<path d="M760 322Q742 340 742 372V618Q742 648 774 648H946Q978 648 978 618V372Q978 340 960 322Z" fill="#6f9a98" opacity=".55"/><path class="g" d="M752 360H968V616Q968 638 946 638H774Q752 638 752 616Z" fill="url(#fire)" opacity=".9"/>${phone}<path d="M764 372V610" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".45"/><ellipse cx="860" cy="312" rx="102" ry="15" fill="#a9c6c2"/><ellipse cx="860" cy="310" rx="86" ry="9" fill="#25474d"/>`,
+`<path d="M724 316H996L956 648H764Z" fill="#4d3021"/><path class="g" d="M724 316H996L956 648H764Z" fill="url(#fire)"/><path d="M724 316H996L956 648H764Z" fill="url(#weave)"/><path d="M860 316H996L956 648H860Z" fill="#2c1810" opacity=".22"/><path d="M718 316H1002M764 645H956" stroke="#a87960" stroke-width="16" stroke-linecap="round"/>`,
+`<path d="M740 306H980V648H740Z" fill="#7b9291"/><path d="M740 306H774V648H740Z" fill="#a9bcb8"/><path d="M922 306H980V648H922Z" fill="#53696a"/><g fill="#33484a">${holes.join('')}</g><g class="g" fill="#fffedb">${holes.join('')}</g><ellipse cx="860" cy="306" rx="120" ry="16" fill="#b9cac6"/><ellipse class="g" cx="860" cy="306" rx="106" ry="11" fill="#fbe59a"/>`];
+let who=1,glows=[],lit=[...document.querySelectorAll('.h')];
+const caps=['<b>An ember.</b> No one is here, and it says so. It stays dim and steady rather than pretending.','<b>Someone arrives.</b> Far off, a window lights. Your Lantern brightens and breathes with them. You won’t know who.','<b>You go first.</b> Three breaths from you, and someone else’s ember wakes. Your rest becomes their company.','<b>The hills fill in.</b> Many windows, one breath. This is Lantern to Lighthouse.'];
+pick('who',['No one here','Someone arrives','You go first','Many'],i=>{who=i;$('cap').innerHTML=caps[i]},1);
+pick('skin',['Paper','Glass jar','Basket','Punched tin'],i=>{$('shade').innerHTML=shades[i];glows=[...document.querySelectorAll('#scene .g')]},0);
+$('steps').innerHTML=[['It arrives','From someone’s hands to yours.',.35],['You live with it','By the bed, by the sink, through a night shift.',1],['You give it away','You’ll know who. Tell them only what the card says.',.6]].map(([h,p,o])=>`<li><svg viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="38" r="32" fill="url(#halo)" opacity="${o}"/><path d="M14 10L32 6 50 10 48 62 32 66 16 62Z" fill="#927a55"/><path d="M14 10L32 6 50 10 48 62 32 66 16 62Z" fill="url(#fire)" opacity="${o}"/><path d="M32 6V66" stroke="#fff8d0" opacity=".7"/></svg><p><strong>${h}</strong><br>${p}</p></li>`).join('');
+// growth
+const ns=[1,3,33,333,3333];pick('count',ns.map(n=>n.toLocaleString('en')),i=>{const n=ns[i];$('num').textContent=Math.floor(n*365/3).toLocaleString('en');$('numcap').textContent=n===3?'people from three Lanterns: one for every day of the year.':`people from ${n===1?'one Lantern':n.toLocaleString('en')+' Lanterns'}.`},1);
+// globe
+const bits=atob('AAAAAAAJASEhJIWEhIAUEHAAJkLIABgZAAdi7MjMHJlpMfNs7pXNt732Nv/+zt9ff3vve+3t/P+dtbv2Vv7+ytv5eytr9+2t/J2VkfN3Ul7OyEm5Oyk7Z+S03J2QnzN3UnbOyMmZOTE/5+bk3JyQ23Nzen5Ozc25OTk35+b03Jyek3Nzek5Ozc25OTUnp+b23Jyak3Nzak5Ozcm4GTU3p2ZUnJyak3Ezak5OzYg4GT2n52bUnIyaUTEyYk5PzKg4GTGn5uTEnJyYUzFyYkZNyIkYOTGn5sTknJyQUzFiYkZNyMkZOSUjZsTUjJiQ0TNiakZPiKgZMSGjJ8TUjJ6QUTNiSkZNyKkZNSWjJsSUnJqSU3NiSk5NiSk5NSWnpMSUnJKSU1NKSk5BiSkpJSWjpJSUnJISU1FKSk5BqSkpJSWioJQUnJJSU1BKCk5JKSkoJSWjpJQUnJJSQVJKCkxJKSkgJYWChJQUmJJCU0FqCgwJKSkgJYWCgJRUGBJSQUBqKg8JqSkgJIWCgNQUEBJSUUBICgkBqSkgFIWAgNAUFoJSQkAoCgkBqSkgFIWEgFAUEgJSQkAoCgkBKSggBIWEgJAUFgJSQEEoCgkBIaEgBLSEghBQEgJCQkEoKAkFIaEgFLSEghBQFgpSUkEIKAkFIaAgBJSEghBQEApKUEEAKElFBaAgBBSEggBQEIoKUEEAKEgFBaAgEBWAggBQEIoKUEEgKkAFBaAgEBWgogBUAIoKQEEgKkAFBaAAFBWggkJUAAoKQEEgKkJFBaAAFBShgkJUAI6KQAEhKgJFxaCAFBShAmJQQAqKQAExKAAFxaCAFBShAmJQQAqKUAEhKAAFhKiAFBSAAmJQAAqKQAEpKAAFhKCAFBSAAkJQAAoKQAEpKAAFhKAAFBSBAkJQAAoKQBEoKAAFhKAIFBSBIlJQAIoIQFEoKABFhKAAFBWBolBQAIoMQBEoKgJFJaAIFBmBolBQBIoIQBEoIgJFIaAIFBGBIlBEBIoKQBEoIgJHoagIFBGhIlBEBIoCUBEoIgJFoIgIFAWhIlAEBIqCUBEoAkJFoAgIFAEhIlAEBIrAEREoAkJFoAgIFAEhIlAEBIpAERAoAkJEoAgIFAEjIlAEhIpAERAoAkJEoAgIFAEiIFAAhIhAERAoAERAoAAIEAACIEAAhIAAARAgAARAgAAIAAACIEAACAAAARAAAARAgAAQAAACAQAACAAAAQAAAAQAAAAQAAAAIAAACAQAACAAAAQAAAAQCAAAAAAACAAAACAQAAAAAAAQAAAAQAAACAAAACAAAAAAAAAQAAAAQAAAAAAAACAAAAAAAAAAAAACQAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'),pts=[];for(let i=0;i<9000;i++)if(bits.charCodeAt(i>>3)>>(i&7)&1)pts.push([Math.asin(1-(2*i+1)/9000),((i*137.50776405)%360-180)*Math.PI/180]);
+const cities=[['Honolulu',21,-158,'Pacific/Honolulu'],['Anchorage',61,-150,'America/Anchorage'],['Los Angeles',34,-118,'America/Los_Angeles'],['Denver',40,-105,'America/Denver'],['Mexico City',19,-99,'America/Mexico_City'],['Lima',-12,-77,'America/Lima'],['New York',41,-74,'America/New_York'],['Santiago',-33,-71,'America/Santiago'],['São Paulo',-23.5,-46.6,'America/Sao_Paulo'],['Nuuk',64,-52,'America/Nuuk'],['Praia',15,-23.5,'Atlantic/Cape_Verde'],['Accra',5.6,-.2,'Africa/Accra'],['Lagos',6.5,3.4,'Africa/Lagos'],['Cairo',30,31,'Africa/Cairo'],['Nairobi',-1.3,36.8,'Africa/Nairobi'],['Dubai',25,55,'Asia/Dubai'],['Karachi',25,67,'Asia/Karachi'],['Dhaka',23.8,90.4,'Asia/Dhaka'],['Bangkok',13.8,100.5,'Asia/Bangkok'],['Manila',14.6,121,'Asia/Manila'],['Tokyo',35.7,139.7,'Asia/Tokyo'],['Brisbane',-27.5,153,'Australia/Brisbane'],['Nouméa',-22.3,166.5,'Pacific/Noumea'],['Auckland',-36.8,174.8,'Pacific/Auckland'],['Apia',-13.8,-171.8,'Pacific/Apia']];
+let near;const clock=()=>{let best=1e9;for(const c of cities){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:c[3],hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()),[h,m]=p.split(':').map(Number),d=Math.abs((h*60+m-180+720+1440)%1440-720);if(d<best){best=d;near=c;c.t=h%12+':'+String(m).padStart(2,'0')+(h<12?' am':' pm')}}catch(e){}}if(near)$('three').textContent=`Right now it’s ${near.t} in ${near[0]}. Someone there is awake with something. Someone in daylight has three breaths to spare.`};
+clock();setInterval(clock,20000);
+let shared=1,rot=near?-near[2]*Math.PI/180:0,drag=null,seen=true;
+[0,1].forEach(i=>$('s'+i).addEventListener('click',()=>{shared=i;[0,1].forEach(j=>$('s'+j).setAttribute('aria-pressed',j===i))}));
+const cv=$('globe'),cx=cv.getContext('2d'),tilt=.25;let S=0;
+const size=()=>{S=cv.clientWidth;const d=Math.min(devicePixelRatio||1,2);cv.width=cv.height=S*d;cx.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(cv);
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,rot];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(drag)rot=drag[1]+(e.clientX-drag[0])/S*2.6});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>drag=null);
+const proj=(la,lo)=>{const l=lo+rot,c=Math.cos(la),x=c*Math.sin(l),y=Math.sin(la),z=c*Math.cos(l);return[x,y*Math.cos(tilt)-z*Math.sin(tilt),y*Math.sin(tilt)+z*Math.cos(tilt)]};
+const globe=now=>{const R=S*.45,m=S/2,D=new Date(now),day=(D-Date.UTC(D.getUTCFullYear(),0,0))/864e5,dec=-.4091*Math.cos(TAU*(day+10)/365.25),B=TAU*(day-81)/364,eq=(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/60,sl=-(D.getUTCHours()+D.getUTCMinutes()/60+eq-12)*Math.PI/12;
+cx.clearRect(0,0,S,S);const s=proj(dec,sl),g=cx.createLinearGradient(m+s[0]*R,m-s[1]*R,m-s[0]*R,m+s[1]*R);g.addColorStop(0,s[2]>.5?'#4a7c7e':'#3e6d70');g.addColorStop(1,'#16343a');cx.fillStyle=g;cx.beginPath();cx.arc(m,m,R,0,TAU);cx.fill();
+for(const[la,lo]of pts){const p=proj(la,lo);if(p[2]<.03)continue;const sun=Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(lo-sl);cx.globalAlpha=.35+.65*p[2];cx.fillStyle=sun>-.05?'#dfe9d8':'#5f8a8c';cx.beginPath();cx.arc(m+p[0]*R,m-p[1]*R,S*.0042,0,TAU);cx.fill()}
+cities.forEach((c,i)=>{const p=proj(c[1]*Math.PI/180,c[2]*Math.PI/180);if(p[2]<.05)return;const x=m+p[0]*R,y=m-p[1]*R,b=still?.7:breath(now,shared?0:i*3.7),r=S*(.02+.03*b),h=cx.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,'rgba(255,254,219,1)');h.addColorStop(.3,'rgba(251,229,154,.75)');h.addColorStop(1,'rgba(251,229,154,0)');cx.globalAlpha=.3+.7*b;cx.fillStyle=h;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill();
+if(c===near){cx.globalAlpha=1;cx.font='700 16px Inter,sans-serif';const w=cx.measureText(c[0]).width,lx=Math.max(4,Math.min(S-w-20,x+14));cx.fillStyle='#fffedb';cx.fillRect(lx,y-38,w+16,26);cx.fillStyle='#2c1810';cx.fillText(c[0],lx+8,y-19)}});cx.globalAlpha=1};
+// clock that drives every light
+let last=0,ph='';
+const tick=t=>{requestAnimationFrame(tick);if(t-last<32)return;const now=Date.now(),b=still?.7:breath(now),L=who===0?.34:.3+.7*b;last=t;
+if(scrollY<innerHeight*1.2){glows.forEach(e=>e.style.opacity=L*(e.tagName==='ellipse'?.7:1));lit.forEach((e,i)=>{const k=i>>1,on=who===3||(who===1&&k===6)||(who===2&&k===7);e.style.opacity=on?.35+.65*b:0})}
+document.documentElement.style.setProperty('--L',.12+.88*b);
+const n=now/1000%10<4?'Breathe in':'Breathe out';if(n!==ph){ph=n;$('phase').textContent=n}
+if(seen&&$('lamp').hidden){if(!drag&&!still)rot+=.0006;globe(now)}};
+requestAnimationFrame(tick);
+// lantern mode
+let lock,hide;const off=()=>{$('lamp').hidden=true;clearTimeout(hide);lock?.release?.().catch(()=>{});lock=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('light').focus()};
+$('light').addEventListener('click',async()=>{const l=$('lamp'),s=l.querySelector('span');l.hidden=false;s.style.opacity=1;l.focus();hide=setTimeout(()=>s.style.opacity=0,5000);try{await document.documentElement.requestFullscreen()}catch(e){}try{lock=await navigator.wakeLock?.request('screen')}catch(e){}});
+$('lamp').addEventListener('click',off);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lamp').hidden)off()});
+}</script></body></html>

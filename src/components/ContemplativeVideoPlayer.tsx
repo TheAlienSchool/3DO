@@ -1,5 +1,6 @@
 'use client'
 
+import { Clapperboard } from 'lucide-react'
 import React, { useState, useRef, useEffect } from 'react'
 
 interface ContemplativeVideoPlayerProps {
@@ -8,6 +9,8 @@ interface ContemplativeVideoPlayerProps {
   title: string
   description: string
   className?: string
+  /** Show nothing at all until the film has been uploaded */
+  quiet?: boolean
   analytics?: 'cultural-engagement' | 'preparation-depth' | 'educational-focus'
 }
 
@@ -17,10 +20,12 @@ export default function ContemplativeVideoPlayer({
   title,
   description,
   className = '',
+  quiet = false,
   analytics = 'cultural-engagement'
 }: ContemplativeVideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false)
+  const [isMissing, setIsMissing] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   const handlePlay = () => {
@@ -44,17 +49,33 @@ export default function ContemplativeVideoPlayer({
   useEffect(() => {
     const video = videoRef.current
     if (video) {
+      // The file may have failed before this page woke up
+      if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setIsMissing(true)
+      if (video.readyState >= 1) setIsLoaded(true)
       video.addEventListener('play', handlePlay)
       video.addEventListener('pause', handlePause)
-      video.addEventListener('loadeddata', handleLoadedData)
+      video.addEventListener('loadedmetadata', handleLoadedData)
 
       return () => {
         video.removeEventListener('play', handlePlay)
         video.removeEventListener('pause', handlePause)
-        video.removeEventListener('loadeddata', handleLoadedData)
+        video.removeEventListener('loadedmetadata', handleLoadedData)
       }
     }
   }, [])
+
+  if (quiet && !isLoaded) return <video ref={videoRef} src={src} preload="metadata" hidden />
+
+  if (isMissing) {
+    return (
+      <div className={`flex items-center justify-center rounded-lg bg-deep-brown text-warm-cream p-8 text-center ${className}`}>
+        <div>
+          <h3 className="font-semibold text-xl mb-2">{title}</h3>
+          <p className="text-warm-cream/80">This film is on its way.</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className={`contemplative-video-container relative ${className}`}>
@@ -74,15 +95,8 @@ export default function ContemplativeVideoPlayer({
           background: 'linear-gradient(135deg, #6B8E6B 0%, #2C1810 100%)'
         }}
       >
-        <source src={src} type="video/mp4" />
-        {/* Accessibility placeholder - captions would be added here */}
-        <track
-          kind="captions"
-          src="/captions/placeholder-en.vtt"
-          srcLang="en"
-          label="English"
-        />
-        Your browser does not support the video tag. Please visit our audio-only version or download the transcript.
+        <source src={src} type="video/mp4" onError={() => setIsMissing(true)} />
+        Your browser does not support the video tag.
       </video>
 
       {/* Loading State */}
@@ -90,7 +104,7 @@ export default function ContemplativeVideoPlayer({
         <div className="absolute inset-0 bg-deep-brown/80 flex items-center justify-center">
           <div className="text-warm-cream text-center">
             <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-4 flex items-center justify-center animate-breathe">
-              <span className="text-warm-cream font-bold">🎬</span>
+              <span className="text-warm-cream font-bold"><Clapperboard className="glyph" aria-hidden="true" /></span>
             </div>
             <p className="text-sm">Preparing contemplative experience...</p>
           </div>

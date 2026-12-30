@@ -1,10 +1,12 @@
 'use client'
 
+import { BarChart3, Clapperboard, ClipboardList, Globe2, Handshake, Mail, Ruler, Smartphone, Ticket } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function DigitalAssetsPage() {
   return (
@@ -13,7 +15,7 @@ export default function DigitalAssetsPage() {
 
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -22,7 +24,7 @@ export default function DigitalAssetsPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  DIGITAL ASSETS<br />
+                  Digital assets{' '}<br />
                   Online Integration & Social Media
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
@@ -62,9 +64,9 @@ export default function DigitalAssetsPage() {
                   <p className="text-deep-brown/80 mb-4">
                     Three Days Off digital assets resist attention economy pressures—slower pacing, minimal text, generous whitespace. Visual calm that invites pause rather than demanding clicks.
                   </p>
-                  <ul className="space-y-2 text-sm text-deep-brown/70">
+                  <ul className="space-y-2 text-sm text-deep-brown/80">
                     <li>• Breathing room in composition</li>
-                    <li>• Invitational language, not urgency</li>
+                    <li>• Invitational language, at an easy pace</li>
                     <li>• Subtle animation (when used)</li>
                     <li>• Respect for attention as sacred</li>
                   </ul>
@@ -81,7 +83,7 @@ export default function DigitalAssetsPage() {
                   <p className="text-deep-brown/80 mb-4">
                     Assets sized and formatted for each platform's technical requirements while maintaining Three Days Off aesthetic—contemplative design that works within platform constraints.
                   </p>
-                  <div className="text-sm text-deep-brown/70">
+                  <div className="text-sm text-deep-brown/80">
                     <p className="font-medium mb-2">Optimized For:</p>
                     <p>• Instagram (Posts, Stories, Reels)<br />
                     • Facebook (Posts, Events)<br />
@@ -120,13 +122,13 @@ export default function DigitalAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📱</span>
+                  <span className="text-warm-cream text-3xl"><Smartphone className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Social Media Templates</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Pre-sized templates for Instagram, Facebook, LinkedIn posts—announcement graphics, quote cards, framework explainers, practice reminders.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Template Types:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Session announcements</li>
@@ -148,20 +150,20 @@ export default function DigitalAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📊</span>
+                  <span className="text-warm-cream text-3xl"><BarChart3 className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Story Format Series</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Multi-slide story sequences for Instagram/Facebook Stories—sequential visual storytelling introducing practice concepts and session details.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Story Series:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>3-slide framework intro</li>
                     <li>5-slide session promotion</li>
                     <li>Practice journey sequences</li>
                     <li>Behind-the-scenes venue prep</li>
-                    <li>Participant testimonials</li>
+                    <li>Participant stories, shared with written consent</li>
                   </ul>
                   <p className="mt-3"><strong>Status:</strong> In Development</p>
                 </div>
@@ -176,13 +178,13 @@ export default function DigitalAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🌐</span>
+                  <span className="text-warm-cream text-3xl"><Globe2 className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Website Graphics</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Branded elements for integrating Three Days Off into your venue website—banners, badges, event page headers, call-to-action buttons.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Web Elements:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Hero banners & headers</li>
@@ -204,13 +206,13 @@ export default function DigitalAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📧</span>
+                  <span className="text-warm-cream text-3xl"><Mail className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Email Templates</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Newsletter and announcement email designs—session invitations, reminder sequences, follow-up messages, practice tips for mailing lists.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Email Types:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Session announcement</li>
@@ -232,13 +234,13 @@ export default function DigitalAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🎬</span>
+                  <span className="text-warm-cream text-3xl"><Clapperboard className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Video Graphics Pack</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Lower thirds, title cards, intro/outro sequences for video content—maintain contemplative aesthetic in Reels, YouTube, video announcements.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Video Elements:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Intro/outro templates</li>
@@ -260,13 +262,13 @@ export default function DigitalAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🎟️</span>
+                  <span className="text-warm-cream text-3xl"><Ticket className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Event Platform Graphics</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Headers and images for event platforms—Eventbrite banners, Meetup graphics, calendar listing images that maintain brand integrity.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Platform Assets:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Eventbrite headers (2160x1080px)</li>
@@ -300,8 +302,8 @@ export default function DigitalAssetsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="bg-sage-green/10 p-6 rounded-lg">
-                  <h4 className="font-semibold mb-3 text-center">Design Software</h4>
-                  <div className="text-sm text-deep-brown/70 space-y-2">
+                  <h3 className="font-semibold mb-3 text-center">Design Software</h3>
+                  <div className="text-sm text-deep-brown/80 space-y-2">
                     <p>• Figma (fully editable)</p>
                     <p>• Adobe Illustrator</p>
                     <p>• Adobe Photoshop</p>
@@ -311,7 +313,7 @@ export default function DigitalAssetsPage() {
 
                 <div className="bg-sage-green/10 p-6 rounded-lg">
                   <h4 className="font-semibold mb-3 text-center">Export Formats</h4>
-                  <div className="text-sm text-deep-brown/70 space-y-2">
+                  <div className="text-sm text-deep-brown/80 space-y-2">
                     <p>• PNG (transparent backgrounds)</p>
                     <p>• JPG (optimized for web)</p>
                     <p>• SVG (scalable vectors)</p>
@@ -321,7 +323,7 @@ export default function DigitalAssetsPage() {
 
                 <div className="bg-sage-green/10 p-6 rounded-lg">
                   <h4 className="font-semibold mb-3 text-center">Customization</h4>
-                  <div className="text-sm text-deep-brown/70 space-y-2">
+                  <div className="text-sm text-deep-brown/80 space-y-2">
                     <p>• Add venue name/logo</p>
                     <p>• Adjust colors (brand match)</p>
                     <p>• Edit text/copy</p>
@@ -353,29 +355,29 @@ export default function DigitalAssetsPage() {
               <div className="bg-warm-white p-8 rounded-lg">
                 <div className="space-y-6">
                   <div>
-                    <h4 className="font-semibold text-sage-green mb-2">Respect Attention as Sacred</h4>
-                    <p className="text-sm text-deep-brown/70">
+                    <h3 className="font-semibold text-sage-green mb-2">Respect Attention as Sacred</h3>
+                    <p className="text-sm text-deep-brown/80">
                       Post with intention rather than algorithm optimization. Quality over frequency. Invitations rather than demands for engagement.
                     </p>
                   </div>
 
                   <div>
                     <h4 className="font-semibold text-sage-green mb-2">Slower Pacing</h4>
-                    <p className="text-sm text-deep-brown/70">
-                      Resist urgency culture. Session announcements don't need "LAST CHANCE" language. Trust that people who need this practice will find it.
+                    <p className="text-sm text-deep-brown/80">
+                      Keep an easy pace. Let session announcements sound like an invitation. Trust that people who need this practice will find it.
                     </p>
                   </div>
 
                   <div>
                     <h4 className="font-semibold text-sage-green mb-2">Inclusive Language</h4>
-                    <p className="text-sm text-deep-brown/70">
+                    <p className="text-sm text-deep-brown/80">
                       Describe practice without spiritual assumptions. "Preparation practice" serves more people than "meditation retreat." Meet audiences where they are.
                     </p>
                   </div>
 
                   <div>
                     <h4 className="font-semibold text-sage-green mb-2">Authentic Voice</h4>
-                    <p className="text-sm text-deep-brown/70">
+                    <p className="text-sm text-deep-brown/80">
                       Adapt copy to your venue's voice while honoring Three Days Off principles. Your authentic expression matters more than perfect brand consistency.
                     </p>
                   </div>
@@ -386,7 +388,8 @@ export default function DigitalAssetsPage() {
         </section>
 
         {/* Help Build Section */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto text-center">
               <motion.div
@@ -448,21 +451,21 @@ export default function DigitalAssetsPage() {
               <h3 className="text-heading text-center mb-8">Other Venue Resources</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Link href="/venues/space-assets" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">📐</div>
+                  <div className="text-3xl mb-3 text-center"><Ruler className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Space Assets</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Posters, signage, environmental graphics for venues</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Posters, signage, environmental graphics for venues</p>
                 </Link>
 
                 <Link href="/venues/programming" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">📋</div>
+                  <div className="text-3xl mb-3 text-center"><ClipboardList className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Programming Kit</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Session guides, facilitator resources, event templates</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Session guides, facilitator resources, event templates</p>
                 </Link>
 
                 <Link href="/venues/community" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">🤝</div>
+                  <div className="text-3xl mb-3 text-center"><Handshake className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Community Resources</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Engagement guides, moderation tools, reflection prompts</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Engagement guides, moderation tools, reflection prompts</p>
                 </Link>
               </div>
 

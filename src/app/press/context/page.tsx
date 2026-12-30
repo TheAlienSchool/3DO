@@ -1,10 +1,12 @@
 'use client'
 
+import { Globe, Palette } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function PressContextPage() {
   return (
@@ -13,7 +15,7 @@ export default function PressContextPage() {
 
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -22,12 +24,11 @@ export default function PressContextPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  CONTEXT & LINEAGE<br />
+                  Context and lineage{' '}<br />
                   <span className="text-3xl md:text-4xl font-light">What Three Days Off Honors</span>
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
-                  This practice doesn't invent stillness — it creates accessible structure for what
-                  human beings have always known. Legacy, lineage, and lenticular vision.
+                  This practice creates accessible structure for what human beings have always known. Legacy, lineage, and lenticular vision.
                 </p>
                 <Link
                   href="/press"
@@ -69,13 +70,12 @@ export default function PressContextPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Pause as Sacred Technology</h3>
                   <p className="text-deep-brown/80 leading-relaxed mb-4">
                     For millennia, human beings have understood that pause creates capacity.
-                    Not as escape from life, but as preparation for it. Contemplative traditions
+                    Pause is preparation for life. Contemplative traditions
                     across cultures developed sophisticated technologies of stillness—practices that
                     regulate the nervous system, integrate awareness, and build resilience.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
-                    Three Days Off honors this legacy. We don't claim to have discovered anything new.
-                    We create accessible structure for ancient wisdom—a 72-hour container that
+                    Three Days Off honors this legacy. What we offer is ancient. We create accessible structure for ancient wisdom—a 72-hour container that
                     makes contemplative practice available within the constraints and rhythms of modern life.
                   </p>
                 </motion.div>
@@ -89,14 +89,12 @@ export default function PressContextPage() {
                 >
                   <h3 className="text-heading mb-4 text-sage-green">Integration Before Measurement</h3>
                   <p className="text-deep-brown/80 leading-relaxed mb-4">
-                    Mind, Body, and Spirit working together isn't a new idea. It's what contemplative
+                    Mind, Body, and Spirit working together is an old idea. It is what contemplative
                     masters have taught for thousands of years — that human beings function best when
                     awareness integrates all aspects of self.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
-                    Contemporary neuroscience now measures what ancient practices always understood—that breathing patterns affect emotional regulation, that physical stillness creates
-                    mental clarity, that spiritual practice has physiological effects. The research validates
-                    the legacy. It doesn't replace it.
+                    Researchers now study some of what ancient practices have long explored—slow breath, stillness, prayer—and find effects in the body. The research stands beside the legacy, and the legacy came first.
                   </p>
                 </motion.div>
 
@@ -115,8 +113,7 @@ export default function PressContextPage() {
                     that transcends individual experience.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed mt-4">
-                    Three Days Off explores this ancient understanding through contemporary coordination—thousands practicing simultaneously across time zones, creating what research suggests
-                    might be measurable coherence. The technology is old. The scale is new.
+                    Three Days Off explores this ancient understanding through contemporary coordination—people practicing simultaneously across time zones, and learning what a shared pause can become. The technology is old. The scale is new.
                   </p>
                 </motion.div>
               </div>
@@ -125,7 +122,8 @@ export default function PressContextPage() {
         </section>
 
         {/* Lineage Section */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -150,14 +148,13 @@ export default function PressContextPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">☸️</div>
                 <h3 className="text-heading mb-3">Buddhist Mindfulness</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
-                  2,500 years of pause practice—Vipassana (insight meditation), shamatha
+                  About 2,500 years of pause practice—Vipassana (insight meditation), shamatha
                   (calm abiding), and mindfulness of breathing as core technologies for awareness
                   development and suffering reduction.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Intentional stillness, breath awareness, observation
                   without judgment, collective retreat practice
                 </p>
@@ -171,14 +168,13 @@ export default function PressContextPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">✝️</div>
                 <h3 className="text-heading mb-3">Contemplative Christianity</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
                   Desert Fathers and Mothers, Centering Prayer, Christian meditation, Sabbath
-                  observance—2,000+ years of sacred rest as spiritual practice and divine
+                  observance—centuries of sacred rest as spiritual practice and divine
                   communion through stillness.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Sabbath rhythm, contemplative prayer, silence as sacred,
                   communal rest practices
                 </p>
@@ -192,14 +188,14 @@ export default function PressContextPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">🌍</div>
+                <div className="text-4xl mb-4"><Globe className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-3">Indigenous Ceremony</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
                   Millennia of ceremonial practice across cultures—vision quests, sweat lodges,
                   communal fasts, seasonal rituals. Time outside ordinary schedule for connection,
                   renewal, and collective healing.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Ceremonial timing, communal practice, connection to larger
                   cycles, preparation through withdrawal
                 </p>
@@ -213,13 +209,12 @@ export default function PressContextPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">☪️</div>
                 <h3 className="text-heading mb-3">Sufi Practice</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
-                  1,400+ years of remembrance (dhikr), whirling meditation, and retreat (khalwa)—stillness as divine remembrance, movement as prayer, withdrawal for intensification
+                  More than a thousand years of remembrance (dhikr), whirling meditation, and retreat (khalwa)—stillness as divine remembrance, movement as prayer, withdrawal for intensification
                   of presence.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Remembrance practices, retreat traditions, breath as divine
                   connection, ecstatic stillness
                 </p>
@@ -233,14 +228,13 @@ export default function PressContextPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">🕉️</div>
                 <h3 className="text-heading mb-3">Yogic Tradition</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
-                  5,000+ years of practice—Pratyahara (sense withdrawal), pranayama (breath
+                  An ancient practice—Pratyahara (sense withdrawal), pranayama (breath
                   control), dhyana (meditation)—systematic technologies for integrating body,
                   breath, and awareness.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Eight-limbed path, breath as bridge, withdrawal as
                   preparation, integration of physical and spiritual
                 </p>
@@ -254,14 +248,14 @@ export default function PressContextPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">🎨</div>
+                <div className="text-4xl mb-4"><Palette className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-3">Contemporary Sabbatical</h3>
                 <p className="text-warm-cream/80 text-sm leading-relaxed mb-3">
                   Stefan Sagmeister's 7:1 sabbatical model—documented evidence that extended
-                  breaks produce breakthrough work. Modern validation of ancient wisdom adapted to
+                  breaks produce breakthrough work. A modern echo of ancient wisdom, adapted to
                   creative professional life.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Sabbatical research, creative renewal through rest,
                   documented benefits of structured pause
                 </p>
@@ -277,7 +271,7 @@ export default function PressContextPage() {
             >
               <h3 className="text-heading mb-4">Respectful Adaptation</h3>
               <p className="text-warm-cream/90 leading-relaxed">
-                Three Days Off doesn't claim ownership of these lineages. We honor without appropriating—creating accessible structure inspired by cross-cultural wisdom while respecting the depth,
+                These lineages belong to the people who carry them. We honor them by creating accessible structure inspired by cross-cultural wisdom while respecting the depth,
                 complexity, and sacred contexts from which these practices emerge. We invite people to explore
                 these traditions directly through their own teachers and communities.
               </p>
@@ -319,8 +313,7 @@ export default function PressContextPage() {
                     rather than prescribing universal solutions.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
-                    The lenticular lens sees: Rest is not superior to action. Stillness is not better
-                    than movement. Your practice belongs to you—honoring your nervous system's
+                    The lenticular lens sees: Rest and action are equals. Stillness and movement are equals. Your practice belongs to you—honoring your nervous system's
                     actual requirements rather than cultural narratives about what "wellness" should look like.
                   </p>
                 </motion.div>
@@ -336,13 +329,10 @@ export default function PressContextPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Ancient Wisdom AND Contemporary Research</h3>
                   <p className="text-deep-brown/80 leading-relaxed mb-4">
                     Contemplative traditions understood integration millennia before neuroscience could
-                    measure HRV coherence. The research doesn't replace the lineage—it validates what
-                    masters always knew.
+                    measure HRV coherence. The research keeps company with the lineage, and studies a small part of it.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
-                    Three Days Off holds both—we cite JAMA studies AND honor Buddhist mindfulness.
-                    We reference HeartMath data AND respect Sufi dhikr. Science and spirit aren't
-                    opposites; they're complementary lenses on the same human capacity for transformation.
+                    Three Days Off holds both—we cite trials of meditation AND honor Buddhist mindfulness. We read studies of slow breathing AND respect Sufi dhikr. Science and spirit are complementary lenses on the same human capacity for transformation.
                   </p>
                 </motion.div>
 
@@ -357,8 +347,7 @@ export default function PressContextPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Individual Practice AND Collective Coherence</h3>
                   <p className="text-deep-brown/80 leading-relaxed mb-4">
                     Your practice is deeply personal—what you discover in stillness belongs to you alone.
-                    AND your practice contributes to collective capacity—when thousands practice together,
-                    research suggests measurable coherence emerges.
+                    AND your practice contributes to collective capacity—when many of us practice together, we become company for one another.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
                     The Lantern (personal clarity) AND the Lighthouse (collective orientation) AND the Network
@@ -378,7 +367,7 @@ export default function PressContextPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Pragmatic Structure AND Sacred Practice</h3>
                   <p className="text-deep-brown/80 leading-relaxed mb-4">
                     Three Days Off provides practical framework—PAUSE • BREATHE • OBSERVE, 72-hour
-                    container, research validation, workplace applicability. AND it honors sacred dimensions—lineage wisdom, spiritual integration, collective ritual, mystery.
+                    container, open sources, workplace applicability. AND it honors sacred dimensions—lineage wisdom, spiritual integration, collective ritual, mystery.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
                     You can engage with the practice as nervous system regulation OR as spiritual ceremony
@@ -415,7 +404,7 @@ export default function PressContextPage() {
                   <li>• Religious/Spiritual Coverage :: Cross-cultural contemplative traditions, interfaith wisdom</li>
                   <li>• Cultural Anthropology :: Ancient practices adapted to modern life, cultural preservation</li>
                   <li>• Philosophy Sections :: Integration philosophy, paradox-holding, lenticular thinking</li>
-                  <li>• Consciousness Studies :: Scientific validation of ancient wisdom, integration research</li>
+                  <li>• Consciousness Studies :: What studies of contemplative practice can and cannot tell us</li>
                   <li>• Social Innovation :: How traditional practices address contemporary crises</li>
                 </ul>
               </div>
@@ -435,7 +424,7 @@ export default function PressContextPage() {
                 </Link>
               </div>
 
-              <p className="mt-8 text-deep-brown/60 text-sm">
+              <p className="mt-8 text-deep-brown/80 text-sm">
                 Questions about lineage, philosophy, or spiritual context? Contact{' '}
                 <a href="mailto:Press@ThreeDaysOff.com" className="text-sage-green hover:underline">
                   Press@ThreeDaysOff.com

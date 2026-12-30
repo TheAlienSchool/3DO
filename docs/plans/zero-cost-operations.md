@@ -1,5 +1,8 @@
 # Zero-Cost Operations Guide for Three Days Off
 
+> **Planning notes, not the current setup.** The site is hosted on Bluehost (see `docs/BLUEHOST_GUIDE.md`), not Netlify.
+> Nothing here is running yet.
+
 ## Overview
 
 Operating Three Days Off at zero cost using free tiers from:
@@ -41,7 +44,7 @@ For production:
 
 #### C. Database Schema for Email Subscribers
 
-Already created in `SUPABASE_DATABASE_SETUP.md`:
+Already created in `PLEDGE_DATABASE.md`:
 - `pledges` table includes `email` field
 - `newsletter_opt_in` boolean flag
 - Email confirmation workflow via `pledge_confirmations` table
@@ -155,11 +158,12 @@ create policy "Anyone can submit venue application"
   for insert
   with check (true);
 
--- Policy: Public can read approved venues only
-create policy "Public can read approved venues"
-  on public.venue_applications
-  for select
-  using (status = 'approved');
+-- Visitors get no direct access to the table: it holds contact names, emails and phone numbers.
+-- They read approved venues through the view below, which leaves those out.
+revoke all on public.venue_applications from anon, authenticated;
+grant insert (venue_name, venue_type, capacity, street_address, city, state_province, country, postal_code,
+  contact_name, contact_email, contact_phone, website, practice_offerings, accessibility_features, notes)
+  on public.venue_applications to anon, authenticated;
 
 -- Indexes
 create index venue_applications_status_idx on public.venue_applications(status);

@@ -1,10 +1,12 @@
 'use client'
 
+import { Accessibility, Bird, ClipboardList, Drama, Globe, Globe2, Handshake, PenLine, RefreshCw, Ruler } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function CommunityResourcesPage() {
   return (
@@ -13,7 +15,7 @@ export default function CommunityResourcesPage() {
 
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -22,7 +24,7 @@ export default function CommunityResourcesPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  COMMUNITY RESOURCES<br />
+                  Community resources{' '}<br />
                   Engagement & Shared Practice
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
@@ -46,7 +48,7 @@ export default function CommunityResourcesPage() {
               >
                 <h2 className="text-display mb-6 three-dots">Community as Container</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed">
-                  Individual practice deepens in community context. Not because groups make practice "better," but because shared preparation creates conditions where vulnerability becomes possible, where collective timing amplifies individual commitment.
+                  Individual practice deepens in community context. Shared preparation creates conditions where vulnerability becomes possible, where collective timing amplifies individual commitment.
                 </p>
               </motion.div>
 
@@ -62,8 +64,8 @@ export default function CommunityResourcesPage() {
                   <p className="text-deep-brown/80 mb-4">
                     Community resources help venues create containers that honor both togetherness and solitude—spaces where people practice alongside each other without performing for each other.
                   </p>
-                  <ul className="space-y-2 text-sm text-deep-brown/70">
-                    <li>• Boundaries as love, not limitation</li>
+                  <ul className="space-y-2 text-sm text-deep-brown/80">
+                    <li>• Boundaries as love</li>
                     <li>• Silence as communication</li>
                     <li>• Diversity as strength</li>
                     <li>• Safety through clear structure</li>
@@ -81,7 +83,7 @@ export default function CommunityResourcesPage() {
                   <p className="text-deep-brown/80 mb-4">
                     Three Days Off serves diverse nervous systems, backgrounds, and practice needs. Community resources help venues create accessibility without demanding disclosure, inclusion without forced participation.
                   </p>
-                  <div className="text-sm text-deep-brown/70">
+                  <div className="text-sm text-deep-brown/80">
                     <p className="font-medium mb-2">Considerations:</p>
                     <p>• Physical accessibility<br />
                     • Neurodivergent inclusion<br />
@@ -120,13 +122,13 @@ export default function CommunityResourcesPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🤝</span>
+                  <span className="text-warm-cream text-3xl"><Handshake className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Boundary Templates</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Clear, loving communication frameworks for establishing group agreements—what creates safety, what preserves autonomy, how to address boundary crossings with compassion.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Includes:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Session opening agreements</li>
@@ -148,13 +150,13 @@ export default function CommunityResourcesPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🎭</span>
+                  <span className="text-warm-cream text-3xl"><Drama className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Moderation & Safety Guides</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Practical guidance for holding safe containers—recognizing distress, supporting diverse nervous systems, intervening when needed, maintaining contemplative integrity.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Guidance for:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Trauma-informed facilitation</li>
@@ -176,13 +178,13 @@ export default function CommunityResourcesPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📝</span>
+                  <span className="text-warm-cream text-3xl"><PenLine className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Reflection & Integration Prompts</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Optional sharing prompts and integration activities—questions that invite reflection without demanding disclosure, journaling prompts, paired sharing structures.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Prompt Types:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Post-practice reflection questions</li>
@@ -204,13 +206,13 @@ export default function CommunityResourcesPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">♿</span>
+                  <span className="text-warm-cream text-3xl"><Accessibility className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Accessibility & Inclusion</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Comprehensive checklists for creating accessible practice spaces—physical access, sensory considerations, language inclusivity, economic accessibility.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-2">
+                <div className="text-xs text-deep-brown/80 space-y-2">
                   <p><strong>Checklists Cover:</strong></p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Physical space accessibility</li>
@@ -234,9 +236,9 @@ export default function CommunityResourcesPage() {
                 viewport={{ once: true }}
                 className="bg-warm-white p-6 rounded-lg"
               >
-                <div className="text-3xl mb-3 text-center">🔄</div>
+                <div className="text-3xl mb-3 text-center"><RefreshCw className="glyph" aria-hidden="true" /></div>
                 <h4 className="font-semibold text-center mb-3">Ongoing Group Formats</h4>
-                <p className="text-sm text-deep-brown/70">
+                <p className="text-sm text-deep-brown/80">
                   Templates for weekly/monthly practice groups, peer support structures, accountability partnerships, sustained community engagement.
                 </p>
               </motion.div>
@@ -249,9 +251,9 @@ export default function CommunityResourcesPage() {
                 viewport={{ once: true }}
                 className="bg-warm-white p-6 rounded-lg"
               >
-                <div className="text-3xl mb-3 text-center">🕊️</div>
+                <div className="text-3xl mb-3 text-center"><Bird className="glyph" aria-hidden="true" /></div>
                 <h4 className="font-semibold text-center mb-3">Conflict Resolution Frameworks</h4>
-                <p className="text-sm text-deep-brown/70">
+                <p className="text-sm text-deep-brown/80">
                   Contemplative approaches to addressing harm, repairing relationships, maintaining community integrity when challenges arise.
                 </p>
               </motion.div>
@@ -264,9 +266,9 @@ export default function CommunityResourcesPage() {
                 viewport={{ once: true }}
                 className="bg-warm-white p-6 rounded-lg"
               >
-                <div className="text-3xl mb-3 text-center">🌍</div>
+                <div className="text-3xl mb-3 text-center"><Globe className="glyph" aria-hidden="true" /></div>
                 <h4 className="font-semibold text-center mb-3">Cultural Responsiveness</h4>
-                <p className="text-sm text-deep-brown/70">
+                <p className="text-sm text-deep-brown/80">
                   Resources for honoring diverse cultural backgrounds, adapting practice for different communities, avoiding appropriation.
                 </p>
               </motion.div>
@@ -295,9 +297,9 @@ export default function CommunityResourcesPage() {
                 <div className="space-y-6">
                   {/* Consent & Autonomy */}
                   <div className="border-l-4 border-sage-green pl-6">
-                    <h4 className="font-semibold text-sage-green mb-2">Consent & Autonomy</h4>
+                    <h3 className="font-semibold text-sage-green mb-2">Consent & Autonomy</h3>
                     <p className="text-sm text-deep-brown/80">
-                      Everyone decides their own level of engagement. Sharing is invited, never required. Physical contact only with explicit consent. Participation is always opt-in.
+                      Everyone decides their own level of engagement. Sharing is by invitation. Physical contact happens only with explicit consent. Participation is always opt-in.
                     </p>
                   </div>
 
@@ -321,7 +323,7 @@ export default function CommunityResourcesPage() {
                   <div className="border-l-4 border-sage-green pl-6">
                     <h4 className="font-semibold text-sage-green mb-2">Silence Communicates</h4>
                     <p className="text-sm text-deep-brown/80">
-                      Not all processing happens through words. Silence is valued as communication. Sitting together without speaking creates its own connection.
+                      Some processing happens beyond words. Silence is valued as communication. Sitting together without speaking creates its own connection.
                     </p>
                   </div>
 
@@ -329,7 +331,7 @@ export default function CommunityResourcesPage() {
                   <div className="border-l-4 border-sage-green pl-6">
                     <h4 className="font-semibold text-sage-green mb-2">Process Over Performance</h4>
                     <p className="text-sm text-deep-brown/80">
-                      No "correct" way to practice. Struggle is valid. Ease is valid. Restlessness, peace, boredom, insight—all welcome. This isn't performance, it's practice.
+                      There are many ways to practice. Struggle is valid. Ease is valid. Restlessness, peace, boredom, insight—all welcome. This is practice.
                     </p>
                   </div>
 
@@ -337,7 +339,7 @@ export default function CommunityResourcesPage() {
                   <div className="border-l-4 border-sage-green pl-6">
                     <h4 className="font-semibold text-sage-green mb-2">Repair is Always Possible</h4>
                     <p className="text-sm text-deep-brown/80">
-                      When harm occurs, repair processes exist. Mistakes don't end belonging. Communities stay healthy through addressing hurt, not avoiding it.
+                      When harm occurs, repair processes exist. Belonging outlasts mistakes. Communities stay healthy by addressing hurt.
                     </p>
                   </div>
                 </div>
@@ -347,7 +349,8 @@ export default function CommunityResourcesPage() {
         </section>
 
         {/* Help Build Section */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto text-center">
               <motion.div
@@ -409,21 +412,21 @@ export default function CommunityResourcesPage() {
               <h3 className="text-heading text-center mb-8">Other Venue Resources</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Link href="/venues/space-assets" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">📐</div>
+                  <div className="text-3xl mb-3 text-center"><Ruler className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Space Assets</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Posters, signage, environmental graphics for venues</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Posters, signage, environmental graphics for venues</p>
                 </Link>
 
                 <Link href="/venues/programming" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">📋</div>
+                  <div className="text-3xl mb-3 text-center"><ClipboardList className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Programming Kit</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Session guides, facilitator resources, event templates</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Session guides, facilitator resources, event templates</p>
                 </Link>
 
                 <Link href="/venues/digital-assets" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">🌐</div>
+                  <div className="text-3xl mb-3 text-center"><Globe2 className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Digital Assets</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Website graphics, social media, email templates</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Website graphics, social media, email templates</p>
                 </Link>
               </div>
 

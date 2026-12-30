@@ -1,20 +1,24 @@
 'use client'
 
+import { AlarmClock, BookOpen, Briefcase, Clapperboard, Coins, Flower2, Globe, Globe2, Headphones, HelpCircle, MessageCircle, Mic, Microscope, Music, Users, Video } from 'lucide-react'
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Sources from '@/components/Sources'
 import Footer from '@/components/Footer'
+import { EVENT } from '@/lib/event'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function ContentLibraryPage() {
   const [activeCategory, setActiveCategory] = useState('all')
 
   const categories = [
-    { id: 'all', label: 'All Resources', icon: '📚' },
-    { id: 'research', label: 'Research', icon: '🔬' },
-    { id: 'practice', label: 'Practice Guides', icon: '🧘' },
-    { id: 'video', label: 'Video Content', icon: '🎥' },
-    { id: 'audio', label: 'Audio Resources', icon: '🎧' },
+    { id: 'all', label: 'All Resources' },
+    { id: 'research', label: 'Research' },
+    { id: 'practice', label: 'Practice Guides' },
+    { id: 'video', label: 'Video Content' },
+    { id: 'audio', label: 'Audio Resources' },
   ]
 
   return (
@@ -23,7 +27,7 @@ export default function ContentLibraryPage() {
 
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -32,12 +36,12 @@ export default function ContentLibraryPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  THREE DAYS OFF<br />
-                  CONTENT LIBRARY
+                  Three Days Off{' '}<br />
+                  content library
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   Educational resources, practice guides, research summaries, and multimedia content
-                  to deepen your preparation practice — free, accessible, research-backed.
+                  to deepen your preparation practice — free, accessible, and open about its sources.
                 </p>
               </motion.div>
             </div>
@@ -58,7 +62,6 @@ export default function ContentLibraryPage() {
                       : 'bg-soft-gray text-deep-brown hover:bg-sage-green/20'
                   }`}
                 >
-                  <span className="mr-2">{category.icon}</span>
                   {category.label}
                 </button>
               ))}
@@ -78,154 +81,12 @@ export default function ContentLibraryPage() {
             >
               <h2 className="text-display mb-6 three-dots">Research Library</h2>
               <p className="text-xl text-deep-brown/80">
-                Summaries of key studies supporting preparation practice
+                Studies of meditation, breath, time off and shared rhythm. Three Days Off itself is new, and has yet to be studied.
               </p>
             </motion.div>
 
             <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Research Paper 1 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-                viewport={{ once: true }}
-                className="bg-sage-green/10 p-8 rounded-lg"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-sage-green rounded-full flex items-center justify-center">
-                    <span className="text-warm-cream font-bold">🔬</span>
-                  </div>
-                  <div>
-                    <h3 className="text-heading mb-2">Mindfulness & Anxiety Reduction</h3>
-                    <p className="text-xs text-deep-brown/60">JAMA Internal Medicine • 2023</p>
-                  </div>
-                </div>
-                <p className="text-deep-brown/80 mb-4 leading-relaxed">
-                  Meta-analysis of 47 trials demonstrates that structured mindfulness practices
-                  reduce anxiety symptoms by 46% compared to control groups. Effects remain stable
-                  at 6-month follow-up, suggesting sustainable neurological adaptation.
-                </p>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm">
-                    <strong className="text-sage-green">Key Finding:</strong>
-                    <p className="text-deep-brown/70">Daily 20-minute pause practices show clinical-level anxiety improvement</p>
-                  </div>
-                  <Link
-                    href="/volunteer"
-                    className="text-sage-green hover:underline text-sm font-medium"
-                  >
-                    Volunteer :: Help Add Full Paper Summary →
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Research Paper 2 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                viewport={{ once: true }}
-                className="bg-sage-green/10 p-8 rounded-lg"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-sage-green rounded-full flex items-center justify-center">
-                    <span className="text-warm-cream font-bold">💚</span>
-                  </div>
-                  <div>
-                    <h3 className="text-heading mb-2">Heart Rate Variability Coherence</h3>
-                    <p className="text-xs text-deep-brown/60">HeartMath Institute • 2022</p>
-                  </div>
-                </div>
-                <p className="text-deep-brown/80 mb-4 leading-relaxed">
-                  Intentional breathing techniques increase Heart Rate Variability coherence by 31%,
-                  indicating improved autonomic nervous system regulation, emotional resilience,
-                  and stress adaptability.
-                </p>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm">
-                    <strong className="text-sage-green">Key Finding:</strong>
-                    <p className="text-deep-brown/70">5 minutes of conscious breathing measurably shifts HRV patterns</p>
-                  </div>
-                  <Link
-                    href="/volunteer"
-                    className="text-sage-green hover:underline text-sm font-medium"
-                  >
-                    Volunteer :: Help Add Full Paper Summary →
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Research Paper 3 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                viewport={{ once: true }}
-                className="bg-sage-green/10 p-8 rounded-lg"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-sage-green rounded-full flex items-center justify-center">
-                    <span className="text-warm-cream font-bold">🌍</span>
-                  </div>
-                  <div>
-                    <h3 className="text-heading mb-2">Global Workplace Stress Impact</h3>
-                    <p className="text-xs text-deep-brown/60">World Health Organization • 2023</p>
-                  </div>
-                </div>
-                <p className="text-deep-brown/80 mb-4 leading-relaxed">
-                  264 million workers globally experience work-related stress, anxiety, and burnout.
-                  Economic impact exceeds $1 trillion annually. WHO recommends structured workplace
-                  wellness interventions including pause practices.
-                </p>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm">
-                    <strong className="text-sage-green">Key Finding:</strong>
-                    <p className="text-deep-brown/70">Workplace pause programs reduce burnout by 38% over 12 weeks</p>
-                  </div>
-                  <Link
-                    href="/volunteer"
-                    className="text-sage-green hover:underline text-sm font-medium"
-                  >
-                    Volunteer :: Help Add Full Paper Summary →
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Research Paper 4 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                viewport={{ once: true }}
-                className="bg-sage-green/10 p-8 rounded-lg"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-sage-green rounded-full flex items-center justify-center">
-                    <span className="text-warm-cream font-bold">🎨</span>
-                  </div>
-                  <div>
-                    <h3 className="text-heading mb-2">Sabbaticals & Creative Performance</h3>
-                    <p className="text-xs text-deep-brown/60">Design Research • Sagmeister Case Study</p>
-                  </div>
-                </div>
-                <p className="text-deep-brown/80 mb-4 leading-relaxed">
-                  Stefan Sagmeister's 7-year sabbatical cycle demonstrates measurably higher
-                  creative output, innovative thinking, and sustained professional satisfaction.
-                  Extended breaks produce breakthrough work that defines subsequent years.
-                </p>
-                <div className="flex flex-col gap-2">
-                  <div className="text-sm">
-                    <strong className="text-sage-green">Key Finding:</strong>
-                    <p className="text-deep-brown/70">Regular extended rest prevents creative stagnation and burnout</p>
-                  </div>
-                  <Link
-                    href="/volunteer"
-                    className="text-sage-green hover:underline text-sm font-medium"
-                  >
-                    Volunteer :: Help Add Full Paper Summary →
-                  </Link>
-                </div>
-              </motion.div>
+              <Sources />
             </div>
           </div>
         </section>
@@ -256,17 +117,17 @@ export default function ContentLibraryPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-contemplative-gold rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">📖</span>
+                  <span className="text-warm-cream font-bold text-xl"><BookOpen className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">First-Time Practitioner</h3>
                 <p className="text-deep-brown/80 mb-6 text-sm leading-relaxed">
-                  Never practiced stillness before? Start here. Simple 5-minute practices
+                  New to stillness? Start here. Simple 5-minute practices
                   that build capacity gradually without overwhelm.
                 </p>
-                <ul className="space-y-2 text-sm text-deep-brown/70 mb-6">
-                  <li>✓ Day 1: Breathing basics</li>
-                  <li>✓ Day 2: Body awareness</li>
-                  <li>✓ Day 3: Observation practice</li>
+                <ul className="space-y-2 text-sm text-deep-brown/80 mb-6">
+                  <li>Day 1: Breathing basics</li>
+                  <li>Day 2: Body awareness</li>
+                  <li>Day 3: Observation practice</li>
                 </ul>
                 <Link
                   href="/blog/first-time-practitioner"
@@ -285,17 +146,17 @@ export default function ContentLibraryPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-breath-blue rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">💼</span>
+                  <span className="text-warm-cream font-bold text-xl"><Briefcase className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Working Professional</h3>
                 <p className="text-deep-brown/80 mb-6 text-sm leading-relaxed">
-                  Can't take three full days off? Micro-practices for professionals
+                  Working through the week? Micro-practices for professionals
                   with demanding schedules. Make the most of lunch breaks and mornings.
                 </p>
-                <ul className="space-y-2 text-sm text-deep-brown/70 mb-6">
-                  <li>✓ Before-work ritual (15 min)</li>
-                  <li>✓ Lunch pause practice (30 min)</li>
-                  <li>✓ Evening integration (20 min)</li>
+                <ul className="space-y-2 text-sm text-deep-brown/80 mb-6">
+                  <li>Before-work ritual (15 min)</li>
+                  <li>Lunch pause practice (30 min)</li>
+                  <li>Evening integration (20 min)</li>
                 </ul>
                 <Link
                   href="/volunteer"
@@ -314,17 +175,17 @@ export default function ContentLibraryPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-success-harmony rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">👨‍👩‍👧</span>
+                  <span className="text-warm-cream font-bold text-xl"><Users className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Parents & Caregivers</h3>
                 <p className="text-deep-brown/80 mb-6 text-sm leading-relaxed">
-                  Caregiving doesn't stop. Practice while caring — turning daily activities
+                  Caregiving continues, and so can practice. Practice while caring — turning daily activities
                   into mindful moments. Stillness alongside responsibility.
                 </p>
-                <ul className="space-y-2 text-sm text-deep-brown/70 mb-6">
-                  <li>✓ Breathing while feeding</li>
-                  <li>✓ Walking meditation with kids</li>
-                  <li>✓ Bedtime as practice</li>
+                <ul className="space-y-2 text-sm text-deep-brown/80 mb-6">
+                  <li>Breathing while feeding</li>
+                  <li>Walking meditation with kids</li>
+                  <li>Bedtime as practice</li>
                 </ul>
                 <Link
                   href="/volunteer"
@@ -378,9 +239,9 @@ export default function ContentLibraryPage() {
               >
                 <div className="aspect-video bg-deep-brown/20 rounded-lg mb-6 flex items-center justify-center">
                   <div className="text-center">
-                    <span className="text-6xl mb-4 block">🎥</span>
-                    <p className="text-deep-brown/60">The Conscious Pause: Beyond Burnout</p>
-                    <p className="text-sm text-deep-brown/50 mt-2">Available on /preparing page</p>
+                    <span className="text-6xl mb-4 block"><Video className="glyph" aria-hidden="true" /></span>
+                    <p className="text-deep-brown/80">The Conscious Pause: Beyond Burnout</p>
+                    <p className="text-sm text-deep-brown/80 mt-2">Available on /preparing page</p>
                   </div>
                 </div>
                 <h3 className="text-heading mb-3">Introduction to Three Days Off</h3>
@@ -399,9 +260,9 @@ export default function ContentLibraryPage() {
               {/* Upcoming Videos */}
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-soft-gray/50 p-6 rounded-lg">
-                  <div className="text-4xl mb-3">🎬</div>
+                  <div className="text-4xl mb-3"><Clapperboard className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold mb-2">PAUSE • BREATHE • OBSERVE Demonstration</h4>
-                  <p className="text-sm text-deep-brown/70 mb-4">
+                  <p className="text-sm text-deep-brown/80 mb-4">
                     Step-by-step visual guide through the core practice framework
                   </p>
                   <Link href="/volunteer" className="text-sage-green hover:underline text-sm font-medium">
@@ -410,9 +271,9 @@ export default function ContentLibraryPage() {
                 </div>
 
                 <div className="bg-soft-gray/50 p-6 rounded-lg">
-                  <div className="text-4xl mb-3">🗣️</div>
+                  <div className="text-4xl mb-3"><Mic className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold mb-2">Venue Spotlight Series</h4>
-                  <p className="text-sm text-deep-brown/70 mb-4">
+                  <p className="text-sm text-deep-brown/80 mb-4">
                     Interviews with practice space hosts and community coordinators
                   </p>
                   <Link href="/volunteer" className="text-sage-green hover:underline text-sm font-medium">
@@ -421,10 +282,10 @@ export default function ContentLibraryPage() {
                 </div>
 
                 <div className="bg-soft-gray/50 p-6 rounded-lg">
-                  <div className="text-4xl mb-3">🌐</div>
+                  <div className="text-4xl mb-3"><Globe2 className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold mb-2">Global Practice Highlights</h4>
-                  <p className="text-sm text-deep-brown/70 mb-4">
-                    Footage from September 5-7 practice across different time zones
+                  <p className="text-sm text-deep-brown/80 mb-4">
+                    Footage from the global practice across different time zones
                   </p>
                   <Link href="/volunteer" className="text-sage-green hover:underline text-sm font-medium">
                     Volunteer :: Help Document Practice →
@@ -432,9 +293,9 @@ export default function ContentLibraryPage() {
                 </div>
 
                 <div className="bg-soft-gray/50 p-6 rounded-lg">
-                  <div className="text-4xl mb-3">🔬</div>
+                  <div className="text-4xl mb-3"><Microscope className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold mb-2">Research Explained Series</h4>
-                  <p className="text-sm text-deep-brown/70 mb-4">
+                  <p className="text-sm text-deep-brown/80 mb-4">
                     Making the science accessible — anxiety, HRV, workplace wellness
                   </p>
                   <Link href="/volunteer" className="text-sage-green hover:underline text-sm font-medium">
@@ -447,7 +308,8 @@ export default function ContentLibraryPage() {
         </section>
 
         {/* Audio Resources */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -471,7 +333,7 @@ export default function ContentLibraryPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">🎧</div>
+                <div className="text-4xl mb-4"><Headphones className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-3">Guided Breathing Practices</h3>
                 <p className="text-warm-cream/80 mb-4 text-sm">
                   5, 10, and 20-minute guided breathing sessions for different experience levels.
@@ -493,7 +355,7 @@ export default function ContentLibraryPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">🎵</div>
+                <div className="text-4xl mb-4"><Music className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-3">Contemplative Soundscapes</h3>
                 <p className="text-warm-cream/80 mb-4 text-sm">
                   Nature sounds, binaural beats, and ambient music designed for practice support.
@@ -515,7 +377,7 @@ export default function ContentLibraryPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">🧘</div>
+                <div className="text-4xl mb-4"><Flower2 className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-3">Body Scan Meditations</h3>
                 <p className="text-warm-cream/80 mb-4 text-sm">
                   Progressive relaxation and somatic awareness practices. 15 and 30-minute sessions
@@ -537,7 +399,7 @@ export default function ContentLibraryPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg"
               >
-                <div className="text-4xl mb-4">💬</div>
+                <div className="text-4xl mb-4"><MessageCircle className="glyph" aria-hidden="true" /></div>
                 <h3 className="text-heading mb-3">Founder Reflections</h3>
                 <p className="text-warm-cream/80 mb-4 text-sm">
                   Kamau shares insights on preparation practice, consciousness technology,
@@ -574,7 +436,7 @@ export default function ContentLibraryPage() {
               <details className="bg-warm-white p-6 rounded-lg group">
                 <summary className="font-semibold text-sage-green cursor-pointer list-none">
                   <span className="inline-flex items-center gap-3">
-                    <span className="text-2xl">❓</span>
+                    <span className="text-2xl"><HelpCircle className="glyph" aria-hidden="true" /></span>
                     <span>Do I need previous meditation experience?</span>
                   </span>
                 </summary>
@@ -588,8 +450,8 @@ export default function ContentLibraryPage() {
               <details className="bg-warm-white p-6 rounded-lg group">
                 <summary className="font-semibold text-sage-green cursor-pointer list-none">
                   <span className="inline-flex items-center gap-3">
-                    <span className="text-2xl">⏰</span>
-                    <span>What if I can't take three full days off?</span>
+                    <span className="text-2xl"><AlarmClock className="glyph" aria-hidden="true" /></span>
+                    <span>What if I have less than three full days?</span>
                   </span>
                 </summary>
                 <p className="mt-4 text-deep-brown/80 pl-11">
@@ -602,27 +464,24 @@ export default function ContentLibraryPage() {
               <details className="bg-warm-white p-6 rounded-lg group">
                 <summary className="font-semibold text-sage-green cursor-pointer list-none">
                   <span className="inline-flex items-center gap-3">
-                    <span className="text-2xl">🔬</span>
+                    <span className="text-2xl"><Microscope className="glyph" aria-hidden="true" /></span>
                     <span>Is this backed by actual research?</span>
                   </span>
                 </summary>
                 <p className="mt-4 text-deep-brown/80 pl-11">
-                  Yes. The practices draw from JAMA studies on anxiety reduction (46%), HeartMath
-                  research on HRV coherence (31% improvement), WHO workplace wellness data, and
-                  documented sabbatical models. All research is cited throughout the site.
+                  The practices it draws from are: meditation, slow breathing, time off and shared rhythm have all been studied, with benefits that are mostly small to moderate. Three Days Off itself is new, and has yet to be studied. Every source is listed in the Research section above.
                 </p>
               </details>
 
               <details className="bg-warm-white p-6 rounded-lg group">
                 <summary className="font-semibold text-sage-green cursor-pointer list-none">
                   <span className="inline-flex items-center gap-3">
-                    <span className="text-2xl">💰</span>
+                    <span className="text-2xl"><Coins className="glyph" aria-hidden="true" /></span>
                     <span>Does this cost anything?</span>
                   </span>
                 </summary>
                 <p className="mt-4 text-deep-brown/80 pl-11">
-                  No. Three Days Off is completely free. There are no upsells, premium tiers, or
-                  hidden costs. This is about service, not sales. All resources remain accessible
+                  No. Three Days Off is completely free. This is an act of service, with zero upsells, premium tiers or hidden costs. All resources remain accessible
                   to everyone.
                 </p>
               </details>
@@ -630,13 +489,12 @@ export default function ContentLibraryPage() {
               <details className="bg-warm-white p-6 rounded-lg group">
                 <summary className="font-semibold text-sage-green cursor-pointer list-none">
                   <span className="inline-flex items-center gap-3">
-                    <span className="text-2xl">🌍</span>
+                    <span className="text-2xl"><Globe className="glyph" aria-hidden="true" /></span>
                     <span>Can I practice anytime or only during the global window?</span>
                   </span>
                 </summary>
                 <p className="mt-4 text-deep-brown/80 pl-11">
-                  Both. The global practice happens September 5-7, 2026, but you can create your
-                  own Three Days Off anytime your life calls for pause. The container is always
+                  Both. The global practice happens {EVENT.when}, and we can create our own Three Days Off anytime life calls for pause. The container is always
                   available. Global timing simply amplifies collective effects.
                 </p>
               </details>

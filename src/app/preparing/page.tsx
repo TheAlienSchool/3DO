@@ -1,11 +1,13 @@
 'use client'
 
+import { Flame, Flower2, HandHeart, Heart, Sprout } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import ContemplativeVideoPlayer from '@/components/ContemplativeVideoPlayer'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function PreparingPage() {
   return (
@@ -14,7 +16,7 @@ export default function PreparingPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -23,12 +25,11 @@ export default function PreparingPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  PREPARING FOR YOUR<br />
-                  THREESOME WITH THE SELF
+                  Preparing for our{' '}<br />
+                  threesome with the self
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
-                  Three Days Off is for everyone. Whether you have abundant time or just stolen moments,
-                  whether you're new to preparation practice or experienced—design your own approach.
+                  Three Days Off is for everyone. Whether we have abundant time or stolen moments, whether we are new to preparation practice or experienced, we design our own approach.
                 </p>
               </motion.div>
             </div>
@@ -77,27 +78,27 @@ export default function PreparingPage() {
                 <p className="text-deep-brown/80 text-center mb-6">
                   Before the global practice window, develop your personal relationship
                   with intentional pause. This foundational practice prepares you to benefit
-                  from preparing alongside thousands of others.
+                  from preparing alongside others.
                 </p>
                 
                 <div className="grid md:grid-cols-3 gap-6 text-center">
                   <div>
                     <div className="w-12 h-12 bg-breath-blue rounded-full mx-auto mb-3 flex items-center justify-center">
-                      <span className="text-warm-cream font-bold">🧘</span>
+                      <span className="text-warm-cream font-bold"><Flower2 className="glyph" aria-hidden="true" /></span>
                     </div>
-                    <p className="text-sm text-deep-brown/70">Personal Practice</p>
+                    <p className="text-sm text-deep-brown/80">Personal Practice</p>
                   </div>
                   <div>
                     <div className="w-12 h-12 bg-success-harmony rounded-full mx-auto mb-3 flex items-center justify-center">
-                      <span className="text-warm-cream font-bold">💚</span>
+                      <span className="text-warm-cream font-bold"><Heart className="glyph" aria-hidden="true" /></span>
                     </div>
-                    <p className="text-sm text-deep-brown/70">Burnout Recovery</p>
+                    <p className="text-sm text-deep-brown/80">Burnout Recovery</p>
                   </div>
                   <div>
                     <div className="w-12 h-12 bg-contemplative-gold rounded-full mx-auto mb-3 flex items-center justify-center">
-                      <span className="text-warm-cream font-bold">🌱</span>
+                      <span className="text-warm-cream font-bold"><Sprout className="glyph" aria-hidden="true" /></span>
                     </div>
-                    <p className="text-sm text-deep-brown/70">Inner Preparation</p>
+                    <p className="text-sm text-deep-brown/80">Inner Preparation</p>
                   </div>
                 </div>
               </motion.div>
@@ -124,7 +125,7 @@ export default function PreparingPage() {
                   there's a way for you to build capacity with what you have.
                 </p>
                 <p className="text-lg leading-relaxed text-deep-brown/80">
-                  Three Days Off works with real life, not perfect conditions. You practice with what you have,
+                  Three Days Off works with real life, in real conditions. You practice with what you have,
                   where you are, with whatever time and space your circumstances allow.
                 </p>
               </motion.div>
@@ -142,7 +143,7 @@ export default function PreparingPage() {
                   <li>• <strong>Have 1 hour?</strong> Space for PAUSE • BREATHE • OBSERVE</li>
                   <li>• <strong>Have all weekend?</strong> Room for deep preparation</li>
                   <li>• <strong>Have external pressures?</strong> Micro-practices build capacity too</li>
-                  <li>• <strong>Never practiced preparation?</strong> Simply sitting quietly counts</li>
+                  <li>• <strong>New to preparation?</strong> Simply sitting quietly counts</li>
                   <li>• <strong>Experienced practitioner?</strong> Explore new applications</li>
                 </ul>
               </motion.div>
@@ -163,7 +164,7 @@ export default function PreparingPage() {
               <h2 className="text-display mb-6">Choose Your Approach</h2>
               <p className="text-xl text-deep-brown/80 max-w-3xl mx-auto">
                 There's no single "right" way to practice Three Days Off. Here are three approaches
-                that participants have found meaningful—choose what resonates or create your own.
+                that may feel meaningful—choose what resonates or create your own.
               </p>
             </motion.div>
 
@@ -177,7 +178,7 @@ export default function PreparingPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🕯️</span>
+                  <span className="text-warm-cream font-bold"><Flame className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Complete Immersion</h3>
                 <p className="text-deep-brown/80 mb-4">
@@ -198,15 +199,15 @@ export default function PreparingPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🌱</span>
+                  <span className="text-warm-cream font-bold"><Sprout className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Mindful Reduction</h3>
                 <p className="text-deep-brown/80 mb-4">
-                  Significantly reduce but don't eliminate external inputs. 
+                  Significantly reduce external inputs, and keep the essential ones. 
                   Essential communications only, longer pauses between activities.
                 </p>
                 <p className="text-sm text-sage-green font-medium">
-                  Perfect for: Parents, caregivers, those with work responsibilities that can't pause completely
+                  Perfect for: Parents, caregivers, those with work responsibilities that continue
                 </p>
               </motion.div>
 
@@ -219,7 +220,7 @@ export default function PreparingPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-12 h-12 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold">🤲</span>
+                  <span className="text-warm-cream font-bold"><HandHeart className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Intentional Moments</h3>
                 <p className="text-deep-brown/80 mb-4">
@@ -370,7 +371,7 @@ export default function PreparingPage() {
               >
                 <h3 className="text-heading mb-4 text-deep-brown">Physical Limitations</h3>
                 <p className="text-deep-brown/80 mb-4">
-                  Stillness isn't about sitting perfectly. Lying down counts. Moving slowly counts. 
+                  Stillness takes many shapes. Lying down counts. Moving slowly counts. 
                   Listening to your body's wisdom counts.
                 </p>
                 <p className="text-sm text-sage-green font-medium">
@@ -406,11 +407,11 @@ export default function PreparingPage() {
               >
                 <h3 className="text-heading mb-4 text-deep-brown">Financial Pressure</h3>
                 <p className="text-deep-brown/80 mb-4">
-                  Can't take time off work? Practice stillness on lunch breaks. 
+                  Working straight through? Practice stillness on lunch breaks. 
                   Conscious breathing on public transport. Mindful moments between tasks.
                 </p>
                 <p className="text-sm text-sage-green font-medium">
-                  Three Days Off costs nothing but intention.
+                  Three Days Off is free. Intention is all it asks.
                 </p>
               </motion.div>
 
@@ -424,7 +425,7 @@ export default function PreparingPage() {
               >
                 <h3 className="text-heading mb-4 text-deep-brown">Feeling Alone</h3>
                 <p className="text-deep-brown/80 mb-4">
-                  You're practicing with thousands globally. Every moment of stillness connects 
+                  We are practicing together. Every moment of stillness connects 
                   you to a web of consciousness choosing pause.
                 </p>
                 <p className="text-sm text-sage-green font-medium">
@@ -446,7 +447,7 @@ export default function PreparingPage() {
                   Pause as creative problem-solving technique.
                 </p>
                 <p className="text-sm text-sage-green font-medium">
-                  Science validates what mystics have always known.
+                  Science and mystics can sit at the same table.
                 </p>
               </motion.div>
             </div>
@@ -454,7 +455,8 @@ export default function PreparingPage() {
         </section>
 
         {/* Future Practice */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-3xl mx-auto text-center">
               <motion.div
@@ -464,11 +466,10 @@ export default function PreparingPage() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-display mb-8">
-                  Beyond September 5-7
+                  Beyond the global pause
                 </h2>
                 <p className="text-xl leading-relaxed mb-8 text-warm-cream/90">
-                  The global Three Days Off happens annually, but your personal practice can happen anytime. 
-                  Create your own three days when life calls for pause. The container is always available.
+                  The global Three Days Off is a shared moment, and personal practice can happen anytime. We can create our own three days when life calls for pause. The container is always available.
                 </p>
                 <div className="bg-warm-cream/10 p-8 rounded-lg mb-8">
                   <h3 className="text-heading mb-4">Your Practice Belongs to You</h3>

@@ -1,10 +1,13 @@
 'use client'
 
+import { Eye, Pause as PauseIcon , Circle } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Sources from '@/components/Sources'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function HowItWorksPage() {
   return (
@@ -13,7 +16,7 @@ export default function HowItWorksPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -22,11 +25,11 @@ export default function HowItWorksPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  HOW THREE DAYS OFF<br />
-                  ACTUALLY WORKS
+                  How Three Days Off{' '}<br />
+                  actually works
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
-                  The science, research, and real-world application behind preparation practice—why intentional time-awareness builds measurable capacity for what matters.
+                  The science, research, and real-world application behind preparation practice—how intentional time builds capacity for what matters.
                 </p>
               </motion.div>
             </div>
@@ -47,7 +50,7 @@ export default function HowItWorksPage() {
                 <h2 className="text-display mb-6 three-dots">The Research Foundation</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed">
                   Three Days Off builds on decades of neuroscience, workplace psychology, and health research.
-                  Here's what measurably happens when mind, body, and spirit spend intentional time together—validated by HeartMath Institute, JAMA Psychiatry, WHO studies, and workplace performance data.
+                  The studies below looked at meditation, slow breathing, time off and shared rhythm. Three Days Off itself is new, and has yet to be studied. We share what is known, and where it ends.
                 </p>
               </motion.div>
 
@@ -59,16 +62,13 @@ export default function HowItWorksPage() {
                   viewport={{ once: true }}
                   className="bg-warm-glow/20 p-8 rounded-lg border-l-4 border-ocean-teal"
                 >
-                  <h3 className="text-heading mb-4 ocean-teal">Neurological Reset</h3>
+                  <h3 className="text-heading mb-4 ocean-teal">Mind</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Heart-Brain Coherence:</strong> HeartMath Institute research shows that conscious 
-                    breathing and intentional pause create measurable coherence between heart and brain rhythms, 
-                    reducing anxiety by up to 46% and enhancing creative problem-solving.
+                    <strong>Anxiety:</strong> In a review of 47 randomised trials of meditation, the mindfulness programmes brought a small to moderate improvement in anxiety.
                   </p>
                   <p className="text-deep-brown/80">
                     <strong>Default Mode Network:</strong> When you step away from goal-directed thinking,
-                    your brain's default mode network activates—the same system responsible for insight,
-                    self-reflection, and integration of complex information.
+                    your brain's default mode network activates—a network linked with memory, self-reflection and imagining the future.
                   </p>
                 </motion.div>
 
@@ -79,15 +79,12 @@ export default function HowItWorksPage() {
                   viewport={{ once: true }}
                   className="bg-sage-green/10 p-8 rounded-lg"
                 >
-                  <h3 className="text-heading mb-4 text-sage-green">Physiological Restoration</h3>
+                  <h3 className="text-heading mb-4 text-sage-green">Body</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Stress Reduction:</strong> Global studies (JAMA Psychiatry, Lancet) show 29-55% 
-                    reduction in stress hormones from structured retreat practices. Your nervous system 
-                    literally learns new patterns of regulation.
+                    <strong>Breath:</strong> Slow breathing raises heart rate variability, a sign of the body’s calming system at work. A review of 223 studies supports this.
                   </p>
                   <p className="text-deep-brown/80">
-                    <strong>Immune Enhancement:</strong> WHO research confirms that intentional rest practices 
-                    boost immune function, improve sleep quality, and increase overall resilience to illness.
+                    <strong>Stress:</strong> In a review of 45 randomised trials, meditation lowered markers of stress, including cortisol and blood pressure.
                   </p>
                 </motion.div>
 
@@ -98,16 +95,12 @@ export default function HowItWorksPage() {
                   viewport={{ once: true }}
                   className="bg-warm-glow/20 p-8 rounded-lg border-l-4 border-ocean-teal"
                 >
-                  <h3 className="text-heading mb-4 ocean-teal">Creative Emergence</h3>
+                  <h3 className="text-heading mb-4 ocean-teal">Creativity</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Insight Generation:</strong> Neuroscience reveals that breakthrough insights
-                    require periods of "diffuse attention"—exactly what intentional stillness provides.
-                    Your brain literally needs space to make new connections.
+                    <strong>Fresh ideas:</strong> A review of 117 studies found that setting a problem aside helps us solve it later. The effect is modest, and it is real.
                   </p>
                   <p className="text-deep-brown/80">
-                    <strong>Innovation Capacity:</strong> Studies show creative professionals who take 
-                    regular sabbaticals (like Stefan Sagmeister's 7:1 model) produce more innovative 
-                    work than those who maintain constant output.
+                    <strong>Time off:</strong> Designer Stefan Sagmeister closes the studio for a year in every seven, and traces the work that follows back to that time.
                   </p>
                 </motion.div>
 
@@ -118,19 +111,25 @@ export default function HowItWorksPage() {
                   viewport={{ once: true }}
                   className="bg-sage-green/10 p-8 rounded-lg"
                 >
-                  <h3 className="text-heading mb-4 text-sage-green">Self-Awareness Development</h3>
+                  <h3 className="text-heading mb-4 text-sage-green">Company</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Emotional Intelligence:</strong> Frontiers in Psychology research shows self-directed
-                    pause practices increase emotional intelligence and decision-making clarity by creating
-                    space between stimulus and response.
+                    <strong>Together:</strong> In experiments, people who move in time with each other feel closer and cooperate more.
                   </p>
                   <p className="text-deep-brown/80">
-                    <strong>Intentional Action:</strong> When you practice choosing pause over reactivity,
-                    you strengthen neural pathways associated with intentional action rather than automatic response.
+                    <strong>Shared breath:</strong> In a small study of singers, heart rates rose and fell together as they breathed and sang in unison.
                   </p>
                 </motion.div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Sources */}
+        <section id="sources" className="scroll-mt-24">
+          <div className="container-contemplative breathing-space">
+            <h2 className="text-display mb-4">Our sources</h2>
+            <p className="text-xl text-deep-brown/80 mb-10">What was found, how far it reaches, and where to read it for ourselves.</p>
+            <Sources />
           </div>
         </section>
 
@@ -162,21 +161,20 @@ export default function HowItWorksPage() {
                 className="bg-warm-white p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">⏸</span>
+                  <span className="text-warm-cream font-bold text-xl"><PauseIcon className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">PAUSE</h3>
                 <p className="text-deep-brown/80 mb-6">
-                  Intentionally interrupt the automatic flow of external input. This doesn't mean stopping
-                  all activity—it means choosing what receives your attention.
+                  Intentionally interrupt the automatic flow of external input. It means choosing what receives our attention.
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-sage-green">What This Looks Like:</h4>
-                  <ul className="text-sm text-deep-brown/70 space-y-1">
+                  <ul className="text-sm text-deep-brown/80 space-y-1">
                     <li>• Turning off notifications</li>
                     <li>• Choosing silence over music</li>
                     <li>• Sitting still instead of staying busy</li>
                     <li>• Creating buffer space between activities</li>
-                    <li>• Practicing saying "not right now"</li>
+                    <li>• Practicing saying "later, with care"</li>
                   </ul>
                 </div>
               </motion.div>
@@ -190,7 +188,7 @@ export default function HowItWorksPage() {
                 className="bg-warm-white p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">◯</span>
+                  <Circle className="glyph" aria-hidden="true" />
                 </div>
                 <h3 className="text-heading mb-4">BREATHE</h3>
                 <p className="text-deep-brown/80 mb-6">
@@ -199,7 +197,7 @@ export default function HowItWorksPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-sage-green">What This Looks Like:</h4>
-                  <ul className="text-sm text-deep-brown/70 space-y-1">
+                  <ul className="text-sm text-deep-brown/80 space-y-1">
                     <li>• Notice your natural breath rhythm</li>
                     <li>• Extend exhales to activate calm</li>
                     <li>• Use breath as an anchor to present moment</li>
@@ -218,7 +216,7 @@ export default function HowItWorksPage() {
                 className="bg-warm-white p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream font-bold text-xl">👁</span>
+                  <span className="text-warm-cream font-bold text-xl"><Eye className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">OBSERVE</h3>
                 <p className="text-deep-brown/80 mb-6">
@@ -227,7 +225,7 @@ export default function HowItWorksPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-sage-green">What This Looks Like:</h4>
-                  <ul className="text-sm text-deep-brown/70 space-y-1">
+                  <ul className="text-sm text-deep-brown/80 space-y-1">
                     <li>• Watch thoughts like clouds passing</li>
                     <li>• Feel sensations without judgment</li>
                     <li>• Notice what wants to emerge</li>
@@ -241,7 +239,8 @@ export default function HowItWorksPage() {
         </section>
 
         {/* Cultural & Historical Context */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto">
               <motion.div
@@ -255,7 +254,7 @@ export default function HowItWorksPage() {
                 <p className="text-xl text-warm-cream/90 leading-relaxed">
                   Three Days Off draws from global preparation practices while grounding them in
                   contemporary research. Cultures worldwide have developed time-awareness practices—
-                  now neuroscience reveals why they work.
+                  and researchers are beginning to study some of them.
                 </p>
               </motion.div>
 
@@ -269,7 +268,7 @@ export default function HowItWorksPage() {
                   <h3 className="text-heading mb-4">Indigenous Traditions</h3>
                   <p className="text-warm-cream/80 mb-4">
                     <strong>Vision Quests:</strong> Native American traditions of solitary retreat for 
-                    clarity and spiritual guidance mirror the container we create in Three Days Off.
+                    clarity and spiritual guidance belong to the nations that hold them. We learn from the respect they give to solitude.
                   </p>
                   <p className="text-warm-cream/80 mb-4">
                     <strong>African Rest Rituals:</strong> Diasporic traditions of "sitting with Spirit" 
@@ -310,7 +309,7 @@ export default function HowItWorksPage() {
                 viewport={{ once: true }}
                 className="bg-warm-cream/10 p-8 rounded-lg mt-12"
               >
-                <h3 className="text-heading mb-4 text-center">Contemporary Validators</h3>
+                <h3 className="text-heading mb-4 text-center">Voices we learn from</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
                   <div>
                     <h4 className="font-semibold mb-2">Audre Lorde</h4>
@@ -351,8 +350,7 @@ export default function HowItWorksPage() {
             >
               <h2 className="text-display mb-6 three-dots">What Actually Happens Day by Day</h2>
               <p className="text-xl text-deep-brown/80 max-w-3xl mx-auto">
-                While everyone's experience unfolds uniquely, research reveals recognizable patterns
-                in how the nervous system, attention, and decision-making capacity shift during intentional preparation time.
+                While everyone's experience unfolds uniquely, here is one shape the three days can take. Yours may look completely different.
               </p>
             </motion.div>
 
@@ -454,7 +452,7 @@ export default function HowItWorksPage() {
               >
                 <h2 className="text-display mb-6">Why This Works for Everyone</h2>
                 <p className="text-xl text-deep-brown/80">
-                  Three Days Off builds on universal human biology and needs—research-validated patterns
+                  Three Days Off builds on universal human biology and needs—rhythm, rest and breath
                   that transcend cultural differences, beliefs, or circumstances.
                 </p>
               </motion.div>
@@ -470,7 +468,7 @@ export default function HowItWorksPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Universal Biology</h3>
                   <p className="text-deep-brown/80">
                     Every human nervous system responds to rhythm, rest, and conscious breathing.
-                    These aren't cultural preferences—they're biological necessities that modern
+                    These are biological necessities that modern
                     life often overlooks. Three Days Off simply provides space for natural
                     restoration processes to function.
                   </p>
@@ -486,8 +484,7 @@ export default function HowItWorksPage() {
                   <h3 className="text-heading mb-4 text-sage-green">Innate Wisdom</h3>
                   <p className="text-deep-brown/80">
                     Every person already possesses the capacity for insight, self-regulation,
-                    and wise decision-making. Three Days Off doesn't teach you anything new—it
-                    creates conditions where your existing wisdom can surface and be heard clearly.
+                    and wise decision-making. Three Days Off creates conditions where our existing wisdom can surface and be heard clearly.
                   </p>
                 </motion.div>
 
@@ -539,9 +536,9 @@ export default function HowItWorksPage() {
                   Beyond Individual Benefits
                 </h2>
                 <p className="text-xl leading-relaxed mb-8 text-deep-brown/80">
-                  When thousands prepare together, research suggests network effects emerge.
+                  As more of us prepare together, we hope to learn how much of this is shared.
                   Your individual practice contributes to a global demonstration that intentional
-                  time-awareness creates measurable capacity—for individuals and communities.
+                  time-awareness creates capacity, for each of us and for our communities.
                 </p>
                 <div className="bg-warm-white/80 p-8 rounded-lg mb-8">
                   <h3 className="text-heading mb-4">Community Effects</h3>

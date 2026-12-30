@@ -4,21 +4,23 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import Footer from '@/components/Footer'
 
 export default function BoundaryTemplatesGuidePost() {
   return (
     <div className="min-h-screen bg-gradient-preparation">
       <Navigation />
       
-      <main className="pt-20">
-        <article className="container-preparation breathing-space max-w-4xl mx-auto">
+      <main id="main-content" className="pt-20">
+        <article className="post">
           
           {/* Article Header */}
           <motion.header
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="mb-12 text-center"
+            data-window
+            className="post-hero"
           >
             <div className="mb-6">
               <Link href="/blog" className="text-sage-green hover:text-deep-brown transition-colors">
@@ -28,13 +30,15 @@ export default function BoundaryTemplatesGuidePost() {
             <h1 className="text-display mb-6">
               The Art of Loving Boundaries
             </h1>
-            <p className="text-xl text-deep-brown/70 mb-4">
+            <p className="text-xl text-deep-brown/80 mb-4">
               Templates for Compassionate Communication During Preparation Practice
             </p>
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               Three Days Off Community • August 2025 • Practice Guidance
             </div>
           </motion.header>
+
+          <div className="paper-sheet">
 
           {/* Article Content */}
           <motion.div
@@ -85,7 +89,7 @@ export default function BoundaryTemplatesGuidePost() {
 
               <p className="mb-2"><strong>Example:</strong></p>
               <p className="text-sm">
-                "I'm taking three days for intentional pause and reflection starting September 5th. During this time, I'll be minimally available by text but will respond to genuine emergencies or urgent family needs. I'm doing this to restore my energy and presence so I can be more patient and creative with our family time. I love you and appreciate your support of this practice."
+                "I'm taking three days for intentional pause and reflection starting [date]. During this time, I'll be minimally available by text but will respond to genuine emergencies or urgent family needs. I'm doing this to restore my energy and presence so I can be more patient and creative with our family time. I love you and appreciate your support of this practice."
               </p>
             </div>
 
@@ -99,7 +103,7 @@ export default function BoundaryTemplatesGuidePost() {
               
               <p className="mb-2"><strong>Example:</strong></p>
               <p className="text-sm">
-                "I'm planning a three-day preparation pause for Labor Day weekend and would love your thoughts on how to make this work for both of us. During this time, I'm hoping to reduce digital distractions and spend time in reflection while still being available for our Saturday morning coffee ritual and any plans you're excited about. How can we structure this so you feel supported and I can get the restoration I need?"
+                "I'm planning a three-day preparation pause for [dates] and would love your thoughts on how to make this work for both of us. During this time, I'm hoping to reduce digital distractions and spend time in reflection while still being available for our Saturday morning coffee ritual and any plans you're excited about. How can we structure this so you feel supported and I can get the restoration I need?"
               </p>
             </div>
 
@@ -113,7 +117,7 @@ export default function BoundaryTemplatesGuidePost() {
               
               <p className="mb-2"><strong>Example:</strong></p>
               <p className="text-sm">
-                "I'll be participating in a digital wellness practice during Labor Day weekend as part of my personal wellness routine. I'll have limited email access but will monitor for client emergencies or system issues. All regular work will be completed by Friday or delegated appropriately. Please reach me by text for anything that requires immediate attention."
+                "I'll be participating in a digital wellness practice from [start date] to [end date] as part of my personal wellness routine. I'll have limited email access but will monitor for client emergencies or system issues. All regular work will be completed by Friday or delegated appropriately. Please reach me by text for anything that requires immediate attention."
               </p>
             </div>
 
@@ -141,11 +145,6 @@ export default function BoundaryTemplatesGuidePost() {
             <p className="mb-6">
               When caring for children, elderly parents, or others who depend on you, boundaries become collaborative rather than individual. The goal is modified practice rather than abandoned practice.
             </p>
-
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "I told my kids we were having 'quiet weekend' where we'd do gentle activities but skip the usual scheduled chaos. They ended up loving the slower pace, and I got preparation time while still being present for them."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Community Participant</footer>
-            </blockquote>
 
             <h3 className="text-lg font-semibold mt-8 mb-4">For Financial or Job Insecurity</h3>
             <p className="mb-6">
@@ -192,7 +191,7 @@ export default function BoundaryTemplatesGuidePost() {
 
             <h3 className="text-lg font-semibold mt-8 mb-4">Emergency Protocol</h3>
             <p className="mb-6">
-              True emergencies require immediate availability, but many "urgent" requests are actually preferences dressed up as needs. Create clear criteria for what constitutes genuine emergency worthy of interrupting preparation practice.
+              True emergencies require immediate availability, and many "urgent" requests are actually preferences dressed up as needs. Create clear criteria for what constitutes genuine emergency worthy of interrupting preparation practice.
             </p>
 
             <div className="bg-warm-white p-6 rounded-lg my-8">
@@ -216,11 +215,6 @@ export default function BoundaryTemplatesGuidePost() {
               Thank people for respecting your boundaries and share how the practice served your ability to show up for relationships and responsibilities. This builds understanding and support for future preparation practices.
             </p>
 
-            <blockquote className="border-l-4 border-sage-green pl-6 italic text-lg my-8 text-deep-brown/80">
-              "After my three days off, I was so much more present for family dinner conversations. My partner noticed immediately and has been incredibly supportive of regular preparation time ever since."
-              <footer className="text-base text-deep-brown/60 mt-2">:: Community Participant</footer>
-            </blockquote>
-
             <h2 className="text-heading mt-12 mb-6">Building Long-Term Boundary Skills</h2>
 
             <p className="mb-6">
@@ -240,7 +234,7 @@ export default function BoundaryTemplatesGuidePost() {
 
             <hr className="my-12 border-sage-green/30" />
 
-            <div className="text-sm text-deep-brown/60">
+            <div className="text-sm text-deep-brown/80">
               <p>
                 <strong>About Boundary Templates:</strong> These templates serve as starting points for your own boundary communication. Adapt the language to match your relationships, circumstances, and personal communication style. The goal is clarity and kindness rather than perfect wording.
               </p>
@@ -286,26 +280,20 @@ export default function BoundaryTemplatesGuidePost() {
             <div className="grid md:grid-cols-2 gap-8">
               <Link href="/blog/creating-sanctuary-spaces" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">Creating Practice Spaces</h4>
-                <p className="text-deep-brown/70">Designing physical and emotional containers that support preparation practice.</p>
+                <p className="text-deep-brown/80">Designing physical and emotional containers that support preparation practice.</p>
               </Link>
               <Link href="/blog/first-time-practitioner" className="block p-6 bg-warm-white rounded-lg hover:shadow-lg transition-shadow">
                 <h4 className="font-semibold mb-2">Beginning Your Practice</h4>
-                <p className="text-deep-brown/70">Guidance for establishing preparation practice within existing life circumstances.</p>
+                <p className="text-deep-brown/80">Guidance for establishing preparation practice within existing life circumstances.</p>
               </Link>
             </div>
           </motion.div>
 
+        </div>
         </article>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-soft-gray py-12 mt-16">
-        <div className="container-preparation text-center">
-          <p className="text-deep-brown/70">
-            A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

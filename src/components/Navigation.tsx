@@ -1,110 +1,164 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { Map as MapIcon, SlidersHorizontal, X } from 'lucide-react'
+import ComfortPanel from '@/components/ComfortPanel'
+import Mark from '@/components/Mark'
+import WorldMap from '@/components/WorldMap'
+import { setWorld } from '@/world/store'
 
-const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+// The most visited places. The Map and the foot of every page hold all of them.
+const LINKS = [
+  { href: '/how-it-works', label: 'How It Works' },
+  { href: '/preparing', label: 'Preparing' },
+  { href: '/venues', label: 'Venues' },
+  { href: '/global-calendar', label: 'Calendar' },
+  { href: '/blog', label: 'Field Notes' },
+]
 
+export default function Navigation() {
+  const [night, setNight] = useState(true)
+  const [moved, setMoved] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [comfort, setComfortOpen] = useState(false)
+  const comfortBox = useRef<HTMLDivElement>(null)
+  const path = (usePathname() || '/').replace(/\/$/, '') || '/'
+  const button = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+
+  // Light words over the night, dark words over paper
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+    let queued = 0
+    const look = () => {
+      queued = 0
+      const windows = document.querySelectorAll('[data-window]')
+      let over = false
+      for (let i = 0; i < windows.length; i++) {
+        const box = windows[i].getBoundingClientRect()
+        if (box.top <= 40 && box.bottom >= 40) over = true
+      }
+      setNight(over)
+      setMoved(window.scrollY > 24)
     }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const queue = () => {
+      if (!queued) queued = requestAnimationFrame(look)
+    }
+    look()
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    return () => {
+      cancelAnimationFrame(queued)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+    }
+  }, [path])
+
+  const close = useCallback(() => {
+    setOpen(false)
+    setWorld({ above: false })
+    button.current?.focus()
   }, [])
 
-  // Sacred Navigation Structure - Consciousness-Serving Information Architecture
-  const navLinks = [
-    { href: '/how-it-works', label: 'How 3DO Works', sacredOrder: 1 },
-    { href: '/preparing', label: 'Preparing for 3DO', sacredOrder: 2 },
-    { href: '/venues', label: '3DO Venues', sacredOrder: 3 },
-    { href: '/global-calendar', label: 'Global Calendar', sacredOrder: 4 },
-    { href: '/blog', label: 'Field Notes', sacredOrder: 5 },
-    { href: '/three-days-on', label: 'Three Days On', sacredOrder: 6 },
-    { href: '/press', label: 'Press', sacredOrder: 7 }
-  ]
+  useEffect(() => {
+    if (!open) return
+    setWorld({ above: true })
+    document.body.dataset.map = 'open'
+    panel.current?.focus()
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && close()
+    window.addEventListener('keydown', onKey)
+    return () => {
+      delete document.body.dataset.map
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, close])
 
+  // Comfort closes with Escape, or by pressing anywhere else
+  useEffect(() => {
+    if (!comfort) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setComfortOpen(false)
+      comfortBox.current?.querySelector('button')?.focus()
+    }
+    const onPress = (event: PointerEvent) => {
+      if (!comfortBox.current?.contains(event.target as Node)) setComfortOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onPress)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onPress)
+    }
+  }, [comfort])
+
+  const light = night || open
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-warm-cream/95 backdrop-blur-sm shadow-gentle border-b-2 border-ocean-teal/30' : 'bg-transparent'
-      }`}
-      role="navigation"
-      aria-label="Main navigation"
-    >
-      <div className="container-contemplative">
-        <div className="flex items-center justify-between py-6">
-          {/* Sacred Logo - Consciousness-Serving Brand Identity */}
-          <Link 
-            href="/" 
-            className="flex items-center space-x-3 group"
-            aria-label="Three Days Off home"
-          >
-            <div className="w-10 h-10 rounded-full bg-sage-green flex items-center justify-center sacred-triangle-logo relative overflow-hidden">
-              <span className="text-warm-cream font-bold text-sm relative z-10">3DO</span>
-              <div className="absolute inset-0 bg-deep-brown transform scale-0 group-hover:scale-100 transition-transform duration-618"></div>
-            </div>
-            <span className="font-display font-bold text-xl text-deep-brown group-hover:text-sage-green transition-all duration-618">
-              Three Days Off
-            </span>
+    <>
+      <a href="#main-content" className="skip-link">Skip to the words</a>
+      <nav aria-label="Main navigation" className={`site-nav ${light ? 'site-nav-night' : 'site-nav-paper'} ${moved && !open ? 'site-nav-solid' : ''}`}>
+        <div className="mx-auto flex max-w-[96rem] items-center justify-between px-4 sm:px-6 lg:px-10 py-3">
+          <Link href="/" className="flex items-center gap-3 min-h-[44px]" aria-label="Three Days Off, home">
+            <Mark />
+            <span className="hidden min-[480px]:inline font-bold tracking-tight">Three Days Off</span>
           </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="nav-link text-sm font-medium"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg hover:bg-soft-gray/50 transition-colors"
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-          >
-            {isOpen ? (
-              <X className="w-6 h-6 text-deep-brown" />
-            ) : (
-              <Menu className="w-6 h-6 text-deep-brown" />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div 
-            id="mobile-menu"
-            className="lg:hidden border-t border-soft-gray bg-warm-cream/95 backdrop-blur-sm"
-          >
-            <div className="py-6 space-y-4">
-              {navLinks.map((link) => (
+          <div className="hidden min-[1080px]:flex items-center gap-7">
+            {!open &&
+              LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="block nav-link text-base font-medium py-2"
-                  onClick={() => setIsOpen(false)}
+                  aria-current={path === link.href ? 'page' : undefined}
+                  className="site-link text-[0.95rem] font-medium"
                 >
                   {link.label}
                 </Link>
               ))}
-            </div>
           </div>
-        )}
-      </div>
-    </nav>
+          <div className="flex items-center gap-2">
+            <div ref={comfortBox} className="relative">
+              <button type="button" onClick={() => setComfortOpen(!comfort)} aria-expanded={comfort} aria-controls="comfort" className="nav-pill">
+                <SlidersHorizontal className="w-5 h-5" aria-hidden="true" />
+                <span>Comfort</span>
+              </button>
+              {/* Stays in the page while closed, so reading aloud can carry on */}
+              <div id="comfort" hidden={!comfort} className="comfort-panel">
+                <ComfortPanel />
+              </div>
+            </div>
+            <button
+              ref={button}
+              type="button"
+              onClick={() => (open ? close() : setOpen(true))}
+              aria-expanded={open}
+              aria-controls="site-map"
+              className="nav-pill"
+            >
+              {open ? <X className="w-5 h-5" aria-hidden="true" /> : <MapIcon className="w-5 h-5" aria-hidden="true" />}
+              <span>{open ? 'Close' : 'Map'}</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+      {open && (
+        <div
+          id="site-map"
+          ref={panel}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Map of the site"
+          tabIndex={-1}
+          className="site-map"
+          onClick={(event) => {
+            // Choosing where we already are simply brings us back down
+            const link = (event.target as HTMLElement).closest('a')
+            if (link && link.getAttribute('href')?.replace(/\/$/, '') === path.replace(/\/$/, '')) close()
+          }}
+        >
+          <WorldMap />
+        </div>
+      )}
+    </>
   )
 }
-
-export default Navigation
-

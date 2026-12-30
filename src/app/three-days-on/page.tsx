@@ -1,10 +1,12 @@
 'use client'
 
+import { Flame, Rocket, Zap } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function ThreeDaysOnPage() {
   return (
@@ -13,7 +15,7 @@ export default function ThreeDaysOnPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-deep-brown text-warm-cream">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -22,8 +24,8 @@ export default function ThreeDaysOnPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  THREE DAYS ON<br />
-                  THE COUNTERCULTURE MANIFESTO
+                  Three Days On{' '}<br />
+                  the counterculture manifesto
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-warm-cream/80 mb-12 max-w-4xl mx-auto leading-relaxed">
                   For those who choose intensity over stillness, acceleration over pause, 
@@ -62,13 +64,11 @@ export default function ThreeDaysOnPage() {
                 >
                   <h3 className="text-heading mb-6">The High-Intensity Path</h3>
                   <p className="text-deep-brown/80 mb-6 leading-relaxed">
-                    Three Days On recognizes that some nervous systems thrive through intensity,
-                    not absence. Some find clarity in the grind, breakthrough in engagement, and
-                    presence through purposeful productivity. Your nervous system doesn't need rest—
-                    it needs the right kind of challenge.
+                    Three Days On recognizes that some nervous systems thrive through intensity. Some find clarity in the grind, breakthrough in engagement, and
+                    presence through purposeful productivity. Some nervous systems ask for the right kind of challenge.
                   </p>
                   <p className="text-deep-brown/80 leading-relaxed">
-                    This isn't about workaholism or toxic hustle culture. This is about honoring
+                    Workaholism and hustle culture are a different road. This path honors
                     those whose capabilities expand through intentional action, creative pressure,
                     and the transformative power of sustained focus.
                   </p>
@@ -108,7 +108,7 @@ export default function ThreeDaysOnPage() {
             >
               <h2 className="text-display mb-6">ENGAGE • AMPLIFY • TRANSCEND</h2>
               <p className="text-xl text-warm-cream/90 max-w-3xl mx-auto">
-                Three Days On follows its own research-backed framework—intentional acceleration
+                Three Days On follows its own framework—intentional acceleration
                 that transforms intensity into insight, pressure into presence, and action into
                 breakthrough performance.
               </p>
@@ -124,7 +124,7 @@ export default function ThreeDaysOnPage() {
                 className="bg-warm-cream/10 p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-warm-cream rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-sage-green font-bold text-xl">⚡</span>
+                  <span className="text-sage-green font-bold text-xl"><Zap className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">ENGAGE</h3>
                 <p className="text-warm-cream/80 mb-6">
@@ -133,10 +133,10 @@ export default function ThreeDaysOnPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-warm-cream">What This Looks Like:</h4>
-                  <ul className="text-sm text-warm-cream/70 space-y-1">
+                  <ul className="text-sm text-warm-cream/90 space-y-1">
                     <li>• Eliminate non-essential activities</li>
                     <li>• Create deep work time blocks</li>
-                    <li>• Set ambitious but achievable goals</li>
+                    <li>• Set ambitious, achievable goals</li>
                     <li>• Design supportive environments</li>
                     <li>• Commit to consistent execution</li>
                   </ul>
@@ -152,7 +152,7 @@ export default function ThreeDaysOnPage() {
                 className="bg-warm-cream/10 p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-warm-cream rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-sage-green font-bold text-xl">🔥</span>
+                  <span className="text-sage-green font-bold text-xl"><Flame className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">AMPLIFY</h3>
                 <p className="text-warm-cream/80 mb-6">
@@ -161,7 +161,7 @@ export default function ThreeDaysOnPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-warm-cream">What This Looks Like:</h4>
-                  <ul className="text-sm text-warm-cream/70 space-y-1">
+                  <ul className="text-sm text-warm-cream/90 space-y-1">
                     <li>• Breathe awareness into action</li>
                     <li>• Use movement to enhance focus</li>
                     <li>• Monitor energy levels skillfully</li>
@@ -180,7 +180,7 @@ export default function ThreeDaysOnPage() {
                 className="bg-warm-cream/10 p-8 rounded-lg text-center"
               >
                 <div className="w-16 h-16 bg-warm-cream rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-sage-green font-bold text-xl">🚀</span>
+                  <span className="text-sage-green font-bold text-xl"><Rocket className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading mb-4">TRANSCEND</h3>
                 <p className="text-warm-cream/80 mb-6">
@@ -189,7 +189,7 @@ export default function ThreeDaysOnPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-warm-cream">What This Looks Like:</h4>
-                  <ul className="text-sm text-warm-cream/70 space-y-1">
+                  <ul className="text-sm text-warm-cream/90 space-y-1">
                     <li>• Notice expanded capabilities</li>
                     <li>• Integrate insights from pressure</li>
                     <li>• Celebrate growth edge discoveries</li>
@@ -213,9 +213,9 @@ export default function ThreeDaysOnPage() {
                 viewport={{ once: true }}
                 className="text-center mb-16"
               >
-                <h2 className="text-display mb-6">The Neuroscience of Beneficial Stress</h2>
+                <h2 className="text-display mb-6">When challenge helps</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed">
-                  Three Days On isn't about ignoring your well-being—it's about understanding that
+                  Three Days On includes our well-being. It begins with understanding that
                   some nervous systems thrive on conscious challenge and purpose-driven intensity.
                 </p>
               </motion.div>
@@ -228,16 +228,13 @@ export default function ThreeDaysOnPage() {
                   viewport={{ once: true }}
                   className="bg-sage-green/10 p-8 rounded-lg"
                 >
-                  <h3 className="text-heading mb-4 text-sage-green">Hormetic Stress Response</h3>
+                  <h3 className="text-heading mb-4 text-sage-green">Growing through challenge</h3>
                   <p className="text-deep-brown/80 mb-4">
                     <strong>Beneficial Adaptation:</strong> Like exercise, controlled challenge stimulates 
-                    growth. Research shows that purpose-driven intensity activates neuroplasticity, 
-                    increases BDNF (brain-derived neurotrophic factor), and enhances cognitive flexibility.
+                    growth. Recovery is part of it: the strength arrives in the rest that follows.
                   </p>
                   <p className="text-deep-brown/80">
-                    <strong>Flow State Access:</strong> Mihaly Csikszentmihalyi's research reveals that 
-                    optimal challenge levels create flow states where action and awareness merge, 
-                    time distorts, and peak performance becomes effortless.
+                    <strong>Flow State Access:</strong> Psychologist Mihaly Csikszentmihalyi described flow: a challenge matched to our skill, where action and awareness merge and time feels different.
                   </p>
                 </motion.div>
 
@@ -248,16 +245,12 @@ export default function ThreeDaysOnPage() {
                   viewport={{ once: true }}
                   className="bg-sage-green/10 p-8 rounded-lg"
                 >
-                  <h3 className="text-heading mb-4 text-sage-green">Purpose-Driven Physiology</h3>
+                  <h3 className="text-heading mb-4 text-sage-green">How we see stress</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Meaning-Making Systems:</strong> When aligned with genuine purpose, the body's 
-                    stress response becomes energizing rather than depleting. Stanford research shows 
-                    that meaningful challenge activates different neural pathways than meaningless pressure.
+                    <strong>Mindset:</strong> In a set of{' '}<a href="https://pubmed.ncbi.nlm.nih.gov/23437923/" target="_blank" rel="noopener noreferrer" className="underline">studies from 2013</a>, people who saw stress as something that can strengthen us responded to it differently, and were more open to feedback.
                   </p>
                   <p className="text-deep-brown/80">
-                    <strong>Collective Impact:</strong> Studies on social purpose reveal that working toward 
-                    something larger than oneself can increase stress resilience and create sustainable 
-                    high performance without typical burnout patterns.
+                    <strong>Limits:</strong> Long, unrelieved stress wears us down. Three days has an ending on purpose.
                   </p>
                 </motion.div>
 
@@ -270,14 +263,11 @@ export default function ThreeDaysOnPage() {
                 >
                   <h3 className="text-heading mb-4 text-sage-green">Creative Breakthrough Dynamics</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    <strong>Constraint and Innovation:</strong> Research shows that creative breakthroughs 
-                    often emerge under conscious constraints and time pressure. The brain's divergent 
-                    thinking networks activate more powerfully when given focused challenges.
+                    <strong>Constraint and Innovation:</strong> Many makers find that a clear limit, a short brief or a finish line, sharpens the work.
                   </p>
                   <p className="text-deep-brown/80">
                     <strong>Integration After Intensity:</strong> Following periods of conscious intensity, 
-                    the brain naturally enters consolidation phases where insights integrate and new 
-                    capabilities stabilize.
+                    rest gives new skills and ideas time to settle.
                   </p>
                 </motion.div>
 
@@ -305,7 +295,8 @@ export default function ThreeDaysOnPage() {
         </section>
 
         {/* Archetype Variations */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -334,7 +325,7 @@ export default function ThreeDaysOnPage() {
                   72 hours of intensive creative practice. Whether writing, music, visual art, or coding—
                   you disappear into the flow of making something that wants to exist.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Your practice is creation. Your focus is production. Your breakthrough is manifestation.
                 </p>
               </motion.div>
@@ -352,7 +343,7 @@ export default function ThreeDaysOnPage() {
                   Physical challenge as embodied practice. Three days of intentional training, movement
                   meditation, and pushing your body's capabilities with respect and intelligence.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Your body is your instrument. Movement is your practice. Endurance is your strength.
                 </p>
               </motion.div>
@@ -370,7 +361,7 @@ export default function ThreeDaysOnPage() {
                   Intensive service to others or causes. Three days of intentional contribution—whether
                   volunteering, activism, caregiving, or community building with complete presence.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Service is your practice. Giving is your receiving. Others' growth is your purpose.
                 </p>
               </motion.div>
@@ -388,7 +379,7 @@ export default function ThreeDaysOnPage() {
                   Deep learning intensive. Three days of intentional study, research, and knowledge
                   integration—whether academic, philosophical, or skill-based learning with full focus.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Inquiry is your practice. Understanding is your goal. Knowledge is your gift.
                 </p>
               </motion.div>
@@ -406,7 +397,7 @@ export default function ThreeDaysOnPage() {
                   Three days of intentional construction—whether physical building, system design,
                   or bringing structure to ideas. Creating foundations for others to build upon.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Making is your practice. Structure is your craft. Legacy is your impact.
                 </p>
               </motion.div>
@@ -424,7 +415,7 @@ export default function ThreeDaysOnPage() {
                   Intensive healing practice—whether therapeutic work, energy healing, counseling,
                   or medical service. Three days of intentional attention to facilitating others' wholeness.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Healing is your calling. Presence is your tool. Wholeness is your vision.
                 </p>
               </motion.div>
@@ -477,10 +468,10 @@ export default function ThreeDaysOnPage() {
                 >
                   <h3 className="text-heading mb-4 text-sage-green">During the Practice</h3>
                   <ul className="space-y-3 text-deep-brown/80">
-                    <li>• <strong>Breathing Awareness:</strong> Never lose connection to breath</li>
+                    <li>• <strong>Breathing Awareness:</strong> Stay connected to breath</li>
                     <li>• <strong>Body Scanning:</strong> Regular check-ins with physical state</li>
                     <li>• <strong>Purpose Remembering:</strong> Stay connected to deeper meaning</li>
-                    <li>• <strong>Hydration/Nutrition:</strong> Fuel awareness, not just performance</li>
+                    <li>• <strong>Hydration/Nutrition:</strong> Fuel awareness as well as performance</li>
                     <li>• <strong>Micro-Adjustments:</strong> Listen to what wants to shift</li>
                   </ul>
                 </motion.div>
@@ -524,7 +515,8 @@ export default function ThreeDaysOnPage() {
         </section>
 
         {/* Call to Action */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-3xl mx-auto text-center">
               <motion.div
@@ -551,7 +543,7 @@ export default function ThreeDaysOnPage() {
                 </div>
                 <div className="flex flex-col sm:flex-row gap-6 justify-center">
                   <Link 
-                    href="/pledge-intensity" 
+                    href="/pledge" 
                     className="bg-sage-green text-warm-cream px-8 py-4 rounded-full font-medium tracking-wide hover:bg-warm-cream hover:text-deep-brown transition-all duration-300"
                   >
                     Commit to Three Days On

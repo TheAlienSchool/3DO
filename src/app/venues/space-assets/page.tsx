@@ -1,10 +1,12 @@
 'use client'
 
+import { AppWindow, ClipboardList, Globe2, Handshake, Image as ImageIcon, Palette, Ruler, Tag } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function SpaceAssetsPage() {
   return (
@@ -13,7 +15,7 @@ export default function SpaceAssetsPage() {
 
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden">
+        <section data-window className="page-hero">
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -22,7 +24,7 @@ export default function SpaceAssetsPage() {
                 transition={{ duration: 0.8 }}
               >
                 <h1 className="text-hero mb-8">
-                  SPACE TRANSFORMATION ASSETS<br />
+                  Space transformation assets{' '}<br />
                   Design Resources for Contemplative Environments
                 </h1>
                 <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 max-w-4xl mx-auto leading-relaxed">
@@ -46,7 +48,7 @@ export default function SpaceAssetsPage() {
               >
                 <h2 className="text-display mb-6 three-dots">What Space Does</h2>
                 <p className="text-xl text-deep-brown/80 leading-relaxed">
-                  Physical environment shapes nervous system experience. These assets help create conditions where pause becomes natural—not through instruction, but through spatial design that invites stillness.
+                  Physical environment shapes nervous system experience. These assets help create conditions where pause becomes natural, through spatial design that invites stillness.
                 </p>
               </motion.div>
 
@@ -62,7 +64,7 @@ export default function SpaceAssetsPage() {
                   <p className="text-deep-brown/80 mb-4">
                     Three Days Off space assets draw from Bauhaus simplicity, Swiss typography, and contemplative minimalism—clean geometry that creates breathing room for attention.
                   </p>
-                  <ul className="space-y-2 text-sm text-deep-brown/70">
+                  <ul className="space-y-2 text-sm text-deep-brown/80">
                     <li>• Intentional whitespace</li>
                     <li>• Calming color palettes (sage green, warm cream, deep brown)</li>
                     <li>• Typography that slows reading pace</li>
@@ -81,12 +83,12 @@ export default function SpaceAssetsPage() {
                   <p className="text-deep-brown/80 mb-4">
                     Every asset is designed for adaptation. Add your venue branding, adjust colors to match your space, translate text to serve your community. We celebrate venues making these resources their own.
                   </p>
-                  <div className="text-sm text-deep-brown/70">
+                  <div className="text-sm text-deep-brown/80">
                     <p className="font-medium mb-2">Usage Guidelines:</p>
-                    <p>✓ Modify for your venue<br />
-                    ✓ Combine with your branding<br />
-                    ✓ Translate to any language<br />
-                    ✓ Share with your community</p>
+                    <p>Modify for your venue<br />
+                    Combine with your branding<br />
+                    Translate to any language<br />
+                    Share with your community</p>
                   </div>
                 </motion.div>
               </div>
@@ -120,13 +122,13 @@ export default function SpaceAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📐</span>
+                  <span className="text-warm-cream text-3xl"><Ruler className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Bauhaus Poster Series</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Clean geometric designs featuring the Three Days Off framework—PAUSE • BREATHE • OBSERVE rendered in contemplative minimalism.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-1">
+                <div className="text-xs text-deep-brown/80 space-y-1">
                   <p><strong>Formats:</strong> PDF (print-ready), PNG (digital display)</p>
                   <p><strong>Sizes:</strong> 11x17, 18x24, 24x36 inches</p>
                   <p><strong>Status:</strong> In Development</p>
@@ -142,13 +144,13 @@ export default function SpaceAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🎨</span>
+                  <span className="text-warm-cream text-3xl"><Palette className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Swiss Style Collection</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Typography-focused designs that slow reading pace and invite reflection—text as contemplative architecture.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-1">
+                <div className="text-xs text-deep-brown/80 space-y-1">
                   <p><strong>Formats:</strong> Editable templates (Figma, Adobe)</p>
                   <p><strong>Applications:</strong> Wall graphics, window displays</p>
                   <p><strong>Status:</strong> In Development</p>
@@ -164,13 +166,13 @@ export default function SpaceAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🖼️</span>
+                  <span className="text-warm-cream text-3xl"><ImageIcon className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Environmental Graphics</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Wayfinding signage, door markers, practice zone indicators—subtle spatial cues that create contemplative atmosphere.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-1">
+                <div className="text-xs text-deep-brown/80 space-y-1">
                   <p><strong>Includes:</strong> Entrance signs, practice zone markers</p>
                   <p><strong>Customizable:</strong> Add venue name, room numbers</p>
                   <p><strong>Status:</strong> In Development</p>
@@ -186,13 +188,13 @@ export default function SpaceAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🪟</span>
+                  <span className="text-warm-cream text-3xl"><AppWindow className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Window Decals & Displays</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Street-facing graphics announcing practice sessions, event dates, and venue participation in Three Days Off.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-1">
+                <div className="text-xs text-deep-brown/80 space-y-1">
                   <p><strong>Applications:</strong> Storefront windows, entrance doors</p>
                   <p><strong>Editable:</strong> Add session dates, contact info</p>
                   <p><strong>Status:</strong> In Development</p>
@@ -208,13 +210,13 @@ export default function SpaceAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">🏷️</span>
+                  <span className="text-warm-cream text-3xl"><Tag className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Small Format Signage</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Table tents, shelf talkers, small cards—intimate-scale reminders of practice principles (PAUSE • BREATHE • OBSERVE).
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-1">
+                <div className="text-xs text-deep-brown/80 space-y-1">
                   <p><strong>Formats:</strong> 4x6, 5x7 print-ready PDFs</p>
                   <p><strong>Use Cases:</strong> Reception desks, practice spaces</p>
                   <p><strong>Status:</strong> In Development</p>
@@ -230,13 +232,13 @@ export default function SpaceAssetsPage() {
                 className="bg-warm-white p-8 rounded-lg"
               >
                 <div className="w-16 h-16 bg-sage-green rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <span className="text-warm-cream text-3xl">📏</span>
+                  <span className="text-warm-cream text-3xl"><Ruler className="glyph" aria-hidden="true" /></span>
                 </div>
                 <h3 className="text-heading text-center mb-4">Spatial Layout Guides</h3>
                 <p className="text-deep-brown/80 mb-4 text-sm">
                   Room arrangement templates, seating configurations, lighting recommendations—practical guides for creating contemplative environments.
                 </p>
-                <div className="text-xs text-deep-brown/60 space-y-1">
+                <div className="text-xs text-deep-brown/80 space-y-1">
                   <p><strong>Includes:</strong> Floor plans, seating diagrams</p>
                   <p><strong>Applications:</strong> Group sessions, open practice</p>
                   <p><strong>Status:</strong> In Development</p>
@@ -247,7 +249,8 @@ export default function SpaceAssetsPage() {
         </section>
 
         {/* Help Build Section */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="night-window">
+          <LanternWindow />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto text-center">
               <motion.div
@@ -309,21 +312,21 @@ export default function SpaceAssetsPage() {
               <h3 className="text-heading text-center mb-8">Other Venue Resources</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Link href="/venues/programming" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">📋</div>
+                  <div className="text-3xl mb-3 text-center"><ClipboardList className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Programming Kit</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Session guides, facilitator resources, event templates</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Session guides, facilitator resources, event templates</p>
                 </Link>
 
                 <Link href="/venues/digital-assets" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">🌐</div>
+                  <div className="text-3xl mb-3 text-center"><Globe2 className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Digital Assets</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Website graphics, social media, email templates</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Website graphics, social media, email templates</p>
                 </Link>
 
                 <Link href="/venues/community" className="bg-sage-green/10 p-6 rounded-lg hover:bg-sage-green/20 transition-colors">
-                  <div className="text-3xl mb-3 text-center">🤝</div>
+                  <div className="text-3xl mb-3 text-center"><Handshake className="glyph" aria-hidden="true" /></div>
                   <h4 className="font-semibold text-center mb-2">Community Resources</h4>
-                  <p className="text-sm text-deep-brown/70 text-center">Engagement guides, moderation tools, reflection prompts</p>
+                  <p className="text-sm text-deep-brown/80 text-center">Engagement guides, moderation tools, reflection prompts</p>
                 </Link>
               </div>
 
