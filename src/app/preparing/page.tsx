@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import ContemplativeVideoPlayer from '@/components/ContemplativeVideoPlayer'
 import Footer from '@/components/Footer'
+import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
 
 export default function PreparingPage() {
   return (
@@ -33,6 +34,7 @@ export default function PreparingPage() {
               </motion.div>
             </div>
           </div>
+          <LanternDoor shape="river" place={5} />
         </section>
 
         {/* Conscious Pause Video Section */}
@@ -454,7 +456,8 @@ export default function PreparingPage() {
         </section>
 
         {/* Future Practice */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={25} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <div className="max-w-3xl mx-auto text-center">
               <motion.div

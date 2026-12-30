@@ -1,15 +1,14 @@
 import type { Metadata } from 'next'
+// Served from this site, so visitors' browsers never contact Google for it
 import '@fontsource-variable/inter'
 import './globals.css'
-
-// Inter is served from this site, so visitors' browsers never contact Google for it
-const fontClassName = 'font-sans'
+import LanternBackdrop from '@/components/LanternBackdrop'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://threedaysoff.com'),
   title: 'Three Days Off | A three-day practice of rest',
   description: 'A threesome with mind, body, and spirit. What would change if you gave yourself permission to pause?',
-  keywords: ['meditation', 'wellness', 'rest', 'sabbatical', 'mindfulness', 'pause', 'labor day'],
+  keywords: ['meditation', 'wellness', 'rest', 'sabbatical', 'mindfulness', 'pause'],
   authors: [{ name: 'Kamau Zuberi Akabueze' }],
   creator: 'Kamau Zuberi Akabueze',
   publisher: 'Three Days Off',
@@ -56,7 +55,19 @@ export default function RootLayout({
           />
         </noscript>
       </head>
-      <body className={`${fontClassName} selection-styling antialiased`}>
+      <body className="antialiased">
+        <LanternBackdrop />
+        {/* Outlines for shaped windows, as fractions of their size */}
+        <svg aria-hidden="true" width="0" height="0" className="absolute">
+          <clipPath id="lantern-river" clipPathUnits="objectBoundingBox">
+            <path d="M0 .3C.16 0 .3 .02 .48 .3S.82 .56 1 .22V.72C.84 1.02 .68 .98 .5 .74S.18 .5 0 .84Z" />
+          </clipPath>
+          <clipPath id="lantern-stones" clipPathUnits="objectBoundingBox">
+            <ellipse cx=".5" cy=".14" rx=".2" ry=".13" />
+            <ellipse cx=".47" cy=".44" rx=".33" ry=".155" />
+            <ellipse cx=".51" cy=".81" rx=".48" ry=".19" />
+          </clipPath>
+        </svg>
         {children}
       </body>
     </html>

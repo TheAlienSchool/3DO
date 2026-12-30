@@ -1,6 +1,6 @@
 # Zero-Cost Operations Guide for Three Days Off
 
-> **Planning notes, not the current setup.** The site is hosted on Bluehost (see `BLUEHOST_GUIDE.md`), not Netlify.
+> **Planning notes, not the current setup.** The site is hosted on Bluehost (see `docs/BLUEHOST_GUIDE.md`), not Netlify.
 > Nothing here is running yet.
 
 ## Overview
@@ -44,7 +44,7 @@ For production:
 
 #### C. Database Schema for Email Subscribers
 
-Already created in `SUPABASE_DATABASE_SETUP.md`:
+Already created in `PLEDGE_DATABASE.md`:
 - `pledges` table includes `email` field
 - `newsletter_opt_in` boolean flag
 - Email confirmation workflow via `pledge_confirmations` table

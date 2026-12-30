@@ -130,10 +130,6 @@
     }
   }
   
-  .bg-gradient-contemplative {
-    background: linear-gradient(180deg, #F5F1E8 0%, #FEFCF8 100%);
-  }
-
   /* Adrian Franks Semiotics Enhancement - Approved Color Science Infusion */
   .contemplative-gold { color: #D4AF37; }
   .bg-contemplative-gold { background-color: #D4AF37; }
@@ -156,20 +152,9 @@
   .border-ocean-teal { border-color: var(--ocean-teal); }
   .border-warm-glow { border-color: var(--warm-glow); }
 
-  /* Accent Color Combinations */
-  .accent-combo-1 {
-    color: var(--ocean-teal);
-    background-color: var(--warm-glow);
-  }
-
-  .accent-combo-2 {
-    color: var(--warm-glow);
-    background-color: var(--ocean-teal);
-  }
-
   /* Sacred Button Design - Consciousness-Serving Interaction Principles */
   .btn-primary {
-    background-color: #6B8E6B;
+    background-color: #527252; /* 4.5:1 or better behind cream text */
     color: #F5F1E8;
     padding: 1rem 2rem;
     border-radius: 9999px;
@@ -276,24 +261,6 @@
     margin-top: 1rem;
     font-size: 1.5rem;
     letter-spacing: 0.5rem;
-    animation: sacredPulse 10s ease-in-out infinite;
-  }
-
-  /* Sacred Geometry Utility Classes - Consciousness-Serving Technology */
-  .sacred-triangle {
-    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-  }
-
-  .golden-ratio-container {
-    aspect-ratio: 1.618 / 1; /* φ (phi) ratio for natural harmony */
-  }
-
-  .contemplative-breathing {
-    animation: networkBreathe 10s ease-in-out infinite;
-  }
-
-  .sacred-entrance {
-    animation: contemplativeEnter 2s ease-out;
   }
 
   /* Dragonfly rings background effect */
@@ -349,28 +316,6 @@
     z-index: 1;
   }
 
-  /* Sacred Triangle Logo Enhancement */
-  .sacred-triangle-logo {
-    background: linear-gradient(135deg, #6B8E6B 0%, #D4AF37 100%);
-    position: relative;
-  }
-
-  .sacred-triangle-logo::before {
-    content: '';
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    right: 2px;
-    bottom: 2px;
-    background: linear-gradient(135deg, #4A6FA5 0%, #6B5B95 100%);
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity 0.618s ease;
-  }
-
-  .sacred-triangle-logo:hover::before {
-    opacity: 1;
-  }
 }
 
 /* Animations */
@@ -405,17 +350,6 @@
   }
 }
 
-@keyframes counterUpdate {
-  from {
-    opacity: 0.5;
-    transform: scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 .animate-breathe {
   animation: breathe 6s ease-in-out infinite;
 }
@@ -428,10 +362,107 @@
   animation: slideUp 0.6s ease-out;
 }
 
-.animate-counter-update {
-  animation: counterUpdate 0.5s ease-out;
-}
 /* Sections that slide in from the side must not make phones scroll sideways */
 main {
   overflow-x: clip;
+}
+
+/* The homepage title keeps its three lines on any phone */
+.text-hero-fit {
+  font-size: clamp(1.6rem, 8.3vw, 2.25rem);
+}
+@media (min-width: 768px) {
+  .text-hero-fit {
+    font-size: 3.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .text-hero-fit {
+    font-size: 4.5rem;
+  }
+}
+
+/* The page is the lantern's paper shade: a little light comes through */
+main > section.bg-warm-white {
+  background-color: rgb(254 252 248 / 0.72);
+}
+footer.bg-soft-gray {
+  background-color: rgb(232 229 224 / 0.8);
+}
+
+/* Windows onto the lantern world. The night colours stand in if it cannot be drawn. */
+.lantern-window {
+  display: block;
+  overflow: hidden;
+  background: radial-gradient(60% 45% at 50% 100%, #6b4a1c, transparent), linear-gradient(#0c1c21, #1c4047);
+}
+.lantern-window > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lantern-in-o {
+  position: absolute;
+  left: 0.2em;
+  top: 0.35em;
+  width: 0.38em;
+  height: 0.5em;
+  border-radius: 50%;
+}
+.lantern-link {
+  display: block;
+  width: min(100% - 3rem, 26rem);
+  margin: -2rem auto 4rem;
+  border-radius: 1rem;
+  transition: transform 0.6s ease;
+}
+.lantern-link:hover {
+  transform: scale(1.02);
+}
+.lantern-link:focus-visible {
+  outline: 3px solid #2c1810;
+  outline-offset: 6px;
+}
+.lantern-link > .lantern-window {
+  height: clamp(9rem, 24vh, 14rem);
+}
+.lantern-link-door,
+.lantern-link-ring,
+.lantern-link-stones {
+  width: clamp(9rem, 24vh, 14rem);
+}
+.lantern-link > .lantern-door {
+  height: clamp(13rem, 34vh, 19rem);
+  border-radius: 50% 50% 0.25rem 0.25rem / 36% 36% 0.25rem 0.25rem;
+}
+.lantern-link-river {
+  width: 100%;
+  border-radius: 0;
+}
+.lantern-river {
+  clip-path: url(#lantern-river);
+}
+/* Twelve openings, one for each month */
+.lantern-ring {
+  border-radius: 50%;
+  mask-image: radial-gradient(closest-side, transparent 52%, #000 53%), repeating-conic-gradient(#000 0 25deg, transparent 25.5deg 30deg);
+  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(closest-side, transparent 52%, #000 53%), repeating-conic-gradient(#000 0 25deg, transparent 25.5deg 30deg);
+  -webkit-mask-composite: source-in;
+}
+.lantern-moon {
+  aspect-ratio: 2 / 1;
+  height: auto !important;
+  border-radius: 100vmax 100vmax 0 0;
+}
+.lantern-stones {
+  clip-path: url(#lantern-stones);
+}
+.lantern-book {
+  clip-path: polygon(0 10%, 49% 0, 49% 90%, 0 100%, 0 10%, 51% 0, 100% 10%, 100% 100%, 51% 90%, 51% 0);
+}
+/* Three openings, one for each day */
+.lantern-days {
+  mask-image: linear-gradient(90deg, #000 0 30%, transparent 30% 35%, #000 35% 65%, transparent 65% 70%, #000 70%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0 30%, transparent 30% 35%, #000 35% 65%, transparent 65% 70%, #000 70%);
 }

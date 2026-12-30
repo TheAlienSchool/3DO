@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
 
 export default function VenuesPage() {
   return (
@@ -32,6 +33,7 @@ export default function VenuesPage() {
               </motion.div>
             </div>
           </div>
+          <LanternDoor shape="door" place={7} />
         </section>
 
         {/* Invitation Section */}
@@ -180,7 +182,8 @@ export default function VenuesPage() {
         </section>
 
         {/* 3DO Media Center */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={35} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto">
               <motion.div
@@ -392,7 +395,7 @@ export default function VenuesPage() {
                     Request Custom Assets
                   </a>
                 </div>
-                <p className="text-sm text-warm-cream/70 mt-4">
+                <p className="text-sm text-warm-cream/90 mt-4">
                   New assets added regularly • Community creations featured • Usage rights included
                 </p>
               </motion.div>

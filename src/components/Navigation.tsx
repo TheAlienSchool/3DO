@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
+import LanternWindow from '@/components/LanternWindow'
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -43,10 +44,10 @@ const Navigation = () => {
             className="flex items-center space-x-3 group"
             aria-label="Three Days Off home"
           >
-            <div className="w-10 h-10 rounded-full bg-sage-green flex items-center justify-center sacred-triangle-logo relative overflow-hidden">
-              <span className="text-warm-cream font-bold text-sm relative z-10">3DO</span>
-              <div className="absolute inset-0 bg-deep-brown transform scale-0 group-hover:scale-100 transition-transform duration-618"></div>
-            </div>
+            <span className="relative isolate flex w-10 h-10 items-center justify-center overflow-hidden rounded-full bg-[#10272c]">
+              <LanternWindow scene="lantern" behindText className="absolute inset-0 -z-10" />
+              <span className="text-warm-cream font-bold text-sm">3DO</span>
+            </span>
             <span className="font-display font-bold text-xl text-deep-brown group-hover:text-sage-green transition-all duration-618">
               Three Days Off
             </span>

@@ -15,9 +15,6 @@ const config: Config = {
         'sage-green': '#6B8E6B',
         'soft-gray': '#E8E5E0',
         'warm-white': '#FEFCF8',
-        // Additional contemplative colors
-        'quiet-blue': '#4A7C7E',
-        'breath-gray': '#F8F6F3',
       },
       fontFamily: {
         'display': ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
@@ -41,11 +38,6 @@ const config: Config = {
         'fade-in': 'fadeIn 0.8s ease-out',
         'slide-up': 'slideUp 0.6s ease-out',
         'breathe': 'breathe 4s ease-in-out infinite',
-        'counter-update': 'counterUpdate 0.5s ease-out',
-        'sacred-pulse': 'sacredPulse 10s ease-in-out infinite',
-        'contemplative-enter': 'contemplativeEnter 2s ease-out',
-        'network-breathe': 'networkBreathe 10s ease-in-out infinite',
-        'golden-ratio-scale': 'goldenRatioScale 6.18s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -60,32 +52,6 @@ const config: Config = {
           '0%, 100%': { opacity: '0.6' },
           '50%': { opacity: '1' },
         },
-        counterUpdate: {
-          '0%': { opacity: '0.5', transform: 'scale(0.98)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-        // Sacred Geometry & Consciousness-Serving Animations
-        sacredPulse: {
-          '0%, 100%': { transform: 'scale(1)', opacity: '0.7' },
-          '40%': { transform: 'scale(1.08)', opacity: '1' }, // 4s inhale
-          '60%': { transform: 'scale(1.08)', opacity: '1' }, // Hold
-        },
-        contemplativeEnter: {
-          '0%': { transform: 'scale(0) rotate(-180deg)', opacity: '0' },
-          '50%': { transform: 'scale(0.8) rotate(-90deg)', opacity: '0.5' },
-          '100%': { transform: 'scale(1) rotate(0deg)', opacity: '1' },
-        },
-        networkBreathe: {
-          '0%, 100%': { transform: 'scale(1)' },
-          '40%': { transform: 'scale(1.08)' }, // Sacred inhale
-        },
-        goldenRatioScale: {
-          '0%, 100%': { transform: 'scale(1)' },
-          '61.8%': { transform: 'scale(1.618)' }, // Golden ratio peak
-        },
-      },
-      backdropBlur: {
-        xs: '2px',
       },
     },
   },

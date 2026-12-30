@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { EVENT } from '@/lib/event'
+import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
 
 export default function PressPage() {
   return (
@@ -36,6 +37,7 @@ export default function PressPage() {
               </motion.div>
             </div>
           </div>
+          <LanternDoor shape="moon" place={8} />
         </section>
 
         {/* Key Messages */}
@@ -330,7 +332,8 @@ export default function PressPage() {
         </section>
 
         {/* Media Kit */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={28} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto">
               <motion.div
@@ -362,28 +365,28 @@ export default function PressPage() {
                       <span className="text-sage-green">🎨</span>
                       <div>
                         <div className="font-semibold">Logo Package</div>
-                        <div className="text-sm text-warm-cream/70">High-res logos, wordmarks, icons (PNG, SVG, EPS)</div>
+                        <div className="text-sm text-warm-cream/90">High-res logos, wordmarks, icons (PNG, SVG, EPS)</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-sage-green">📐</span>
                       <div>
                         <div className="font-semibold">Poster Series</div>
-                        <div className="text-sm text-warm-cream/70">Bauhaus-inspired, Swiss style, contemplative designs</div>
+                        <div className="text-sm text-warm-cream/90">Bauhaus-inspired, Swiss style, contemplative designs</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-sage-green">📱</span>
                       <div>
                         <div className="font-semibold">Social Media Kit</div>
-                        <div className="text-sm text-warm-cream/70">Instagram, Twitter, Facebook, LinkedIn formats</div>
+                        <div className="text-sm text-warm-cream/90">Instagram, Twitter, Facebook, LinkedIn formats</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-sage-green">📊</span>
                       <div>
                         <div className="font-semibold">Infographics</div>
-                        <div className="text-sm text-warm-cream/70">Practice framework, global participation data</div>
+                        <div className="text-sm text-warm-cream/90">Practice framework, global participation data</div>
                       </div>
                     </div>
                   </div>
@@ -406,28 +409,28 @@ export default function PressPage() {
                       <span className="text-sage-green">📄</span>
                       <div>
                         <div className="font-semibold">Press Release</div>
-                        <div className="text-sm text-warm-cream/70">Official announcement, key quotes, background</div>
+                        <div className="text-sm text-warm-cream/90">Official announcement, key quotes, background</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-sage-green">📝</span>
                       <div>
                         <div className="font-semibold">Fact Sheet</div>
-                        <div className="text-sm text-warm-cream/70">Key statistics, timeline, participation info</div>
+                        <div className="text-sm text-warm-cream/90">Key statistics, timeline, participation info</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-sage-green">💬</span>
                       <div>
                         <div className="font-semibold">Quote Library</div>
-                        <div className="text-sm text-warm-cream/70">Pullable quotes from founder and participants</div>
+                        <div className="text-sm text-warm-cream/90">Pullable quotes from founder and participants</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-sage-green">🔬</span>
                       <div>
                         <div className="font-semibold">Research Summary</div>
-                        <div className="text-sm text-warm-cream/70">Scientific backing, study citations, expert opinions</div>
+                        <div className="text-sm text-warm-cream/90">Scientific backing, study citations, expert opinions</div>
                       </div>
                     </div>
                   </div>
@@ -510,7 +513,7 @@ export default function PressPage() {
                 >
                   <h3 className="text-heading mb-4 text-sage-green">Work Culture & Labor</h3>
                   <p className="text-deep-brown/80 mb-4">
-                    Three Days Off launches during Labor Day weekend, questioning our relationship 
+                    Three Days Off is preparing a global pause in 2028, questioning our relationship 
                     with productivity, rest, and what constitutes meaningful work in 2025.
                   </p>
                   <div className="text-sm text-deep-brown/70">

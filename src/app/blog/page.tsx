@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
 
 export default function BlogPage() {
   return (
@@ -32,6 +33,7 @@ export default function BlogPage() {
               </motion.div>
             </div>
           </div>
+          <LanternDoor shape="book" place={6} />
         </section>
 
         {/* Featured Posts */}
@@ -371,7 +373,8 @@ export default function BlogPage() {
         </section>
 
         {/* Newsletter Signup */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={21} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <div className="max-w-2xl mx-auto text-center">
               <motion.div
@@ -418,7 +421,7 @@ export default function BlogPage() {
                     Subscribe
                   </button>
                 </div>
-                <p className="text-sm text-warm-cream/60 mt-4">
+                <p className="text-sm text-warm-cream/90 mt-4">
                   Unsubscribe anytime. We honor your attention as sacred.
                 </p>
               </motion.div>

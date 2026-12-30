@@ -1,30 +1,17 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import Footer from '@/components/Footer'
 import Navigation from '@/components/Navigation'
 import BreathingNetwork, { JoinBreathingButton } from '@/components/BreathingNetwork'
 import ContemplativeVideoPlayer from '@/components/ContemplativeVideoPlayer'
 import Tooltip from '@/components/Tooltip'
 import LanternLighthouseAnimation from '@/components/LanternLighthouseAnimation'
 import { EVENT } from '@/lib/event'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function HomePage() {
-  const [currentPledges, setCurrentPledges] = useState(0) // Start from zero
-  const [currentVenues, setCurrentVenues] = useState(0) // Start from zero
-
-  useEffect(() => {
-    // TODO: Replace with real Supabase counts
-    // const fetchCounts = async () => {
-    //   const { data: stats } = await supabase.from('pledge_stats').select('*').single()
-    //   setCurrentPledges(stats.individual_count)
-    //   setCurrentVenues(stats.venue_count)
-    // }
-    // fetchCounts()
-
-  }, [])
-
   return (
     <div className="min-h-screen bg-gradient-contemplative">
       <Navigation />
@@ -45,8 +32,14 @@ export default function HomePage() {
                 transition={{ duration: 0.8, ease: 'easeOut' }}
                 className="max-w-4xl"
               >
-                <h1 className="text-hero mb-8">
-                  THREE DAYS OFF<br />
+                <h1 className="text-hero text-hero-fit mb-8">
+                  THREE DAYS{' '}
+                  <span className="whitespace-nowrap">
+                    <span className="relative">
+                      O<LanternWindow scene="lantern" className="lantern-in-o" />
+                    </span>FF
+                  </span>
+                  <br />
                   PREPARES YOU<br />
                   FOR WHAT MATTERS
                 </h1>
@@ -76,28 +69,15 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className="mb-16"
+                className="w-full mb-12"
               >
                 <BreathingNetwork />
-                <p className="mt-4 text-center text-deep-brown/80">
+                <p className="mt-6 text-center text-deep-brown/80">
                   Your three breaths can light a stranger&apos;s room.{' '}
                   <Link href="/lantern" className="underline underline-offset-4 hover:text-sage-green">
                     Meet the Lantern
                   </Link>
                 </p>
-
-                {/* Live Community Stats */}
-                <div className="mt-6 text-center">
-                  <p className="text-lg md:text-xl font-medium text-deep-brown mb-2">
-                    <span className="font-bold text-2xl md:text-3xl text-sage-green">{currentPledges.toLocaleString()}</span> People Preparing
-                  </p>
-                  <p className="text-lg md:text-xl font-medium text-deep-brown">
-                    <span className="font-bold text-2xl md:text-3xl text-sage-green">{currentVenues.toLocaleString()}</span> Practice Spaces
-                  </p>
-                  <p className="text-sm text-deep-brown/70 mt-4">
-                    From solo parents to remote workers • Preparing for presence in real life
-                  </p>
-                </div>
               </motion.div>
 
               {/* Practice Entry Points */}
@@ -105,13 +85,13 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="flex flex-col sm:flex-row gap-8 justify-center items-stretch mb-16"
+                className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-stretch w-full mb-16"
               >
                 <JoinBreathingButton
                   onJoin={() => {
                     window.location.href = '/pledge'
                   }}
-                  className="flex-1 max-w-sm"
+                  className="flex-1 w-full max-w-sm mx-auto sm:mx-0"
                 >
                   Begin Your Practice
                 </JoinBreathingButton>
@@ -120,7 +100,7 @@ export default function HomePage() {
                   onJoin={() => {
                     window.location.href = '/venues/register'
                   }}
-                  className="flex-1 max-w-sm"
+                  className="flex-1 w-full max-w-sm mx-auto sm:mx-0"
                 >
                   Offer a Practice Space
                 </JoinBreathingButton>
@@ -488,17 +468,6 @@ export default function HomePage() {
                   </p>
                 </motion.div>
               </div>
-
-              <div className="text-center">
-                <div className="bg-warm-white p-6 rounded-lg inline-block">
-                  <p className="text-lg font-medium text-deep-brown mb-2">
-                    <span className="text-3xl font-bold text-sage-green">{currentPledges.toLocaleString()}</span> practitioners preparing together
-                  </p>
-                  <p className="text-lg font-medium text-deep-brown">
-                    <span className="text-3xl font-bold text-contemplative-gold">{currentVenues.toLocaleString()}</span> practice spaces worldwide
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -620,7 +589,8 @@ export default function HomePage() {
         </section>
 
         {/* Call to Action */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={24} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <div className="max-w-2xl mx-auto text-center">
               <motion.div
@@ -633,7 +603,7 @@ export default function HomePage() {
                   This practice is always available to you
                 </h2>
                 <p className="text-xl leading-relaxed mb-4 text-warm-cream/90">
-                  Labor Day weekend becomes an opportunity to practice—mind, body, and spirit
+                  Any three days can become an opportunity to practice—mind, body, and spirit
                   preparing together for what matters.
                 </p>
                 <p className="text-lg leading-relaxed mb-12 text-warm-cream/80 italic">
@@ -659,46 +629,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-soft-gray py-12">
-        <div className="container-contemplative">
-          <div className="text-center">
-            <div className="flex items-center justify-center space-x-3 mb-6">
-              <div className="w-8 h-8 rounded-full bg-sage-green flex items-center justify-center">
-                <span className="text-warm-cream font-bold text-xs">3DO</span>
-              </div>
-              <span className="font-display font-bold text-lg text-deep-brown">
-                Three Days Off
-              </span>
-            </div>
-            <p className="text-deep-brown/70 mb-6">
-              A practice from <strong><a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="hover:text-sage-green transition-colors">TheAlienSchool.com</a></strong> • Created by <strong>Kamau Zuberi Akabueze</strong>
-            </p>
-
-            {/* Complementary Practice */}
-            <div className="mb-8 pb-6 border-b border-deep-brown/10">
-              <p className="text-sm text-deep-brown/60 mb-2">COMPLEMENTARY PRACTICE</p>
-              <a
-                href="http://wayof.netlify.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sage-green hover:text-contemplative-gold transition-colors"
-              >
-                <span className="text-lg">🪨</span>
-                <span className="font-medium">The Stone Forger's Way</span>
-              </a>
-              <p className="text-xs text-deep-brown/50 mt-1">Conscious creation, one stone at a time</p>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-6 text-sm">
-              <Link href="/press" className="nav-link">Press</Link>
-              <Link href="/privacy" className="nav-link">Privacy</Link>
-              <Link href="/accessibility" className="nav-link">Accessibility</Link>
-              <Link href="/contact" className="nav-link">Contact</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

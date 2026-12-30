@@ -99,7 +99,7 @@ export default function BoundaryTemplatesGuidePost() {
               
               <p className="mb-2"><strong>Example:</strong></p>
               <p className="text-sm">
-                "I'm planning a three-day preparation pause for Labor Day weekend and would love your thoughts on how to make this work for both of us. During this time, I'm hoping to reduce digital distractions and spend time in reflection while still being available for our Saturday morning coffee ritual and any plans you're excited about. How can we structure this so you feel supported and I can get the restoration I need?"
+                "I'm planning a three-day preparation pause for [dates] and would love your thoughts on how to make this work for both of us. During this time, I'm hoping to reduce digital distractions and spend time in reflection while still being available for our Saturday morning coffee ritual and any plans you're excited about. How can we structure this so you feel supported and I can get the restoration I need?"
               </p>
             </div>
 
@@ -113,7 +113,7 @@ export default function BoundaryTemplatesGuidePost() {
               
               <p className="mb-2"><strong>Example:</strong></p>
               <p className="text-sm">
-                "I'll be participating in a digital wellness practice during Labor Day weekend as part of my personal wellness routine. I'll have limited email access but will monitor for client emergencies or system issues. All regular work will be completed by Friday or delegated appropriately. Please reach me by text for anything that requires immediate attention."
+                "I'll be participating in a digital wellness practice from [start date] to [end date] as part of my personal wellness routine. I'll have limited email access but will monitor for client emergencies or system issues. All regular work will be completed by Friday or delegated appropriately. Please reach me by text for anything that requires immediate attention."
               </p>
             </div>
 

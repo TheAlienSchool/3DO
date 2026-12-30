@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
+import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
 
 export default function VolunteerPage() {
   return (
@@ -34,6 +35,7 @@ export default function VolunteerPage() {
               </motion.div>
             </div>
           </div>
+          <LanternDoor shape="days" place={2} />
         </section>
 
         {/* Volunteer Opportunities Grid */}
@@ -283,7 +285,8 @@ export default function VolunteerPage() {
         </section>
 
         {/* How to Get Involved */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={38} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <div className="max-w-3xl mx-auto">
               <motion.div
@@ -320,7 +323,7 @@ export default function VolunteerPage() {
                   </a>
                 </div>
 
-                <div className="text-sm text-warm-cream/70 italic">
+                <div className="text-sm text-warm-cream/90 italic">
                   <p className="mb-2">When you reach out, please mention:</p>
                   <ul className="list-disc list-inside space-y-1 text-left max-w-xl mx-auto">
                     <li>Which opportunity area interests you</li>

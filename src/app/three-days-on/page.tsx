@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function ThreeDaysOnPage() {
   return (
@@ -13,7 +14,8 @@ export default function ThreeDaysOnPage() {
       
       <main id="main-content" className="pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={30} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative relative z-10">
             <div className="breathing-space text-center">
               <motion.div
@@ -133,7 +135,7 @@ export default function ThreeDaysOnPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-warm-cream">What This Looks Like:</h4>
-                  <ul className="text-sm text-warm-cream/70 space-y-1">
+                  <ul className="text-sm text-warm-cream/90 space-y-1">
                     <li>• Eliminate non-essential activities</li>
                     <li>• Create deep work time blocks</li>
                     <li>• Set ambitious but achievable goals</li>
@@ -161,7 +163,7 @@ export default function ThreeDaysOnPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-warm-cream">What This Looks Like:</h4>
-                  <ul className="text-sm text-warm-cream/70 space-y-1">
+                  <ul className="text-sm text-warm-cream/90 space-y-1">
                     <li>• Breathe awareness into action</li>
                     <li>• Use movement to enhance focus</li>
                     <li>• Monitor energy levels skillfully</li>
@@ -189,7 +191,7 @@ export default function ThreeDaysOnPage() {
                 </p>
                 <div className="text-left">
                   <h4 className="font-semibold mb-2 text-warm-cream">What This Looks Like:</h4>
-                  <ul className="text-sm text-warm-cream/70 space-y-1">
+                  <ul className="text-sm text-warm-cream/90 space-y-1">
                     <li>• Notice expanded capabilities</li>
                     <li>• Integrate insights from pressure</li>
                     <li>• Celebrate growth edge discoveries</li>
@@ -305,7 +307,8 @@ export default function ThreeDaysOnPage() {
         </section>
 
         {/* Archetype Variations */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={31} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -334,7 +337,7 @@ export default function ThreeDaysOnPage() {
                   72 hours of intensive creative practice. Whether writing, music, visual art, or coding—
                   you disappear into the flow of making something that wants to exist.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Your practice is creation. Your focus is production. Your breakthrough is manifestation.
                 </p>
               </motion.div>
@@ -352,7 +355,7 @@ export default function ThreeDaysOnPage() {
                   Physical challenge as embodied practice. Three days of intentional training, movement
                   meditation, and pushing your body's capabilities with respect and intelligence.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Your body is your instrument. Movement is your practice. Endurance is your strength.
                 </p>
               </motion.div>
@@ -370,7 +373,7 @@ export default function ThreeDaysOnPage() {
                   Intensive service to others or causes. Three days of intentional contribution—whether
                   volunteering, activism, caregiving, or community building with complete presence.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Service is your practice. Giving is your receiving. Others' growth is your purpose.
                 </p>
               </motion.div>
@@ -388,7 +391,7 @@ export default function ThreeDaysOnPage() {
                   Deep learning intensive. Three days of intentional study, research, and knowledge
                   integration—whether academic, philosophical, or skill-based learning with full focus.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Inquiry is your practice. Understanding is your goal. Knowledge is your gift.
                 </p>
               </motion.div>
@@ -406,7 +409,7 @@ export default function ThreeDaysOnPage() {
                   Three days of intentional construction—whether physical building, system design,
                   or bringing structure to ideas. Creating foundations for others to build upon.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Making is your practice. Structure is your craft. Legacy is your impact.
                 </p>
               </motion.div>
@@ -424,7 +427,7 @@ export default function ThreeDaysOnPage() {
                   Intensive healing practice—whether therapeutic work, energy healing, counseling,
                   or medical service. Three days of intentional attention to facilitating others' wholeness.
                 </p>
-                <p className="text-sm text-warm-cream/60">
+                <p className="text-sm text-warm-cream/90">
                   Healing is your calling. Presence is your tool. Wholeness is your vision.
                 </p>
               </motion.div>
@@ -524,7 +527,8 @@ export default function ThreeDaysOnPage() {
         </section>
 
         {/* Call to Action */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={32} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <div className="max-w-3xl mx-auto text-center">
               <motion.div

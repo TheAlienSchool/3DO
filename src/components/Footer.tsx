@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function Footer() {
   return (
@@ -7,9 +8,10 @@ export default function Footer() {
       <div className="container-contemplative">
         <div className="text-center">
           <div className="flex items-center justify-center space-x-3 mb-6">
-            <div className="w-8 h-8 rounded-full bg-sage-green flex items-center justify-center">
+            <span className="relative isolate flex w-8 h-8 items-center justify-center overflow-hidden rounded-full bg-[#10272c]">
+              <LanternWindow scene="lantern" behindText className="absolute inset-0 -z-10" />
               <span className="text-warm-cream font-bold text-xs">3DO</span>
-            </div>
+            </span>
             <span className="font-display font-bold text-lg text-deep-brown">
               Three Days Off
             </span>
@@ -22,7 +24,7 @@ export default function Footer() {
           <div className="mb-8 pb-6 border-b border-deep-brown/10">
             <p className="text-sm text-deep-brown/60 mb-2">COMPLEMENTARY PRACTICE</p>
             <a
-              href="http://wayof.netlify.app"
+              href="https://wayof.netlify.app"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sage-green hover:text-contemplative-gold transition-colors"

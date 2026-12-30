@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow, { LanternDoor } from '@/components/LanternWindow'
 
 export default function HowItWorksPage() {
   return (
@@ -31,6 +32,7 @@ export default function HowItWorksPage() {
               </motion.div>
             </div>
           </div>
+          <LanternDoor shape="stones" place={3} />
         </section>
 
         {/* The Science Foundation */}
@@ -241,7 +243,8 @@ export default function HowItWorksPage() {
         </section>
 
         {/* Cultural & Historical Context */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={23} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <div className="max-w-4xl mx-auto">
               <motion.div

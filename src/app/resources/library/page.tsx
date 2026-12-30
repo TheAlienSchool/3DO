@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { EVENT } from '@/lib/event'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function ContentLibraryPage() {
   const [activeCategory, setActiveCategory] = useState('all')
@@ -448,7 +449,8 @@ export default function ContentLibraryPage() {
         </section>
 
         {/* Audio Resources */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={29} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}

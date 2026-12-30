@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function PressContextPage() {
   return (
@@ -125,7 +126,8 @@ export default function PressContextPage() {
         </section>
 
         {/* Lineage Section */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={26} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -157,7 +159,7 @@ export default function PressContextPage() {
                   (calm abiding), and mindfulness of breathing as core technologies for awareness
                   development and suffering reduction.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Intentional stillness, breath awareness, observation
                   without judgment, collective retreat practice
                 </p>
@@ -178,7 +180,7 @@ export default function PressContextPage() {
                   observance—2,000+ years of sacred rest as spiritual practice and divine
                   communion through stillness.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Sabbath rhythm, contemplative prayer, silence as sacred,
                   communal rest practices
                 </p>
@@ -199,7 +201,7 @@ export default function PressContextPage() {
                   communal fasts, seasonal rituals. Time outside ordinary schedule for connection,
                   renewal, and collective healing.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Ceremonial timing, communal practice, connection to larger
                   cycles, preparation through withdrawal
                 </p>
@@ -219,7 +221,7 @@ export default function PressContextPage() {
                   1,400+ years of remembrance (dhikr), whirling meditation, and retreat (khalwa)—stillness as divine remembrance, movement as prayer, withdrawal for intensification
                   of presence.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Remembrance practices, retreat traditions, breath as divine
                   connection, ecstatic stillness
                 </p>
@@ -240,7 +242,7 @@ export default function PressContextPage() {
                   control), dhyana (meditation)—systematic technologies for integrating body,
                   breath, and awareness.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Eight-limbed path, breath as bridge, withdrawal as
                   preparation, integration of physical and spiritual
                 </p>
@@ -261,7 +263,7 @@ export default function PressContextPage() {
                   breaks produce breakthrough work. Modern validation of ancient wisdom adapted to
                   creative professional life.
                 </p>
-                <p className="text-xs text-warm-cream/60">
+                <p className="text-xs text-warm-cream/90">
                   Three Days Off honors: Sabbatical research, creative renewal through rest,
                   documented benefits of structured pause
                 </p>

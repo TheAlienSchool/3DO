@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { EVENT } from '@/lib/event'
+import LanternWindow from '@/components/LanternWindow'
 
 export default function MediaCenterPage() {
   return (
@@ -291,7 +292,7 @@ export default function MediaCenterPage() {
               >
                 <h3 className="text-heading mb-3 text-sage-green">Future of Work</h3>
                 <p className="text-sm text-deep-brown/80 mb-4">
-                  Labor Day launch questions productivity culture — sabbatical models,
+                  The 2028 global pause questions productivity culture — sabbatical models,
                   remote work wellness, collective rest as resistance
                 </p>
                 <p className="text-xs text-deep-brown/60">
@@ -375,7 +376,8 @@ export default function MediaCenterPage() {
         </section>
 
         {/* Visual Assets Library */}
-        <section className="bg-deep-brown text-warm-cream">
+        <section className="relative isolate bg-[#10272c] text-warm-cream">
+          <LanternWindow place={27} behindText className="absolute inset-0 -z-10" />
           <div className="container-contemplative breathing-space">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -475,19 +477,19 @@ export default function MediaCenterPage() {
                 <div className="grid md:grid-cols-3 gap-6 text-sm">
                   <div className="bg-deep-brown/30 p-4 rounded-lg">
                     <div className="text-contemplative-gold font-bold mb-2">🎯 Practice Framework</div>
-                    <p className="text-warm-cream/70">
+                    <p className="text-warm-cream/90">
                       Visual breakdown of PAUSE • BREATHE • OBSERVE cycle with timing suggestions
                     </p>
                   </div>
                   <div className="bg-deep-brown/30 p-4 rounded-lg">
                     <div className="text-contemplative-gold font-bold mb-2">🌐 Global Participation</div>
-                    <p className="text-warm-cream/70">
+                    <p className="text-warm-cream/90">
                       World map showing participant distribution, time zones, venue partners
                     </p>
                   </div>
                   <div className="bg-deep-brown/30 p-4 rounded-lg">
                     <div className="text-contemplative-gold font-bold mb-2">📊 Research Data</div>
-                    <p className="text-warm-cream/70">
+                    <p className="text-warm-cream/90">
                       Anxiety reduction, HRV coherence, workplace stress statistics visualized
                     </p>
                   </div>
