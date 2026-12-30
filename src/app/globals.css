@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 /* Accent Color Variables - Visual Vivacity Enhancement */
 :root {
   --ocean-teal: color(display-p3 0.195 0.322 0.349);
@@ -30,7 +28,7 @@
   body {
     background-color: #F5F1E8;
     color: #2C1810;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
     font-feature-settings: 'kern' 1, 'liga' 1;
     text-rendering: optimizeLegibility;
   }
@@ -432,4 +430,8 @@
 
 .animate-counter-update {
   animation: counterUpdate 0.5s ease-out;
+}
+/* Sections that slide in from the side must not make phones scroll sideways */
+main {
+  overflow-x: clip;
 }

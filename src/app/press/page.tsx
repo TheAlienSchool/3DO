@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import { EVENT } from '@/lib/event'
 
 export default function PressPage() {
   return (
@@ -110,7 +111,7 @@ export default function PressPage() {
                   <h4 className="text-heading mb-4 text-sage-green">Quick Facts</h4>
                   <ul className="space-y-3 text-deep-brown/80">
                     <li>• <strong>Launch Date:</strong> August 15, 2025</li>
-                    <li>• <strong>Global Practice:</strong> September 5 - September 7, 2026</li>
+                    <li>• <strong>Global Practice:</strong> {EVENT.short}</li>
                     <li>• <strong>Founder:</strong> Kamau Zuberi Akabueze, Creator of <a href="https://thealienschool.com" target="_blank" rel="noopener noreferrer" className="text-sage-green hover:underline">TheAlienSchool.com</a></li>
                     <li>• <strong>Inspiration:</strong> Stefan Sagmeister's 7:1 sabbatical model</li>
                     <li>• <strong>Participation:</strong> Free, voluntary, globally accessible</li>

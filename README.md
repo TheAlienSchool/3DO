@@ -1,10 +1,10 @@
 # Three Days Off Website
 
-A contemplative digital experience designed by **Quiet Warrior Productions** for the global pause movement happening September 5 - September 7, 2026.
+A contemplative digital experience designed by **Quiet Warrior Productions** for the global pause movement. The next global pause is in 2028, on a date to be announced.
 
 ## 🎯 Project Overview
 
-Three Days Off is a conversion instrument tuned for a worldwide exhale::designed to facilitate a 72-hour mini-sabbatical that returns participants to themselves during Labor Day weekend 2025.
+Three Days Off is a conversion instrument tuned for a worldwide exhale::designed to facilitate a 72-hour mini-sabbatical that returns participants to themselves.
 
 ### Design Philosophy
 - **Contemplative First**: Every interaction supports rather than fragments attention
@@ -28,11 +28,8 @@ npm install
 # Run development server
 npm run dev
 
-# Build for production
-npm run build
-
-# Start production server
-npm start
+# Build and pack for Bluehost
+npm run bluehost
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view the site.
@@ -44,7 +41,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 - **Styling**: Tailwind CSS with custom contemplative design system
 - **Animations**: Framer Motion (reduced motion compliant)
 - **TypeScript**: Full type safety
-- **Deployment**: Optimized for Vercel/Netlify
+- **Deployment**: Static files on Bluehost (see [docs/BLUEHOST_GUIDE.md](docs/BLUEHOST_GUIDE.md))
 
 ### Key Features
 - **Live Counters**: Real-time pledge and venue partner tracking

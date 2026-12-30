@@ -8,15 +8,13 @@ import BreathingNetwork, { JoinBreathingButton } from '@/components/BreathingNet
 import ContemplativeVideoPlayer from '@/components/ContemplativeVideoPlayer'
 import Tooltip from '@/components/Tooltip'
 import LanternLighthouseAnimation from '@/components/LanternLighthouseAnimation'
+import { EVENT } from '@/lib/event'
 
 export default function HomePage() {
-  const [mounted, setMounted] = useState(false)
   const [currentPledges, setCurrentPledges] = useState(0) // Start from zero
   const [currentVenues, setCurrentVenues] = useState(0) // Start from zero
 
   useEffect(() => {
-    setMounted(true)
-
     // TODO: Replace with real Supabase counts
     // const fetchCounts = async () => {
     //   const { data: stats } = await supabase.from('pledge_stats').select('*').single()
@@ -26,10 +24,6 @@ export default function HomePage() {
     // fetchCounts()
 
   }, [])
-
-  if (!mounted) {
-    return <div>Loading...</div>
-  }
 
   return (
     <div className="min-h-screen bg-gradient-contemplative">
@@ -73,7 +67,7 @@ export default function HomePage() {
                   className="text-lg text-deep-brown/70 mb-12"
                 >
                   A threesome with mind, body, and spirit<br />
-                  <span className="ocean-teal font-medium">September 5 - September 7, 2026</span>
+                  <span className="ocean-teal font-medium">{EVENT.headline}</span>
                 </motion.p>
               </motion.div>
 

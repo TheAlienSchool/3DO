@@ -551,7 +551,7 @@ export default function ThreeDaysOnPage() {
                 </div>
                 <div className="flex flex-col sm:flex-row gap-6 justify-center">
                   <Link 
-                    href="/pledge-intensity" 
+                    href="/pledge" 
                     className="bg-sage-green text-warm-cream px-8 py-4 rounded-full font-medium tracking-wide hover:bg-warm-cream hover:text-deep-brown transition-all duration-300"
                   >
                     Commit to Three Days On

@@ -24,6 +24,7 @@ export default function VenueRegisterPage() {
     questions: ''
   })
   const [submitted, setSubmitted] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -35,10 +36,18 @@ export default function VenueRegisterPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Here you would typically send the data to your backend
-    console.log('Venue application submitted:', formData)
     setSubmitted(true)
+    window.scrollTo(0, 0)
   }
+
+  // There is no server to receive this yet, so the visitor sends it from their own email.
+  const letter = Object.entries(formData)
+    .filter(([, value]) => value.trim())
+    .map(([name, value]) => `${name.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase())}: ${value.trim()}`)
+    .join('\n')
+  const mailto = `mailto:Venues@ThreeDaysOff.com?subject=${encodeURIComponent(
+    `Practice space: ${formData.organizationName}`
+  )}&body=${encodeURIComponent(letter)}`
 
   if (submitted) {
     return (
@@ -60,13 +69,31 @@ export default function VenueRegisterPage() {
                   </div>
                   
                   <h1 className="text-hero mb-8">
-                    Welcome to the Sanctuary Network
+                    One Step Left
                   </h1>
                   
                   <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 leading-relaxed">
-                    Your application has been received with deep gratitude. We'll be in touch within 
-                    48 hours to begin the conversation about creating contemplative space together.
+                    Nothing has been sent yet. Your application is written below. Send it from your own
+                    email to start the conversation about creating contemplative space together.
                   </p>
+
+                  <div className="bg-warm-white p-6 rounded-lg mb-8 text-left">
+                    <p className="whitespace-pre-wrap break-words text-deep-brown/80 mb-6">{letter}</p>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <a href={mailto} className="btn-contemplative px-6 py-3">Open in my email</a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(letter)
+                          setCopied(true)
+                        }}
+                        className="btn-secondary px-6 py-3"
+                      >
+                        {copied ? 'Copied' : 'Copy the text'}
+                      </button>
+                    </div>
+                    <p className="text-sm text-deep-brown/70 mt-4">Send it to Venues@ThreeDaysOff.com</p>
+                  </div>
 
                   <div className="bg-sage-green/10 p-8 rounded-lg mb-8">
                     <h2 className="text-heading mb-4">What Happens Next</h2>
@@ -77,7 +104,7 @@ export default function VenueRegisterPage() {
                         </div>
                         <h3 className="font-semibold mb-2">Review & Connect</h3>
                         <p className="text-sm text-deep-brown/70">
-                          Our team reviews your application and reaches out for initial conversation
+                          We read your email and write back to begin the conversation
                         </p>
                       </div>
                       
@@ -462,7 +489,7 @@ export default function VenueRegisterPage() {
                     type="submit"
                     className="w-full btn-contemplative py-4 font-medium tracking-wide"
                   >
-                    Submit Venue Application
+                    Prepare My Application
                   </button>
                 </div>
               </motion.form>

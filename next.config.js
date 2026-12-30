@@ -1,31 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    domains: ['localhost'],
-    formats: ['image/avif', 'image/webp'],
-  },
-  async headers() {
-    return [
-      {
-        source: '/(.*)',
-        headers: [
-          {
-            key: 'X-Frame-Options',
-            value: 'DENY',
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-          {
-            key: 'Referrer-Policy',
-            value: 'origin-when-cross-origin',
-          },
-        ],
-      },
-    ]
-  },
+  // Builds plain files into `out`, ready for Bluehost. Security headers live in public/.htaccess.
+  output: 'export',
+  // /press/index.html rather than /press.html, so Apache serves every address without rewriting
+  trailingSlash: true,
+  images: { unoptimized: true },
 }
 
 module.exports = nextConfig
-

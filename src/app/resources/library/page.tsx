@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import { EVENT } from '@/lib/event'
 
 export default function ContentLibraryPage() {
   const [activeCategory, setActiveCategory] = useState('all')
@@ -424,7 +425,7 @@ export default function ContentLibraryPage() {
                   <div className="text-4xl mb-3">🌐</div>
                   <h4 className="font-semibold mb-2">Global Practice Highlights</h4>
                   <p className="text-sm text-deep-brown/70 mb-4">
-                    Footage from September 5-7 practice across different time zones
+                    Footage from the global practice across different time zones
                   </p>
                   <Link href="/volunteer" className="text-sage-green hover:underline text-sm font-medium">
                     Volunteer :: Help Document Practice →
@@ -635,7 +636,7 @@ export default function ContentLibraryPage() {
                   </span>
                 </summary>
                 <p className="mt-4 text-deep-brown/80 pl-11">
-                  Both. The global practice happens September 5-7, 2026, but you can create your
+                  Both. The global practice happens {EVENT.when}, but you can create your
                   own Three Days Off anytime your life calls for pause. The container is always
                   available. Global timing simply amplifies collective effects.
                 </p>

@@ -1,0 +1,47 @@
+# Three Days Off on Bluehost (Apache)
+# Every page is a real file, so there is no catch-all rewrite. A missing page is a real 404.
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Leave certificate checks alone, or HTTPS renewal can fail. A missing one must stay a 404.
+  RewriteRule ^(\.well-known/|404\.html$) - [L]
+  # One address: https://threedaysoff.com. Subdomains such as wayof are not touched.
+  RewriteCond %{HTTP_HOST} ^www\.threedaysoff\.com$ [NC]
+  RewriteRule ^ https://threedaysoff.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^threedaysoff\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://threedaysoff.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "DENY"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Pages are checked every visit, so an upload shows up straight away
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Build files carry a fingerprint in their names, so they can be kept for a year
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType application/manifest+json .webmanifest
+  AddType text/vtt .vtt
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml text/plain
+</IfModule>

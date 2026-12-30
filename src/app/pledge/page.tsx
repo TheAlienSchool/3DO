@@ -10,25 +10,18 @@ export default function PledgePage() {
   const [formData, setFormData] = useState({
     city: '',
     timezone: '',
-    email: '',
-    updates: false,
-    anonymousData: false,
     intention: ''
   })
   const [submitted, setSubmitted] = useState(false)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value, type } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value
-    }))
+    const { name, value } = e.target
+    setFormData(prev => ({ ...prev, [name]: value }))
   }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Here you would typically send the data to your backend
-    console.log('Pledge submitted:', formData)
+    // Nothing is sent or stored yet. The page says so.
     setSubmitted(true)
   }
 
@@ -56,21 +49,21 @@ export default function PledgePage() {
                   </h1>
 
                   <p className="text-xl md:text-2xl font-light text-deep-brown/80 mb-12 leading-relaxed">
-                    Your practice joins thousands preparing together across the globe.
-                    Welcome to a community that values preparation for what matters.
+                    This pledge is between you and yourself. Nothing you typed was sent or saved,
+                    so copy anything you want to keep.
                   </p>
 
                   <div className="bg-sage-green/10 p-8 rounded-lg mb-8">
                     <h2 className="text-heading mb-4">Your Boundary Template</h2>
                     <div className="bg-warm-white p-6 rounded-lg text-left">
                       <p className="text-deep-brown/80 mb-4">
-                        "I'm practicing Three Days Off (September 5-7, 2026) - a preparation practice
+                        "I'm practicing Three Days Off - a preparation practice
                         where mind, body, and spirit spend time together. During this time, I'll be stepping
                         back from [usual activities] to build capacity for what matters to me. This practice
                         prepares me for greater presence and clarity in daily life."
                       </p>
                       <button
-                        onClick={() => navigator.clipboard.writeText("I'm practicing Three Days Off (September 5-7, 2026) - a preparation practice where mind, body, and spirit spend time together. During this time, I'll be stepping back from usual activities to build capacity for what matters to me. This practice prepares me for greater presence and clarity in daily life.")}
+                        onClick={() => navigator.clipboard.writeText("I'm practicing Three Days Off - a preparation practice where mind, body, and spirit spend time together. During this time, I'll be stepping back from usual activities to build capacity for what matters to me. This practice prepares me for greater presence and clarity in daily life.")}
                         className="btn-contemplative px-4 py-2 text-sm"
                       >
                         Copy Template
@@ -86,7 +79,7 @@ export default function PledgePage() {
                       </p>
                       <button
                         onClick={() => {
-                          const text = `I'm practicing Three Days Off (Sep 5 - Sep 7) - a preparation practice for what matters. Join me at ThreeDaysOff.com`
+                          const text = `I'm practicing Three Days Off - a preparation practice for what matters. Join me at ThreeDaysOff.com`
                           if (navigator.share) {
                             navigator.share({ text })
                           } else {
@@ -102,7 +95,7 @@ export default function PledgePage() {
                     <div className="bg-warm-white p-6 rounded-lg">
                       <h3 className="font-semibold mb-3">Prepare for Your Practice</h3>
                       <p className="text-sm text-deep-brown/70 mb-4">
-                        Get ready for September 5-7
+                        Get ready for your three days
                       </p>
                       <Link href="/preparing" className="btn-secondary px-4 py-2 text-sm inline-block">
                         Preparation Guide
@@ -210,22 +203,6 @@ export default function PledgePage() {
                     />
                   </div>
 
-                  {/* Email */}
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-deep-brown mb-2">
-                      Email <span className="text-sage-green/60">(optional)</span>
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="For preparation guidance and community updates"
-                      className="w-full px-4 py-3 rounded-full border border-sage-green/30 focus:outline-none focus:ring-2 focus:ring-contemplative-gold focus:border-transparent"
-                    />
-                  </div>
-
                   {/* Intention */}
                   <div>
                     <label htmlFor="intention" className="block text-sm font-medium text-deep-brown mb-2">
@@ -243,39 +220,11 @@ export default function PledgePage() {
                   </div>
 
                   {/* Checkboxes */}
-                  <div className="space-y-4">
-                    <label className="flex items-start space-x-3">
-                      <input
-                        type="checkbox"
-                        name="updates"
-                        checked={formData.updates}
-                        onChange={handleInputChange}
-                        className="w-5 h-5 text-contemplative-gold border-sage-green/30 rounded focus:ring-contemplative-gold focus:ring-2 mt-0.5"
-                      />
-                      <span className="text-sm text-deep-brown/80">
-                        Send me gentle preparation guidance and community updates
-                      </span>
-                    </label>
-
-                    <label className="flex items-start space-x-3">
-                      <input
-                        type="checkbox"
-                        name="anonymousData"
-                        checked={formData.anonymousData}
-                        onChange={handleInputChange}
-                        className="w-5 h-5 text-contemplative-gold border-sage-green/30 rounded focus:ring-contemplative-gold focus:ring-2 mt-0.5"
-                      />
-                      <span className="text-sm text-deep-brown/80">
-                        Include my anonymized location in global impact reporting
-                      </span>
-                    </label>
-                  </div>
-
                   {/* Privacy Note */}
                   <div className="bg-warm-white p-4 rounded-lg">
                     <p className="text-xs text-deep-brown/60">
-                      <strong>Privacy Promise:</strong> We store email separately from practice data, never share personal information,
-                      and you can request deletion anytime. Your data helps us understand global participation patterns, nothing more.
+                      <strong>Privacy:</strong> What you write here stays in this browser tab. It is not sent or saved
+                      anywhere, and it disappears when you leave the page.
                     </p>
                   </div>
 

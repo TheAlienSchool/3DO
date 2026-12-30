@@ -21,6 +21,7 @@ export default function ContemplativeVideoPlayer({
 }: ContemplativeVideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false)
+  const [isMissing, setIsMissing] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   const handlePlay = () => {
@@ -44,17 +45,31 @@ export default function ContemplativeVideoPlayer({
   useEffect(() => {
     const video = videoRef.current
     if (video) {
+      // The file may have failed before this page woke up
+      if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setIsMissing(true)
+      if (video.readyState >= 1) setIsLoaded(true)
       video.addEventListener('play', handlePlay)
       video.addEventListener('pause', handlePause)
-      video.addEventListener('loadeddata', handleLoadedData)
+      video.addEventListener('loadedmetadata', handleLoadedData)
 
       return () => {
         video.removeEventListener('play', handlePlay)
         video.removeEventListener('pause', handlePause)
-        video.removeEventListener('loadeddata', handleLoadedData)
+        video.removeEventListener('loadedmetadata', handleLoadedData)
       }
     }
   }, [])
+
+  if (isMissing) {
+    return (
+      <div className={`flex items-center justify-center rounded-lg bg-deep-brown text-warm-cream p-8 text-center ${className}`}>
+        <div>
+          <h3 className="font-semibold text-xl mb-2">{title}</h3>
+          <p className="text-warm-cream/80">This film is on its way.</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className={`contemplative-video-container relative ${className}`}>
@@ -74,15 +89,8 @@ export default function ContemplativeVideoPlayer({
           background: 'linear-gradient(135deg, #6B8E6B 0%, #2C1810 100%)'
         }}
       >
-        <source src={src} type="video/mp4" />
-        {/* Accessibility placeholder - captions would be added here */}
-        <track
-          kind="captions"
-          src="/captions/placeholder-en.vtt"
-          srcLang="en"
-          label="English"
-        />
-        Your browser does not support the video tag. Please visit our audio-only version or download the transcript.
+        <source src={src} type="video/mp4" onError={() => setIsMissing(true)} />
+        Your browser does not support the video tag.
       </video>
 
       {/* Loading State */}

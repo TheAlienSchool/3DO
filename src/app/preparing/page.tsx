@@ -464,7 +464,7 @@ export default function PreparingPage() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-display mb-8">
-                  Beyond September 5-7
+                  Beyond the global pause
                 </h2>
                 <p className="text-xl leading-relaxed mb-8 text-warm-cream/90">
                   The global Three Days Off happens annually, but your personal practice can happen anytime. 

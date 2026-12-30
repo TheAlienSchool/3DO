@@ -20,8 +20,8 @@ const config: Config = {
         'breath-gray': '#F8F6F3',
       },
       fontFamily: {
-        'display': ['Inter', 'system-ui', 'sans-serif'],
-        'body': ['Inter', 'system-ui', 'sans-serif'],
+        'display': ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
+        'body': ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'hero': ['4rem', { lineHeight: '1', letterSpacing: '-0.02em' }],

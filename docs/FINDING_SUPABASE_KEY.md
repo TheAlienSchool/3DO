@@ -33,12 +33,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGci...your-key-here
 ## Step 5: Test Locally
 
 ```bash
-npm run dev
+npx next dev -p 3456
 ```
 
-Open http://localhost:3000 and check the browser console for:
-```
-🌊 Connected to breathing room
-```
-
-Success! Now let's set up Netlify...
+Open http://localhost:3456/lantern and light the Lantern. "No one is breathing here right now" means it is connected.

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import { EVENT } from '@/lib/event'
 
 export default function MediaCenterPage() {
   return (
@@ -79,7 +80,7 @@ export default function MediaCenterPage() {
                       <strong>What:</strong> Three Days Off :: A global preparation practice for Mind, Body, and Spirit integration
                     </div>
                     <div>
-                      <strong>When:</strong> September 5-7, 2026 (Labor Day Weekend)
+                      <strong>When:</strong> {EVENT.short}
                     </div>
                     <div>
                       <strong>Launch:</strong> August 15, 2025

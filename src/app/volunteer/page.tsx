@@ -273,7 +273,7 @@ export default function VolunteerPage() {
                     <li>Discussion forum moderation and community guidelines</li>
                     <li>Practitioner directory (optional listing for those seeking practice partners)</li>
                     <li>Regional coordinator network (supporting local practice clusters)</li>
-                    <li>Post-practice integration resources (maintaining momentum after September 5-7)</li>
+                    <li>Post-practice integration resources (maintaining momentum after the global pause)</li>
                     <li>Ongoing research tracking (documenting practice effects, participant experiences)</li>
                   </ul>
                 </div>
